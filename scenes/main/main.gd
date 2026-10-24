@@ -27,6 +27,9 @@ func _on_level_completed(stats: Dictionary) -> void:
 	var save_res: Dictionary = {}
 	if SaveData != null and SaveData.has_method("save_level_result"):
 		save_res = SaveData.save_level_result(lvl_idx, stats)
+	# v3: campaign medals pay Echo Fragments (ghost 8 / quiet 5 / loud 3).
+	if Progression != null:
+		Progression.on_level_medal(StringName(stats.get("medal", &"loud")))
 
 	if menus != null:
 		var complete_inst: Node = LEVEL_COMPLETE_SCENE.instantiate()

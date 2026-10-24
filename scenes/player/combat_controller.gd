@@ -58,6 +58,9 @@ const DASH_SLASH_COOLDOWN: float = 1.20
 ## data/combat.json clash.window_frames of it is a weapon clash, not damage.
 var _slash_live_time: float = -100.0
 
+## Scripted heavy effect waiting for its active frame (WeaponSpecials), "" = plain hitbox.
+var _pending_special: String = ""
+
 var plunge_recovery_timer: float = 0.0
 var takedown_timer: float = 0.0
 
@@ -88,44 +91,11 @@ func _ready() -> void:
 
 
 func _init_attacks() -> void:
-	attack_1_data = AttackData.new()
-	attack_1_data.attack_name = &"katana_slash_1"
-	attack_1_data.reach = 38.0
-	attack_1_data.damage = 1
-	attack_1_data.poise_damage = 15.0
-	attack_1_data.knockback_force = 120.0
-	attack_1_data.hitstop_duration = 0.06
-	attack_1_data.noise_radius = 180.0
-	attack_1_data.noise_loudness = 1.5
-	attack_1_data.startup_frames = 6
-	attack_1_data.active_frames = 3
-	attack_1_data.recovery_frames = 12
-
-	attack_2_data = AttackData.new()
-	attack_2_data.attack_name = &"katana_slash_2"
-	attack_2_data.reach = 38.0
-	attack_2_data.damage = 1
-	attack_2_data.poise_damage = 15.0
-	attack_2_data.knockback_force = 150.0
-	attack_2_data.hitstop_duration = 0.06
-	attack_2_data.noise_radius = 200.0
-	attack_2_data.noise_loudness = 1.8
-	attack_2_data.startup_frames = 5
-	attack_2_data.active_frames = 3
-	attack_2_data.recovery_frames = 14
-
-	attack_3_data = AttackData.new()
-	attack_3_data.attack_name = &"katana_slash_3"
-	attack_3_data.reach = 42.0
-	attack_3_data.damage = 2
-	attack_3_data.poise_damage = 30.0
-	attack_3_data.knockback_force = 320.0
-	attack_3_data.hitstop_duration = 0.10
-	attack_3_data.noise_radius = 280.0
-	attack_3_data.noise_loudness = 2.5
-	attack_3_data.startup_frames = 9
-	attack_3_data.active_frames = 4
-	attack_3_data.recovery_frames = 20
+	attack_1_data = WeaponData.combo_attack("katana", 0)
+	attack_2_data = WeaponData.combo_attack("katana", 1)
+	attack_3_data = WeaponData.combo_attack("katana", 2)
+	if NoiseBus != null and not NoiseBus.noise_emitted.is_connected(_on_bus_noise):
+		NoiseBus.noise_emitted.connect(_on_bus_noise)
 
 
 func _on_weapon_swapped(type: int, _w_name: StringName) -> void:
@@ -133,6 +103,30 @@ func _on_weapon_swapped(type: int, _w_name: StringName) -> void:
 		var visual: PlayerVisual = player.get_node_or_null("Visual") as PlayerVisual
 		if visual != null and visual.has_method("set_weapon_type"):
 			visual.set_weapon_type(type)
+
+
+## Active weapon id (data/weapons.json key).
+func weapon_id() -> String:
+	return WeaponSwapManager.id_for(_get_active_weapon_type())
+
+
+func _has_upgrade(id: String) -> bool:
+	return Progression != null and Progression.has_upgrade(id)
+
+
+## Executions are announced by the enemy on the bus (tag "execution", source = hero).
+func _on_bus_noise(event: NoiseEvent) -> void:
+	if event == null or event.source != player or player == null:
+		return
+	if event.tag == &"execution":
+		_on_finisher_landed("executions")
+
+
+func _on_finisher_landed(stat: String) -> void:
+	if Progression != null:
+		Progression.bump_stat(stat)
+	if _has_upgrade("execution_recovery") and health_comp != null and health_comp.has_method("heal"):
+		health_comp.heal(1)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -143,8 +137,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		handle_attack_input()
 	elif event.is_action_pressed(&"attack_heavy"):
 		handle_heavy_attack_input()
-	elif event.is_action_pressed(&"ability_primary"):
-		throw_kunai()
 	elif event.is_action_pressed(&"dash"):
 		handle_dash_input()
 	elif event.is_action_pressed(&"block_parry"):
@@ -211,10 +203,7 @@ func _get_active_weapon_type() -> int:
 
 
 func _get_max_combo_steps() -> int:
-	match _get_active_weapon_type():
-		1: return 2 # NAGINATA
-		2: return 4 # KUNAI
-		_: return 3 # KATANA
+	return WeaponData.combo_length(weapon_id())
 
 
 func handle_attack_input() -> void:
@@ -245,7 +234,9 @@ func handle_attack_input() -> void:
 	if current_state == CombatState.IDLE:
 		if assassination_sys != null and player != null:
 			var target: Node2D = _find_assassination_target()
-			if target != null and assassination_sys.execute(player, target):
+			var silent: bool = bool(WeaponData.info(weapon_id()).get("assassin", false))
+			if target != null and assassination_sys.execute(player, target, _assassin_cone(), silent):
+				_on_finisher_landed("assassinations")
 				current_state = CombatState.TAKEDOWN
 				takedown_timer = 0.35
 				if motor != null:
@@ -267,26 +258,8 @@ func handle_heavy_attack_input() -> void:
 	current_combo = 0
 	combo_buffer = false
 
-	var w_type: int = _get_active_weapon_type()
-	match w_type:
-		1:
-			current_attack_data = WeaponNaginata.get_heavy_attack_data()
-		2:
-			current_attack_data = WeaponKunai.get_heavy_attack_data()
-		_:
-			current_attack_data = AttackData.new()
-			current_attack_data.attack_name = &"katana_heavy_iai"
-			current_attack_data.reach = 46.0
-			current_attack_data.damage = 2
-			current_attack_data.poise_damage = 50.0
-			current_attack_data.knockback_force = 380.0
-			current_attack_data.hitstop_duration = 0.12
-			current_attack_data.noise_radius = 300.0
-			current_attack_data.noise_loudness = 2.6
-			current_attack_data.startup_frames = 14
-			current_attack_data.active_frames = 4
-			current_attack_data.recovery_frames = 24
-
+	current_attack_data = WeaponData.heavy_attack(weapon_id())
+	_pending_special = WeaponData.heavy_special(weapon_id())
 	attack_timer = current_attack_data.total_duration_sec()
 
 	if motor != null:
@@ -304,10 +277,15 @@ func handle_heavy_attack_input() -> void:
 			NoiseEvent.NoiseType.COMBAT,
 			player
 		)
-		ev.tag = &"attack"
+		ev.tag = &"heavy"
 		NoiseBus.emit_noise(ev)
 
-	_configure_hitbox(current_attack_data)
+	if _pending_special.is_empty():
+		_configure_hitbox(current_attack_data)
+
+
+func _assassin_cone() -> float:
+	return float(WeaponData.info(weapon_id()).get("assassin_cone_deg", AssassinationSystem.REAR_CONE_ANGLE_DEG))
 
 
 func throw_kunai() -> void:
@@ -347,8 +325,9 @@ func _find_assassination_target() -> Node2D:
 	if player == null or not is_inside_tree():
 		return null
 	var enemies: Array[Node] = get_tree().get_nodes_in_group(&"enemies")
+	var cone: float = _assassin_cone()
 	for e in enemies:
-		if e is Node2D and AssassinationSystem.can_assassinate(player, e as Node2D):
+		if e is Node2D and AssassinationSystem.can_assassinate(player, e as Node2D, cone):
 			return e as Node2D
 	return null
 
@@ -379,7 +358,8 @@ func handle_dash_input() -> void:
 		if visual != null:
 			visual.set_pose(&"dash")
 
-	if NoiseBus != null and player != null:
+	# Cold Dash: the dash itself is silent (landings still make noise).
+	if NoiseBus != null and player != null and not _has_upgrade("cold_dash"):
 		var ev: NoiseEvent = NoiseEvent.make(player.global_position, 60.0, 0.4, NoiseEvent.NoiseType.FOOTSTEP, player)
 		ev.tag = &"dash"
 		NoiseBus.emit_noise(ev)
@@ -391,19 +371,20 @@ func start_combo_strike(step: int) -> void:
 	current_combo = step
 	current_state = CombatState.ATTACKING
 	combo_buffer = false
+	_pending_special = ""
 
-	var w_type: int = _get_active_weapon_type()
-	match w_type:
-		1:
-			current_attack_data = WeaponNaginata.get_attack_data(step - 1)
-		2:
-			current_attack_data = WeaponKunai.get_attack_data(step - 1)
-		_:
-			match step:
-				1: current_attack_data = attack_1_data
-				2: current_attack_data = attack_2_data
-				3: current_attack_data = attack_3_data
-				_: current_attack_data = attack_1_data
+	var w_id: String = weapon_id()
+	if w_id == "katana":
+		match step:
+			1: current_attack_data = attack_1_data
+			2: current_attack_data = attack_2_data
+			3: current_attack_data = attack_3_data
+			_: current_attack_data = attack_1_data
+	else:
+		current_attack_data = WeaponData.combo_attack(w_id, step - 1)
+		if w_id == "kunai" and _has_upgrade("silent_blade"):
+			current_attack_data.noise_radius *= 0.3
+			current_attack_data.noise_loudness *= 0.3
 
 	attack_timer = current_attack_data.total_duration_sec()
 	combo_timer = 0.35
@@ -462,9 +443,11 @@ func _configure_hitbox(atk: AttackData) -> void:
 				col_shape = c as CollisionShape2D
 				break
 	if col_shape != null:
+		# Kusarigama whirl (and any "both_sides" move) covers front and back.
+		var both: bool = atk.slash_arc_style == &"both_sides"
 		if col_shape.shape is RectangleShape2D:
-			(col_shape.shape as RectangleShape2D).size = Vector2(atk.reach, 24.0)
-		col_shape.position = Vector2(facing_dir * atk.reach * 0.5, 0.0)
+			(col_shape.shape as RectangleShape2D).size = Vector2(atk.reach * (2.0 if both else 1.0), 24.0)
+		col_shape.position = Vector2(0.0 if both else facing_dir * atk.reach * 0.5, 0.0)
 
 
 func _on_hitbox_hit_landed(target: Area2D) -> void:
@@ -486,7 +469,12 @@ func _process_attack(delta: float) -> void:
 	var s_time: float = current_attack_data.startup_duration_sec()
 	var a_time: float = s_time + current_attack_data.active_duration_sec()
 
-	if hitbox != null:
+	if not _pending_special.is_empty():
+		if elapsed >= s_time:
+			var special: String = _pending_special
+			_pending_special = ""
+			WeaponSpecials.fire(self, special, current_attack_data)
+	elif hitbox != null:
 		if elapsed >= s_time and elapsed < a_time:
 			_slash_live_time = _now()
 			if not hitbox.is_active:
@@ -494,6 +482,8 @@ func _process_attack(delta: float) -> void:
 				var facing_i: int = motor.facing if motor != null else 1
 				var p_node: Node2D = player if player != null else self
 				SLASH_ARC_SCRIPT.spawn(p_node, Vector2(0.0, -12.0), facing_i, current_attack_data.reach)
+				if current_attack_data.slash_arc_style == &"both_sides":
+					SLASH_ARC_SCRIPT.spawn(p_node, Vector2(0.0, -12.0), -facing_i, current_attack_data.reach)
 		else:
 			if hitbox.is_active:
 				hitbox.deactivate()
@@ -533,7 +523,8 @@ func start_parry() -> void:
 		hitbox.deactivate()
 
 	current_state = CombatState.PARRYING
-	parry_timer = PARRY_WINDOW
+	# War Fan opens a wider deflect window (10 frames vs 6).
+	parry_timer = WeaponData.parry_window(weapon_id()) if weapon_swap_mgr != null else PARRY_WINDOW
 
 	if motor != null:
 		motor.set_state(PlayerMotor.MotorState.PARRY)
@@ -605,7 +596,34 @@ func _execute_parry_deflect(hostile_hitbox: Area2D) -> void:
 		ev.tag = &"parry"
 		NoiseBus.emit_noise(ev)
 
+	_apply_parry_upgrades(attacker)
 	parry_success.emit(attacker)
+
+
+## v3: perfect-parry stat, Ghost Return (free Whisper reveal), Resonant Parry
+## (poise burst around the hero), and the War Fan's redirected deflection
+## (the clang is thrown behind the attacker as a lure).
+func _apply_parry_upgrades(attacker: Node) -> void:
+	if Progression != null:
+		Progression.bump_stat("perfect_parries")
+	if player == null or not is_inside_tree():
+		return
+	if _has_upgrade("ghost_return"):
+		var sonar: Node = get_tree().get_first_node_in_group(&"sonar_system")
+		var prof: PulseProfile = GameConfig.pulse_for_tier(0) if GameConfig != null else null
+		if sonar != null and prof != null and sonar.has_method("spawn"):
+			sonar.call("spawn", prof, player.global_position)
+	if _has_upgrade("resonant_parry"):
+		for e in get_tree().get_nodes_in_group(&"enemies"):
+			if e is Node2D and (e as Node2D).global_position.distance_to(player.global_position) <= 110.0:
+				var pc: Node = e.get_node_or_null("PoiseComponent")
+				if pc != null and pc.has_method("damage_poise"):
+					pc.call("damage_poise", 35.0)
+		ParticlesFactory.spawn_hit_spark(player.get_parent(), player.global_position + Vector2(0.0, -12.0))
+	if weapon_id() == "war_fan" and attacker is Node2D:
+		var a2d: Node2D = attacker as Node2D
+		var away: float = signf(a2d.global_position.x - player.global_position.x)
+		WeaponSpecials.emit_lure(player, a2d.global_position + Vector2((away if away != 0.0 else 1.0) * 140.0, -8.0), 260.0, 2.0)
 
 
 func _now() -> float:

@@ -2,8 +2,8 @@ class_name ChapterComplete
 extends Control
 
 ## ChapterComplete
-## End screen for Chapter II: title, run stats (time, deaths, seals), personal
-## bests from SaveData, and Replay / Main Menu. Built in code so the host can
+## End screen for Chapters II and III: title, run stats (time, deaths, seals),
+## personal bests from SaveData, Echo balance, and Replay / Main Menu. Built in code so the host can
 ## drop it onto any CanvasLayer. Pauses the tree while open.
 
 const FONT: Font = preload("res://assets/fonts/Rajdhani-SemiBold.ttf")
@@ -12,6 +12,13 @@ const RED: Color = Color(0.878, 0.0, 0.0, 1.0)
 
 var replay_btn: Button = null
 var menu_btn: Button = null
+var chapter: int = 2
+
+## chapter -> [kicker, headline, line, start room, chapter json]
+const CHAPTERS: Dictionary = {
+	2: ["CHAPTER II", "THE UNDERCROFT IS SILENT", "The Leviathan has fallen. The signal carries on.", "room_01_hub", "res://data/level.json"],
+	3: ["CHAPTER III", "THE CATHEDRAL IS SILENT", "The Curator kept the last echo. Now it is yours.", "ch3_room_01_nave", "res://data/chapter3.json"],
+}
 
 
 func _ready() -> void:
@@ -55,9 +62,11 @@ func setup(stats: Dictionary, save_res: Dictionary) -> void:
 	col.add_theme_constant_override(&"separation", 14)
 	center.add_child(col)
 
-	col.add_child(_label("CHAPTER II", 28, RED))
-	col.add_child(_label("THE UNDERCROFT IS SILENT", 64))
-	col.add_child(_label("The Leviathan has fallen. The signal carries on.", 22, Color(0.75, 0.75, 0.75)))
+	chapter = int(stats.get("chapter", 2))
+	var text: Array = CHAPTERS.get(chapter, CHAPTERS[2])
+	col.add_child(_label(text[0], 28, RED))
+	col.add_child(_label(text[1], 64))
+	col.add_child(_label(text[2], 22, Color(0.75, 0.75, 0.75)))
 
 	var t: float = float(stats.get("time", 0.0))
 	var best: float = float(save_res.get("best_time", t))
@@ -72,6 +81,8 @@ func setup(stats: Dictionary, save_res: Dictionary) -> void:
 	col.add_child(_label(time_line, 30))
 	col.add_child(_label("DEATHS  %d      SEALS  %d" % [int(stats.get("deaths", 0)), int(stats.get("seals", 0))], 30))
 	col.add_child(_label("CLEARS  %d" % int(save_res.get("clears", 1)), 20, Color(0.6, 0.6, 0.6)))
+	if Progression != null:
+		col.add_child(_label("ECHOES  %d   ·   spend them at the Armory" % Progression.echoes, 22, RED))
 
 	var spacer2 := Control.new()
 	spacer2.custom_minimum_size = Vector2(0.0, 20.0)
@@ -98,8 +109,9 @@ func setup(stats: Dictionary, save_res: Dictionary) -> void:
 
 func _on_replay() -> void:
 	get_tree().paused = false
+	var text: Array = CHAPTERS.get(chapter, CHAPTERS[2])
 	if SceneRouter != null:
-		SceneRouter.load_playground("room_01_hub")
+		SceneRouter.load_playground(text[3], text[4])
 
 
 func _on_menu() -> void:

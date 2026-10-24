@@ -39,6 +39,66 @@ func _ready() -> void:
 		EnemyRegistry.count_changed.connect(_on_hostiles_count_changed)
 		_on_hostiles_count_changed(EnemyRegistry.remaining_enemies, EnemyRegistry.total_enemies)
 
+	_setup_resonance_ui()
+
+
+# --- v3 Resonance: echo counter, award toasts, shrine Armory -------------------
+
+var echo_label: Label = null
+var _armory_open: bool = false
+
+func _setup_resonance_ui() -> void:
+	add_child(AwardToast.new())
+	if top_left != null:
+		var row := HBoxContainer.new()
+		row.name = "EchoCounter"
+		row.position = Vector2(0.0, 44.0)
+		row.add_theme_constant_override(&"separation", 6)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var icon := ArmoryMenu.EchoIcon.new()
+		icon.custom_minimum_size = Vector2(14, 22)
+		row.add_child(icon)
+		echo_label = Label.new()
+		echo_label.add_theme_font_override(&"font", preload("res://assets/fonts/Rajdhani-SemiBold.ttf"))
+		echo_label.add_theme_font_size_override(&"font_size", 18)
+		echo_label.add_theme_color_override(&"font_color", Color(1, 1, 1, 0.9))
+		row.add_child(echo_label)
+		top_left.add_child(row)
+	if Progression != null:
+		Progression.echoes_changed.connect(_on_echoes_changed)
+		Progression.armory_requested.connect(_on_armory_requested)
+		_on_echoes_changed(Progression.echoes)
+
+
+func _on_echoes_changed(total: int) -> void:
+	if echo_label == null:
+		return
+	var prev: int = int(echo_label.text) if echo_label.text.is_valid_int() else total
+	echo_label.text = str(total)
+	if total > prev:
+		var t := create_tween()
+		echo_label.modulate = Color(1.0, 0.25, 0.25)
+		t.tween_property(echo_label, "modulate", Color.WHITE, 0.6)
+
+
+func _on_armory_requested(from_shrine: bool) -> void:
+	# The main menu opens its own Armory; in-game requests come from shrines.
+	if _armory_open or get_tree().get_first_node_in_group(&"player") == null:
+		return
+	_armory_open = true
+	var menu := ArmoryMenu.new()
+	menu.from_shrine = from_shrine
+	menu.pause_tree = true
+	var layer := CanvasLayer.new()
+	layer.layer = 80
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	layer.add_child(menu)
+	menu.closed.connect(func() -> void:
+		_armory_open = false
+		layer.queue_free()
+	)
+
 func _setup_hostiles_ui() -> void:
 	if safe_area == null:
 		return

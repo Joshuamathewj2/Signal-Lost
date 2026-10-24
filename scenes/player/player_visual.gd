@@ -30,7 +30,8 @@ const HERO_SHADER: Shader = preload("res://shaders/hero_silhouette.gdshader")
 
 var sprite: AnimatedSprite2D = null
 var weapon_line: Line2D = null
-var current_weapon_type: int = 0 # 0: Katana, 1: Naginata, 2: Kunai
+var weapon_overlay: WeaponOverlay = null
+var current_weapon_type: int = 0 # WeaponSwapManager.WeaponType
 
 var current_pose: StringName = &"idle"
 var current_facing: int = 1
@@ -74,6 +75,11 @@ func _ready() -> void:
 	else:
 		weapon_line = get_node_or_null("WeaponLine") as Line2D
 
+	# v3: the sprite sheet only carries a katana; other weapons draw on top.
+	weapon_overlay = WeaponOverlay.new()
+	weapon_overlay.name = "WeaponOverlay"
+	add_child(weapon_overlay)
+
 	_update_rig_visibility()
 	update_colors()
 	_update_weapon_visual()
@@ -110,6 +116,10 @@ func set_weapon_type(type: int) -> void:
 
 
 func _update_weapon_visual() -> void:
+	if weapon_overlay != null:
+		weapon_overlay.visible = sprite != null and sprite.visible
+		if weapon_overlay.visible:
+			weapon_overlay.configure(current_weapon_type, current_facing, current_pose)
 	if weapon_line == null or not weapon_line.visible:
 		return
 
@@ -175,6 +185,8 @@ func update_colors() -> void:
 
 func set_facing(dir: int) -> void:
 	if dir != 0:
+		if dir != current_facing and weapon_overlay != null and weapon_overlay.visible:
+			weapon_overlay.configure(current_weapon_type, dir, current_pose)
 		current_facing = dir
 		if sprite != null and sprite.visible:
 			sprite.flip_h = (dir < 0)

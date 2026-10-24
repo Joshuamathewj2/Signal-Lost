@@ -36,6 +36,11 @@ func _ready() -> void:
 		health.died.connect(func(cause: StringName) -> void:
 			die(cause)
 		)
+		# Iron Heart (v3 upgrade): the one max-HP bonus.
+		var bonus: int = Progression.bonus_max_hp() if Progression != null else 0
+		if bonus > 0:
+			health.max_health += bonus
+			health.current_health = health.max_health
 
 	if pulse_charger != null:
 		pulse_charger.charge_started.connect(func() -> void:

@@ -14,7 +14,7 @@ const TAKEDOWN_DURATION: float = 0.40
 
 
 ## Evaluates whether the player can assassinate the target entity.
-static func can_assassinate(player: Node2D, target: Node2D) -> bool:
+static func can_assassinate(player: Node2D, target: Node2D, cone_deg: float = REAR_CONE_ANGLE_DEG) -> bool:
 	if player == null or target == null:
 		return false
 
@@ -56,7 +56,7 @@ static func can_assassinate(player: Node2D, target: Node2D) -> bool:
 	var to_player := (player.global_position - target.global_position).normalized()
 
 	# Dot product for cone: angle between to_player and rear_vector <= 30 deg
-	var half_cone_rad := deg_to_rad(REAR_CONE_ANGLE_DEG * 0.5)
+	var half_cone_rad := deg_to_rad(cone_deg * 0.5)
 	var dot := to_player.dot(rear_vector)
 	if dot < cos(half_cone_rad):
 		return false
@@ -86,12 +86,13 @@ static func execute_assassination(player: CharacterBody2D, target: Node2D) -> bo
 
 
 ## Executes stealth takedown on target. Returns true if assassination commenced.
-func execute(player: CharacterBody2D, target: Node2D) -> bool:
-	if not can_assassinate(player, target):
+## `cone_deg` widens the rear cone (Kunai: 90); `silent` skips the flesh-cut ripple.
+func execute(player: CharacterBody2D, target: Node2D, cone_deg: float = REAR_CONE_ANGLE_DEG, silent: bool = false) -> bool:
+	if not can_assassinate(player, target, cone_deg):
 		return false
 
 	# Muted flesh-cut acoustic ripple
-	if NoiseBus != null:
+	if NoiseBus != null and not silent:
 		var ev := NoiseEvent.make(target.global_position, 60.0, 0.6, NoiseEvent.NoiseType.COMBAT, player)
 		NoiseBus.emit_noise(ev)
 
