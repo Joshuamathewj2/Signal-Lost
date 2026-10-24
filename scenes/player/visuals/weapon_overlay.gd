@@ -54,37 +54,55 @@ func _draw() -> void:
 		5: _draw_fan()
 
 
+## Black keyline under every stroke: the hero sprite is white too.
+func _line(a: Vector2, b: Vector2, c: Color, w: float) -> void:
+	draw_line(a, b, Color.BLACK, w + 2.0)
+	draw_line(a, b, c, w)
+
+
+func _poly(pts: PackedVector2Array, c: Color) -> void:
+	var ring := pts.duplicate()
+	ring.append(pts[0])
+	draw_polyline(ring, Color.BLACK, 2.5)
+	draw_colored_polygon(pts, c)
+
+
 func _draw_naginata() -> void:
-	var a: Vector2 = _p(-14, -6) if not striking else _p(-6, -16)
-	var b: Vector2 = _p(22, -30) if not striking else _p(40, -18)
-	draw_line(a, b, DIM, 2.0)
+	var a: Vector2 = _p(-12, -2) if not striking else _p(-4, -16)
+	var b: Vector2 = _p(20, -40) if not striking else _p(44, -18)
+	_line(a, b, DIM, 2.0)
 	var dir: Vector2 = (b - a).normalized()
 	var n: Vector2 = Vector2(-dir.y, dir.x)
-	draw_colored_polygon(PackedVector2Array([b, b + dir * 13.0 + n * 2.0, b + dir * 16.0, b - n * 3.0]), WHITE)
-	draw_line(b - n * 3.0, b + n * 3.0, RED, 2.0)
+	_poly(PackedVector2Array([b, b + dir * 13.0 + n * 2.0, b + dir * 16.0, b - n * 3.0]), WHITE)
+	_line(b - n * 3.0, b + n * 3.0, RED, 2.0)
 
 
 func _draw_kunai() -> void:
 	for i in 2:
-		var base: Vector2 = _p(6 + i * 4, -14 + i * 4) if not striking else _p(12 + i * 6, -16 + i * 6)
-		var tip: Vector2 = base + _p(9, -2)
-		draw_colored_polygon(PackedVector2Array([tip, base + Vector2(0, -2.5), base + Vector2(0, 2.5)]), WHITE)
-		draw_arc(base - _p(3, 0), 1.8, 0.0, TAU, 8, RED, 1.0)
+		var base: Vector2 = _p(12 + i * 3, -16 + i * 8) if not striking else _p(16 + i * 6, -18 + i * 7)
+		var tip: Vector2 = base + _p(10, -3 + i * 3)
+		_poly(PackedVector2Array([tip, base + Vector2(0, -2.5), base + Vector2(0, 2.5)]), WHITE)
+		draw_arc(base - _p(3, 0), 2.0, 0.0, TAU, 8, Color.BLACK, 2.5)
+		draw_arc(base - _p(3, 0), 2.0, 0.0, TAU, 8, RED, 1.2)
 
 
 func _draw_kusarigama() -> void:
-	var hand: Vector2 = _p(7, -15) if not striking else _p(16, -18)
-	# Sickle blade
-	var blade_c: Vector2 = hand + Vector2(0, -7)
-	var a0: float = -PI * 0.9 if facing > 0 else -PI * 0.1
-	draw_line(hand, blade_c, DIM, 1.5)
-	draw_arc(blade_c, 6.0, a0, a0 + PI * 0.8 * float(facing), 10, WHITE, 2.0)
-	# Chain hanging from the pommel to the weight
-	var sway: float = sin(_t * 3.0) * 4.0
-	var w: Vector2 = hand + _p(-8, 14) + Vector2(sway, 0)
-	var mid: Vector2 = (hand + w) * 0.5 + Vector2(sway * 0.5, 4)
-	draw_polyline(PackedVector2Array([hand, mid, w]), DIM, 1.0)
-	draw_circle(w, 2.5, RED)
+	var hand: Vector2 = _p(11, -14) if not striking else _p(18, -18)
+	# Haft up from the hand, sickle blade curling forward at the top.
+	var top: Vector2 = hand + Vector2(0, -12)
+	_line(hand, top, DIM, 2.0)
+	var c: Vector2 = top + _p(5, 0)
+	var a0: float = PI if facing > 0 else 0.0
+	draw_arc(c, 5.5, a0, a0 + PI * 0.85 * float(facing), 10, Color.BLACK, 4.0)
+	draw_arc(c, 5.5, a0, a0 + PI * 0.85 * float(facing), 10, WHITE, 2.2)
+	# Chain from the pommel down past the leg to the red weight.
+	var sway: float = sin(_t * 3.0) * 3.0
+	var w: Vector2 = hand + _p(6, 16) + Vector2(sway, 0)
+	var mid: Vector2 = (hand + w) * 0.5 + _p(4, 2) + Vector2(sway * 0.5, 0)
+	draw_polyline(PackedVector2Array([hand, mid, w]), Color.BLACK, 3.0)
+	draw_polyline(PackedVector2Array([hand, mid, w]), WHITE, 1.2)
+	draw_circle(w, 3.2, Color.BLACK)
+	draw_circle(w, 2.4, RED)
 
 
 func _draw_odachi() -> void:
@@ -93,24 +111,24 @@ func _draw_odachi() -> void:
 	var dir: Vector2 = (b - a).normalized()
 	var n: Vector2 = Vector2(-dir.y, dir.x)
 	var guard: Vector2 = a + dir * 8.0
-	draw_line(a, guard, DIM, 2.5)
-	draw_line(guard - n * 4.0, guard + n * 4.0, RED, 2.0)
-	draw_colored_polygon(PackedVector2Array([guard + n * 1.6, b, guard - n * 1.6]), WHITE)
+	_line(a, guard, DIM, 2.5)
+	_line(guard - n * 4.0, guard + n * 4.0, RED, 2.0)
+	_poly(PackedVector2Array([guard + n * 1.6, b, guard - n * 1.6]), WHITE)
 
 
 func _draw_fan() -> void:
-	var c: Vector2 = _p(9, -14) if not striking else _p(14, -16)
-	var spread: float = 1.0 if striking else 0.55
-	var mid_ang: float = -PI * 0.5 + (0.6 if facing > 0 else -0.6)
+	var c: Vector2 = _p(13, -15) if not striking else _p(17, -17)
+	var spread: float = 1.0 if striking else 0.6
+	var mid_ang: float = -PI * 0.5 + (0.7 if facing > 0 else -0.7)
 	var a0: float = mid_ang - spread
 	var a1: float = mid_ang + spread
-	var r: float = 13.0 if striking else 10.0
+	var r: float = 14.0 if striking else 11.0
 	var pts := PackedVector2Array([c])
 	for i in 9:
 		var ang: float = lerpf(a0, a1, float(i) / 8.0)
 		pts.append(c + Vector2(cos(ang), sin(ang)) * r)
-	draw_colored_polygon(pts, Color(1, 1, 1, 0.85))
+	_poly(pts, Color(1, 1, 1, 0.92))
 	for i in 5:
 		var ang2: float = lerpf(a0, a1, float(i) / 4.0)
-		draw_line(c, c + Vector2(cos(ang2), sin(ang2)) * r, Color(0, 0, 0, 0.6), 1.0)
-	draw_arc(c, r, a0, a1, 12, RED, 1.5)
+		draw_line(c, c + Vector2(cos(ang2), sin(ang2)) * r, Color(0, 0, 0, 0.7), 1.0)
+	draw_arc(c, r, a0, a1, 12, RED, 2.0)

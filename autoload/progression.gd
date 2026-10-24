@@ -17,6 +17,9 @@ signal stat_changed(stat: String, value: int)
 signal armory_requested(from_shrine: bool)
 
 const SAVE_PATH: String = "user://save.cfg"
+## Test runs (any res://tests/ scene or script on the command line) persist here
+## instead, so live/unit tests can never grant the player's real awards.
+const TEST_SAVE_PATH: String = "user://save_tests.cfg"
 const UPGRADES_PATH: String = "res://data/upgrades.json"
 const AWARDS_PATH: String = "res://data/awards.json"
 
@@ -37,12 +40,22 @@ var upgrade_defs: Dictionary = {}    ## id -> {name, cost, desc, requires_weapon
 var award_defs: Dictionary = {}      ## id -> {name, desc, stat?, target?, secret?}
 
 var _cfg: ConfigFile = ConfigFile.new()
+var save_path: String = SAVE_PATH
 
 
 func _ready() -> void:
+	if is_test_run():
+		save_path = TEST_SAVE_PATH
 	upgrade_defs = _load_defs(UPGRADES_PATH, "upgrades")
 	award_defs = _load_defs(AWARDS_PATH, "awards")
 	load_state()
+
+
+static func is_test_run() -> bool:
+	for a in OS.get_cmdline_args():
+		if a.contains("res://tests/") or a.begins_with("tests/"):
+			return true
+	return false
 
 
 func _load_defs(path: String, key: String) -> Dictionary:
@@ -58,7 +71,7 @@ func _load_defs(path: String, key: String) -> Dictionary:
 
 func load_state() -> void:
 	_cfg = ConfigFile.new()
-	_cfg.load(SAVE_PATH)
+	_cfg.load(save_path)
 	echoes = int(_cfg.get_value("progression", "echoes", 0))
 	weapons.clear()
 	for w in _cfg.get_value("progression", "weapons", Array(DEFAULT_WEAPONS)):
@@ -85,7 +98,7 @@ func load_state() -> void:
 func save_state() -> void:
 	# Re-load first so settings / level records written by SaveData survive.
 	var f := ConfigFile.new()
-	f.load(SAVE_PATH)
+	f.load(save_path)
 	f.set_value("progression", "echoes", echoes)
 	f.set_value("progression", "weapons", weapons)
 	f.set_value("progression", "equipped", equipped)
@@ -96,10 +109,10 @@ func save_state() -> void:
 		f.erase_section("awards")
 	for k in awards:
 		f.set_value("awards", k, awards[k])
-	f.save(SAVE_PATH)
+	f.save(save_path)
 	# SaveData keeps its own ConfigFile in memory: refresh it so its next save
 	# does not write stale progression back.
-	if SaveData != null and SaveData.has_method("load_data"):
+	if save_path == SAVE_PATH and SaveData != null and SaveData.has_method("load_data"):
 		SaveData.call("load_data")
 
 

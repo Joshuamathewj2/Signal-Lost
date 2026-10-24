@@ -77,6 +77,13 @@ text = "LOST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878431, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "R E S O N A N C E"
+horizontal_alignment = 1
+
 [node name="ButtonGroup" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
