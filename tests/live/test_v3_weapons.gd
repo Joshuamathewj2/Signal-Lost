@@ -134,6 +134,11 @@ func _test_kunai_throw() -> void:
 	_heavy()
 	await _until(func() -> bool: return _count(KunaiProjectile) > before, 120)
 	_check(_count(KunaiProjectile) > before, "kunai heavy throws a kunai")
+	# Clear the kunai so it cannot hit the next check's enemy.
+	for c in player.get_parent().get_children():
+		if c is KunaiProjectile:
+			c.queue_free()
+	await _frames(2)
 
 
 func _test_chain_reel() -> void:

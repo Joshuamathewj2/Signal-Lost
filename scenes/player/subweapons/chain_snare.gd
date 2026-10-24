@@ -89,10 +89,11 @@ func _on_area_entered(area: Area2D) -> void:
 func _reel(enemy: Node) -> void:
 	mode = Mode.RETRACT
 	set_deferred(&"monitoring", false)
-	if enemy is Node2D and is_instance_valid(hero):
-		var dx: float = signf(hero.global_position.x - (enemy as Node2D).global_position.x)
-		if enemy.has_method("apply_impulse"):
-			enemy.call("apply_impulse", Vector2(dx * REEL_SPEED, -140.0), 0.6)
+	# A reeled enemy is hooked: it cannot evade-dash out of this hit.
+	if "evade_cooldown" in enemy:
+		enemy.set("evade_cooldown", 1.0)
+	if "_dodge_ready_at" in enemy:
+		enemy.set("_dodge_ready_at", float(Time.get_ticks_msec()) / 1000.0 + 1.5)
 	var hc: Node = enemy.get_node_or_null("HealthComponent")
 	if hc != null and hc.has_method("take_damage"):
 		hc.call("take_damage", 2 if iron_reel else 1, Vector2.ZERO, &"chain")
@@ -104,6 +105,10 @@ func _reel(enemy: Node) -> void:
 		enemy.call("stagger", stun)
 	elif enemy.has_method("stun"):
 		enemy.call("stun", stun)
+	if enemy is Node2D and is_instance_valid(hero):
+		var dx: float = signf(hero.global_position.x - (enemy as Node2D).global_position.x)
+		if enemy.has_method("apply_impulse"):
+			enemy.call("apply_impulse", Vector2(dx * REEL_SPEED, -140.0), 0.6)
 	if is_inside_tree():
 		ParticlesFactory.spawn_hit_spark(get_parent(), global_position)
 		HitStop.freeze(get_tree(), 0.05)
