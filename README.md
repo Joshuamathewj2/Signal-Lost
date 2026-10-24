@@ -40,6 +40,9 @@ A 2D stealth-platformer exploration puzzle game built in **Godot Engine 4.4+** u
 | **Charge Sonar Pulse** | `K` (Hold) or `Left Mouse Button` | Right Trigger / `R2` |
 | **Quick Scream** | `E` (when enabled in Settings) | Right Shoulder / `R1` |
 | **Throw Decoy Beacon** | `F` | Left Shoulder / `L1` or `X` |
+| **Attack / Heavy / Parry / Dash** | `J` / `I` / `K` / `L` | `X` / `RB` / `LB` / `B` |
+| **Swap Weapon** | `Q` | D-Pad Up |
+| **Shrine (Armory)** | `E` | — |
 | **Interact / Terminal** | `E` / `Enter` | Top Action (`Y` / Triangle) |
 | **Pause Menu** | `Escape` | `Start` / `Menu` |
 | **Restart Level** | `R` | `Select` / `Back` |
@@ -64,6 +67,36 @@ Pick **CHAPTER II: UNDERCROFT** on the main menu. Six connected rooms, seven new
 | Iron Monk | flail spin hits both sides; lobs the flail at range |
 | Blood Archer / Archer | keep their distance; charged arrows are unblockable |
 | Acoustic Hunter | hears footsteps — sneak, then strike first |
+
+---
+
+## 2c. v3 "Resonance": Chapter III, the Arsenal, and the Armory
+
+Pick **CHAPTER III: CATHEDRAL OF SILENCE** on the main menu. A buried acoustic research cathedral where each room bends one sonar rule:
+
+| Room | Rule |
+|---|---|
+| Nave of the Dead Frequency | Loud pulses are jammed in the middle of the nave: whisper, and listen |
+| Bell Foundry | Bells ring when struck or sung to; three in one breath open the gate |
+| False Corridor | Some ledges are only echoes; pulse from two places to expose them |
+| The Lung | Vents breathe: inhale hushes every sound, exhale blasts the floor lane |
+| Resonance Bridge | The bridge exists only while it rings |
+| Anechoic Sanctum | **The Curator**: fake echoes → a sonar blackout → your own combo replayed at you |
+
+**Six weapons** (`Q` cycles through the ones you've unlocked, `I` = heavy):
+
+| Weapon | Heavy / trait |
+|---|---|
+| Katana | Iai heavy; parry → riposte |
+| Naginata | Impale; long reach, pierces two |
+| Twin Kunai | Throws a kunai; silent takedowns with a 90° rear cone |
+| Kusarigama | Chain: reels a foe in, or sticks as an **Echo Snare** that rings lures |
+| Odachi | **Fault Line**: the slam runs through the floor, staggering and lighting the whole platform |
+| Iron War Fan | **Gale**: shoves foes, turns arrows, throws your sound 260 px away; widest parry |
+
+**Echo Fragments** come from kills, seals, hidden caches, bosses and campaign medals. Spend them at **Echo Shrines** or in the **Armory** on behaviour upgrades: Ghost Return, Resonant Parry, Cold Dash, Lingering Echo, Execution Recovery, Iron Heart, plus weapon-specific ones. The **Awards** screen tracks 20 achievements. Villains now **learn**: pulse twice from the same spot and they triangulate you (`◎`); Phantoms counter your dash; seismic foes feel your landings through the floor.
+
+Design docs: `docs/v3/` (overview, weapons & progression, enemies & AI, Chapter III levels, implementation plan).
 
 ---
 

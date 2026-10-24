@@ -63,6 +63,16 @@ func _setup_resonance_ui() -> void:
 		echo_label.add_theme_font_size_override(&"font_size", 18)
 		echo_label.add_theme_color_override(&"font_color", Color(1, 1, 1, 0.9))
 		row.add_child(echo_label)
+		var tag := Label.new()
+		tag.text = "ECHOES"
+		tag.add_theme_font_override(&"font", preload("res://assets/fonts/Rajdhani-SemiBold.ttf"))
+		tag.add_theme_font_size_override(&"font_size", 13)
+		tag.add_theme_color_override(&"font_color", Color(1, 1, 1, 0.45))
+		row.add_child(tag)
+		# TopLeft is an HBox beside the fragment counter: keep a clear gap.
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(28, 0)
+		top_left.add_child(gap)
 		top_left.add_child(row)
 	if Progression != null:
 		Progression.echoes_changed.connect(_on_echoes_changed)

@@ -50,6 +50,9 @@ func _setup_focus_wrap() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		# Full-screen overlays (Armory, Awards, chapter complete) own Esc.
+		if not is_paused and get_tree().get_first_node_in_group(&"modal_overlay") != null:
+			return
 		if is_paused:
 			resume()
 			get_viewport().set_input_as_handled()

@@ -26,6 +26,7 @@ var _was_paused: bool = false
 
 
 func _ready() -> void:
+	add_to_group(&"modal_overlay")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = THEME
