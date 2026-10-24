@@ -30,7 +30,7 @@ func press() -> void:
 	if visual != null:
 		visual.position.y += 2.0
 	if plate_poly != null:
-		plate_poly.color = Color(0.2, 0.9, 0.4, 1)
+		plate_poly.color = Color(0.878, 0.0, 0.0, 1) # pressed: it made noise
 
 	get_tree().call_group(&"plate_doors", "on_plate")
 

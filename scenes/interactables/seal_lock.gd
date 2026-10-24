@@ -89,6 +89,6 @@ func _draw() -> void:
 		var x: float = -16.0 + float(i + 1) * slot_spacing
 		var pos := Vector2(x, 0.0)
 		var is_slot_filled: bool = (i < current_keys)
-		var col: Color = Color(0.2, 0.9, 1.0) if is_slot_filled else Color(0.4, 0.1, 0.1)
+		var col: Color = Color(1.0, 1.0, 1.0) if is_slot_filled else Color(0.878, 0.0, 0.0, 0.45)
 		draw_circle(pos, 4.0, col)
 		draw_arc(pos, 4.0, 0.0, TAU, 12, Color.WHITE if is_slot_filled else Color(0.3, 0.3, 0.3), 1.0)

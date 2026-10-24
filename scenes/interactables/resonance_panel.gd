@@ -109,9 +109,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var border_col: Color = Color.WHITE
 	if is_active:
-		border_col = Color(0.2, 0.9, 1.0) # Cyan harmony
+		border_col = Color(1.0, 1.0, 1.0) # White harmony
 	elif is_locked:
-		border_col = Color(1.0, 0.2, 0.2) # Red lockout
+		border_col = Color(0.878, 0.0, 0.0) # Red lockout
 
 	# Bulkhead outer box (32x32 centered)
 	var rect := Rect2(-16.0, -16.0, 32.0, 32.0)

@@ -89,7 +89,7 @@ func deflect(_by_actor: Node = null) -> void:
 	direction = -direction
 	rotation = direction.angle()
 	speed *= 1.2
-	modulate = Color(1.5, 1.5, 2.0, 1.0)
+	modulate = Color(1.5, 1.5, 1.5, 1.0) # deflected: white (now the hero's)
 
 func _on_body_entered(body: Node2D) -> void:
 	_handle_impact(body)

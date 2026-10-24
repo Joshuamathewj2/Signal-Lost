@@ -29,4 +29,4 @@ shape = SubResource("RectangleShape2D_damage")
 visible = false
 points = PackedVector2Array(0, 0, 0, -60)
 width = 2.0
-default_color = Color(1, 0.2, 0.1, 0.85)
+default_color = Color(0.878, 0, 0, 0.85)

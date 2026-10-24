@@ -162,8 +162,8 @@ func _test_echo_glyphs() -> Array[String]:
 	glyph.on_wavefront(pulse_w, Vector2.ZERO)
 	if not glyph.is_revealed or not glyph.is_correct_tier:
 		errs.append("EchoGlyph failed to reveal with matching whisper pulse")
-	if glyph.reveal_color != Color(0.2, 0.9, 1.0):
-		errs.append("EchoGlyph expected Cyan color on whisper, got %s" % str(glyph.reveal_color))
+	if glyph.reveal_color != Color(1.0, 1.0, 1.0):
+		errs.append("EchoGlyph expected White color on whisper, got %s" % str(glyph.reveal_color))
 
 	# Test Normal tier
 	var glyph_n := EchoGlyph.new()
@@ -182,7 +182,7 @@ func _test_echo_glyphs() -> Array[String]:
 	var pulse_s := PulseProfile.new()
 	pulse_s.id = &"scream"
 	glyph_s.on_wavefront(pulse_s, Vector2.ZERO)
-	if glyph_s.reveal_color != Color(1.0, 0.25, 0.25):
+	if glyph_s.reveal_color != Color(0.878, 0.0, 0.0):
 		errs.append("EchoGlyph expected Red color on scream, got %s" % str(glyph_s.reveal_color))
 
 	glyph.free()

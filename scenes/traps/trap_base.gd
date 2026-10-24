@@ -193,8 +193,8 @@ func disarm() -> void:
 		damage_area.monitoring = false
 		damage_area.monitorable = false
 
-	# Visual feedback: muted blue-grey disabled tint
-	modulate = Color(0.6, 0.7, 0.85, 0.5)
+	# Visual feedback: muted grey disabled tint
+	modulate = Color(0.6, 0.6, 0.6, 0.5)
 	disarmed.emit()
 	if TrapRegistry != null:
 		TrapRegistry.trap_disarmed.emit(self, data.trap_id)

@@ -39,7 +39,7 @@ func deflect(_by_actor: Node = null) -> void:
 	speed *= 1.25 # Deflected bolt accelerates
 
 	# Visual flash
-	modulate = Color(1.5, 1.5, 2.0, 1.0)
+	modulate = Color(1.5, 1.5, 1.5, 1.0) # deflected: white (now the hero's)
 	if NoiseBus != null:
 		var clink := NoiseEvent.make(global_position, 140.0, 1.5, NoiseEvent.NoiseType.COMBAT, self)
 		NoiseBus.emit_noise(clink)

@@ -15,7 +15,10 @@ DONE
 - `run_tests.gd`: ALL TESTS PASSED (42 suites, incl. test_adaptive_ai)
 - live: test_curator 33 ✓ · test_villains 67 ✓ · test_chapter2 21 ✓ · test_playground 12 ✓ · test_v3_weapons 12 ✓ · test_chapter3 47 ✓ · interactions 16 ✓
 - Curator visual checked in a windowed run in the dark (`test_curator.tscn -- --shots=<dir>`): echoes identical, Dead Air = eye only, glyphs ◆ » ◇ ◇, bell markers, low/tall waves
-- Not covered by an automated test: counter-dash and seismic sensing (code paths only; both need a live hero dash / landing)
+- Follow-up (lead request): NEW `tests/live/test_habits.tscn` PASS 29 checks — counter_dash (predicted exit, 0.35 s ! + red tint, dashes toward it, needs dash off cooldown), seismic (land / heavy felt through a wall on the same floor, not from a 64 px higher platform, not airborne), triangulation (2 pulses 90 px / <8 s → ◎ + investigate the origin at 1.25×; 200 px apart or a lure between → nothing)
+- Fixes found by it: Investigate no longer overwrites the ◎ / ≋ tell; ManifestVisual showed the literal word "question" for the `?` tell (now `?`)
+- Screenshots: `qa/shots/v3/curator_p1.png` (Echo Choir), `curator_p2.png` (Dead Air: eye only + Bell Rain markers), `curator_p3.png` (Borrowed Rhythm glyphs ◆ » ◇ ◇)
+- Re-run after the fixes: run_tests ALL PASS · test_villains 67 ✓ · test_curator 33 ✓
 
 ## Curator API (for lane C host / lane A)
 - `boss_curator.tscn` root `BossCurator`: groups `enemies` + `boss`; signals `boss_defeated`, `phase_changed(n)`, `echoes_spawned(list)`, `rhythm_started(kinds)`; `HealthComponent` 30 HP; `BOSS_ID = "curator"`

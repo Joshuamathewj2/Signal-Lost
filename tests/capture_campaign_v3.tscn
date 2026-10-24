@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/capture_campaign_v3.gd" id="1_ccv3"]
+
+[node name="CaptureCampaignV3" type="Node"]
+script = ExtResource("1_ccv3")

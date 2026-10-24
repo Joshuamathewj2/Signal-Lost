@@ -64,12 +64,12 @@ func _draw() -> void:
 		return
 	# Sealed barrier: pulsing red bars across the doorway.
 	var a: float = 0.55 + 0.25 * sin(float(Time.get_ticks_msec()) / 180.0)
-	var col := Color(1.0, 0.1, 0.1, a)
+	var col := Color(0.878, 0.0, 0.0, a)
 	var bars: int = 4
 	for i in bars:
 		var x: float = rect_size.x * (float(i) + 0.5) / float(bars)
 		draw_line(Vector2(x, 0.0), Vector2(x, rect_size.y), col, 2.0)
-	draw_rect(Rect2(Vector2.ZERO, rect_size), Color(0.8, 0.0, 0.0, 0.08))
+	draw_rect(Rect2(Vector2.ZERO, rect_size), Color(0.878, 0.0, 0.0, 0.08))
 
 func _on_body_entered(body: Node2D) -> void:
 	if not is_active:

@@ -17,5 +17,5 @@ shape = SubResource("RectangleShape2D_plate")
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="PlatePolygon" type="Polygon2D" parent="Visual"]
-color = Color(0.4, 0.8, 1, 1)
+color = Color(1, 1, 1, 0.85)
 polygon = PackedVector2Array(-12, -4, 12, -4, 12, 0, -12, 0)

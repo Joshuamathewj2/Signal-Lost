@@ -143,7 +143,7 @@ func _setup_status_ui() -> void:
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_status_label.add_theme_font_override(&"font", preload("res://assets/fonts/Rajdhani-SemiBold.ttf"))
 	_status_label.add_theme_font_size_override(&"font_size", 20)
-	_status_label.add_theme_color_override(&"font_color", Color(0.95, 0.2, 0.2, 0.95))
+	_status_label.add_theme_color_override(&"font_color", Color(0.878, 0.0, 0.0, 0.95))
 	_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_status_label)
 

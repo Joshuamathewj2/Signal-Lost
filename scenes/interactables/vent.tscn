@@ -36,7 +36,7 @@ position = Vector2(16, 16)
 [node name="ArrowIn" type="Line2D" parent="Visual/GlyphIntake"]
 points = PackedVector2Array(0, 8, 0, -4, -4, 0, 0, -4, 4, 0)
 width = 1.5
-default_color = Color(0.3, 0.8, 1, 1)
+default_color = Color(1, 1, 1, 1)
 
 [node name="GlyphOutlet" type="Node2D" parent="Visual"]
 position = Vector2(16, 16)
@@ -44,7 +44,7 @@ position = Vector2(16, 16)
 [node name="ArrowOut" type="Line2D" parent="Visual/GlyphOutlet"]
 points = PackedVector2Array(0, -8, 0, 4, -4, 0, 0, 4, 4, 0)
 width = 1.5
-default_color = Color(1, 0.7, 0.2, 1)
+default_color = Color(1, 1, 1, 1)
 
 [node name="GlyphMute" type="Node2D" parent="Visual"]
 position = Vector2(16, 16)
@@ -52,12 +52,12 @@ position = Vector2(16, 16)
 [node name="Wave" type="Line2D" parent="Visual/GlyphMute"]
 points = PackedVector2Array(-8, 0, -4, -4, 4, 4, 8, 0)
 width = 1.5
-default_color = Color(0.8, 0.3, 0.3, 1)
+default_color = Color(1, 1, 1, 0.8)
 
 [node name="Cross" type="Line2D" parent="Visual/GlyphMute"]
 points = PackedVector2Array(-6, -6, 6, 6)
 width = 1.5
-default_color = Color(1, 0.2, 0.2, 1)
+default_color = Color(0.878, 0, 0, 1)
 
 [node name="MuteArea" type="Area2D" parent="."]
 position = Vector2(16, 16)

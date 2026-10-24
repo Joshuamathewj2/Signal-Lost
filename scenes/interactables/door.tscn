@@ -51,7 +51,7 @@ position = Vector2(0, 32)
 [node name="Notch" type="Line2D" parent="Visual/GlyphKey"]
 points = PackedVector2Array(0, -6, 0, 6, 3, 2, 0, 2)
 width = 1.5
-default_color = Color(1, 0.9, 0.2, 1)
+default_color = Color(0.878, 0, 0, 1)
 
 [node name="GlyphPlate" type="Node2D" parent="Visual"]
 position = Vector2(0, 32)
@@ -59,14 +59,14 @@ position = Vector2(0, 32)
 [node name="Bar1" type="Line2D" parent="Visual/GlyphPlate"]
 points = PackedVector2Array(-3, -6, 3, -6)
 width = 1.5
-default_color = Color(0.3, 0.8, 1, 1)
+default_color = Color(0.878, 0, 0, 1)
 
 [node name="Bar2" type="Line2D" parent="Visual/GlyphPlate"]
 points = PackedVector2Array(-3, 0, 3, 0)
 width = 1.5
-default_color = Color(0.3, 0.8, 1, 1)
+default_color = Color(0.878, 0, 0, 1)
 
 [node name="Bar3" type="Line2D" parent="Visual/GlyphPlate"]
 points = PackedVector2Array(-3, 6, 3, 6)
 width = 1.5
-default_color = Color(0.3, 0.8, 1, 1)
+default_color = Color(0.878, 0, 0, 1)

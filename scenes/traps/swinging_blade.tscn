@@ -28,4 +28,4 @@ shape = SubResource("CircleShape2D_damage")
 [node name="DangerMarker" type="Line2D" parent="."]
 points = PackedVector2Array(-50, 42, -26, 62, 0, 66, 26, 62, 50, 42)
 width = 1.5
-default_color = Color(1, 0.15, 0.15, 0.5)
+default_color = Color(0.878, 0, 0, 0.5)

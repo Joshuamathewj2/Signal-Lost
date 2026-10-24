@@ -28,8 +28,20 @@
 ## Open notes
 - `test_chapter3` boss-fight checks auto-skip (note line) until lane B's `scenes/enemies/boss_curator.tscn` exists;
   they then verify the "THE CURATOR" bar title, chapter completion and the curator_slain / cathedral_cleared awards.
-- Other campaign interactables still carry legacy off-palette colours (door/one_way_door/vent cyan, keycard yellow,
-  pressure plate green, echo_glyph / seal_lock cyan). Out of the Ch III scope; I can recolour them on request.
+- Follow-up (lead request, NOT committed, awaiting review): legacy campaign props recoloured to #000/#FFF/#E00000.
+  Locked / hazard = red, interactable = white; colourblind hatch untouched.
+  Files: scenes/interactables/{door.tscn, one_way_door.tscn, vent.tscn, keycard.tscn, exit_terminal.tscn, exit_terminal.gd,
+  pressure_plate.tscn, pressure_plate.gd, resonance_panel.gd, seal_lock.gd, echo_glyph.gd (+ tier_pips(): whisper 1 / normal 2 / scream 3)};
+  scenes/traps/{arrow_trap, ceiling_spikes, falling_rock, fire_trap, floor_spikes, guillotine, rolling_boulder, spear_launcher,
+  swinging_blade, wall_blade}.tscn, arrow_trap_projectile.gd, extra_projectile.gd (deflected = white), trap_base.gd (disarmed = grey);
+  tests/test_puzzle_glyphs.gd + tests/test_puzzle_live.gd (4 colour asserts + 1 pip check, approved by lead);
+  scenes/level/{level_builder.gd (lit solid tint navy -> neutral grey), door_transition.gd (sealed-door reds -> #E00000),
+  playground_host.gd (seal counter red -> #E00000)};
+  NEW tests/capture_campaign_v3.gd/.tscn -> qa/shots/v3/campaign_*.png, final set of 7 (reviewed):
+  campaign_level02_spawn, campaign_level03_spawn, campaign_level08_{spawn, pressure_plate, vent, door, trap_base}.
+  (Level 2 / 3 prop close-ups were dropped on purpose: their door glyphs are too small to read at that zoom.)
+  Tests after recolour (final): run_tests ALL TESTS PASSED; live test_chapter2 PASS 21, test_chapter3 PASS 47, test_playground PASS 12.
+  Untouched as asked: tools/gen_rooms.py, levels/rooms/room_04_catwalks.txt.
 
 ## Requests to other lanes
 - (all answered: lane A added `interact` = E and the chapter_complete per-chapter retry)

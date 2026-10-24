@@ -31,9 +31,9 @@ func _on_count_changed(remaining: int, _total: int) -> void:
 func _update_beacon_visual() -> void:
 	if beacon_dot != null:
 		if is_locked:
-			beacon_dot.color = Color(1.0, 0.15, 0.15, 1.0) # Red locked
+			beacon_dot.color = Color(0.878, 0.0, 0.0, 1.0) # Red locked
 		else:
-			beacon_dot.color = Color(0.2, 1.0, 0.8, 1.0) # Cyan/white unlocked
+			beacon_dot.color = Color(1.0, 1.0, 1.0, 1.0) # White unlocked
 
 func _process(_delta: float) -> void:
 	if not _activated and beacon_dot != null:

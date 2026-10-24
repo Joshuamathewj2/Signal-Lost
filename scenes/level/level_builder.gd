@@ -39,7 +39,7 @@ static func build(data: LevelData, root: Node2D) -> Dictionary:
 		poly.color = Color.WHITE
 		var mat: ShaderMaterial = ShaderMaterial.new()
 		mat.shader = _flat_reveal_shader
-		mat.set_shader_parameter(&"tint", Color(0.12, 0.14, 0.18, 1.0))
+		mat.set_shader_parameter(&"tint", Color(0.14, 0.14, 0.14, 1.0))
 		poly.material = mat
 		poly.polygon = PackedVector2Array([
 			px_pos,

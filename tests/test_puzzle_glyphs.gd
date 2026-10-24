@@ -24,8 +24,8 @@ func run() -> Array[String]:
 		failures.append("EchoGlyph failed to reveal with matching whisper pulse")
 	if not glyph_whisper.is_correct_tier:
 		failures.append("EchoGlyph expected is_correct_tier=true on matching tier")
-	if glyph_whisper.reveal_color != Color(0.2, 0.9, 1.0):
-		failures.append("EchoGlyph expected cyan reveal color on whisper, got %s" % str(glyph_whisper.reveal_color))
+	if glyph_whisper.reveal_color != Color(1.0, 1.0, 1.0):
+		failures.append("EchoGlyph expected white reveal color on whisper, got %s" % str(glyph_whisper.reveal_color))
 
 	# 2. Test Normal tier reveal
 	var glyph_normal = glyph_script.new()
@@ -40,6 +40,8 @@ func run() -> Array[String]:
 		failures.append("EchoGlyph failed to reveal with matching normal pulse")
 	if glyph_normal.reveal_color != Color(1.0, 1.0, 1.0):
 		failures.append("EchoGlyph expected white reveal color on normal, got %s" % str(glyph_normal.reveal_color))
+	if glyph_whisper.tier_pips() != 1 or glyph_normal.tier_pips() != 2:
+		failures.append("EchoGlyph tier pips must tell whisper (1) from normal (2), got %d / %d" % [glyph_whisper.tier_pips(), glyph_normal.tier_pips()])
 
 	# 3. Test Scream tier reveal
 	var glyph_scream = glyph_script.new()
@@ -52,7 +54,7 @@ func run() -> Array[String]:
 	glyph_scream.on_wavefront(pulse_s, Vector2.ZERO)
 	if not glyph_scream.is_revealed:
 		failures.append("EchoGlyph failed to reveal with matching scream pulse")
-	if glyph_scream.reveal_color != Color(1.0, 0.25, 0.25):
+	if glyph_scream.reveal_color != Color(0.878, 0.0, 0.0):
 		failures.append("EchoGlyph expected red reveal color on scream, got %s" % str(glyph_scream.reveal_color))
 
 	# 4. Test Mismatched tier (Whisper glyph struck by Normal pulse)
