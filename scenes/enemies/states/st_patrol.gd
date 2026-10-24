@@ -32,11 +32,12 @@ func update(delta: float) -> void:
 	if "hearing" in actor and actor.hearing != null and "last_noise" in actor and not actor.last_noise.is_empty():
 		var n_pos: Vector2 = actor.last_noise.get("pos", actor.global_position)
 		var n_lure: bool = bool(actor.last_noise.get("lure", false))
+		var n_seismic: bool = bool(actor.last_noise.get("seismic", false))
 		actor.last_noise.clear()
 		if machine != null and machine.has_node("Track"):
 			transition(&"Track", {"pos": n_pos})
 		else:
-			transition(&"Investigate", {"pos": n_pos, "lure": n_lure})
+			transition(&"Investigate", {"pos": n_pos, "lure": n_lure, "seismic": n_seismic})
 		return
 
 	if pause_timer > 0.0:

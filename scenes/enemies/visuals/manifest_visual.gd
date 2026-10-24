@@ -28,6 +28,8 @@ const DEFAULT_MAP: Dictionary = {
 	"dash": ["dash", "run"],
 	"block": ["idle"],
 }
+## Named tells the states pass (show_tell(&"question")) -> the glyph drawn.
+const GLYPH_NAMES: Dictionary = {&"exclamation": "!", &"question": "?"}
 const LOOPING_LOCOMOTION: PackedStringArray = ["idle", "walk", "run", "jump", "fall"]
 
 @export var unit: String = ""
@@ -183,7 +185,7 @@ func set_alert(val: float) -> void:
 
 ## `duration` = total time on screen (pop 0.18 s + hold + fade 0.15 s).
 func show_tell(glyph: Variant = "!", duration: float = 0.73) -> void:
-	var text: String = "!" if glyph is StringName and glyph == &"exclamation" else str(glyph)
+	var text: String = str(GLYPH_NAMES.get(glyph, glyph)) if glyph is StringName else str(glyph)
 	tell_label.text = text
 	tell_label.modulate = Color(1.0, 0.1, 0.1, 1.0)
 	tell_label.scale = Vector2.ZERO

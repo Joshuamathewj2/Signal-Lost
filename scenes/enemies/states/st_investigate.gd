@@ -16,7 +16,8 @@ func enter(msg: Dictionary = {}) -> void:
 	_note_lure(bool(msg.get("lure", false)))
 
 	var vis: Node = actor.get_node_or_null("Visual")
-	if vis != null and vis.has_method("show_tell") and not bool(msg.get("triangulated", false)):
+	# Triangulation (◎) and seismic (≋) already showed their own tell.
+	if vis != null and vis.has_method("show_tell") and not bool(msg.get("triangulated", false)) and not bool(msg.get("seismic", false)):
 		vis.call("show_tell", &"question")
 
 	_walk_to(target_pos)
