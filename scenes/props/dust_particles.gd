@@ -19,7 +19,7 @@ func _ready() -> void:
 	emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	emission_rect_extents = Vector2(960.0, 540.0)
 
-	color = Color(0.9, 0.95, 1.0, 0.18)
+	color = Color(1.0, 1.0, 1.0, 0.18)
 	var grad := Gradient.new()
 	grad.set_color(0, Color(1.0, 1.0, 1.0, 0.0))
 	grad.set_offset(0, 0.0)

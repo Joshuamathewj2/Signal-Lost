@@ -84,23 +84,27 @@ func return_to_main_menu() -> void:
 	if main_node != null and main_node.has_method("show_main_menu"):
 		main_node.call("show_main_menu")
 
-func load_playground(room_id: String = "room_01_hub") -> void:
+## Starts a chapter run (PlaygroundHost) at room_id. Chapter II is
+## data/level.json; Chapter III is ("ch3_room_01_nave", "res://data/chapter3.json").
+## An empty room_id starts at the JSON's start_room.
+func load_playground(room_id: String = "room_01_hub", level_json_path: String = "res://data/level.json") -> void:
 	if is_transitioning:
 		return
+	var props: Dictionary = {"initial_room": room_id, "level_json_path": level_json_path}
 	var f_rect: ColorRect = _ensure_fade_rect()
 	if f_rect != null:
 		is_transitioning = true
 		var tween := create_tween()
 		tween.tween_property(f_rect, "color:a", 1.0, 0.12)
 		tween.tween_callback(func() -> void:
-			_spawn_scene_instant(PLAYGROUND_HOST_SCENE, {"initial_room": room_id})
+			_spawn_scene_instant(PLAYGROUND_HOST_SCENE, props)
 		)
 		tween.tween_property(f_rect, "color:a", 0.0, 0.13)
 		tween.tween_callback(func() -> void:
 			is_transitioning = false
 		)
 	else:
-		_spawn_scene_instant(PLAYGROUND_HOST_SCENE, {"initial_room": room_id})
+		_spawn_scene_instant(PLAYGROUND_HOST_SCENE, props)
 
 func load_atlas_preview() -> void:
 	_spawn_scene_instant(ATLAS_PREVIEW_SCENE)

@@ -2,10 +2,12 @@ class_name PlaygroundHost
 extends Node2D
 
 ## PlaygroundHost
-## Runs Chapter II "The Undercroft" (data/level.json): loads one room at a time,
-## carries the hero's HP through doors, remembers cleared rooms (a cleared seal
-## room stays empty), counts seals, deaths and time, respawns the hero at the
-## door they came in by, and ends the chapter when the Leviathan falls.
+## Runs a chapter from level_json_path (Chapter II data/level.json, Chapter III
+## data/chapter3.json): loads one room at a time, carries the hero's HP through
+## doors, remembers cleared rooms (a cleared seal room stays empty), counts
+## seals, deaths, time and loud pulses, respawns the hero at the door they came
+## in by, and ends the chapter when the boss falls. Rewards go through the
+## Progression autoload (seals, unseen clears, boss, chapter).
 
 signal seal_broken(room_id: String, seals: int)
 signal chapter_completed(stats: Dictionary)
@@ -30,6 +32,14 @@ var completed: bool = false
 var _carried_hp: int = -1
 var _status_label: Label = null
 var _intro_shown: bool = false
+## Normal + Scream pulses released during the run (Echo Minimalist award).
+var pulses_loud: int = 0
+## Detections during the run, and whether one happened in the current room.
+var detections: int = 0
+var room_detected: bool = false
+## Damage the hero took inside boss rooms (Perfect Stillness award).
+var boss_damage_taken: int = 0
+var _hooked_player: Node = null
 
 
 func _ready() -> void:
@@ -38,6 +48,11 @@ func _ready() -> void:
 	_setup_fade_overlay()
 	_setup_status_ui()
 	_load_config()
+	if GameState != null and GameState.has_signal("detected"):
+		GameState.detected.connect(_on_detected)
+	var rooms: Dictionary = level_data.get("rooms", {})
+	if not rooms.has(initial_room):
+		initial_room = str(level_data.get("start_room", initial_room))
 	load_room(initial_room, "default")
 
 
@@ -58,6 +73,52 @@ func _process(delta: float) -> void:
 
 static func format_time(t: float) -> String:
 	return "%02d:%02d" % [int(t) / 60, int(t) % 60]
+
+
+func _on_detected() -> void:
+	detections += 1
+	room_detected = true
+
+
+## Boss bar title: the boss room's boss_title, else the chapter's boss_name.
+func boss_title() -> String:
+	var r_info: Dictionary = (level_data.get("rooms", {}) as Dictionary).get(current_room_id, {})
+	return str(r_info.get("boss_title", level_data.get("boss_name", "THE LEVIATHAN")))
+
+
+## Award id of the boss in the current room ("boss_curator" -> "curator").
+func boss_id() -> String:
+	var r_info: Dictionary = (level_data.get("rooms", {}) as Dictionary).get(current_room_id, {})
+	if r_info.has("boss_id"):
+		return str(r_info["boss_id"])
+	for e in r_info.get("enemies", []):
+		var t: String = str((e as Dictionary).get("type", "")) if e is Dictionary else ""
+		if t.begins_with("boss_"):
+			return t.trim_prefix("boss_")
+	return "leviathan"
+
+
+func _is_boss_room(room_id: String) -> bool:
+	return bool(((level_data.get("rooms", {}) as Dictionary).get(room_id, {}) as Dictionary).get("boss", false))
+
+
+## Hooks the new room's hero: loud pulses and boss-room damage.
+func _hook_player(p: Node) -> void:
+	if p == null or p == _hooked_player:
+		return
+	_hooked_player = p
+	var charger: Node = p.get_node_or_null("PulseCharger")
+	if charger != null and charger.has_signal("pulse_released"):
+		charger.connect("pulse_released", func(profile: PulseProfile, _origin: Vector2) -> void:
+			if profile != null and profile.id != &"whisper":
+				pulses_loud += 1
+		)
+	var hc: Node = p.get_node_or_null("HealthComponent")
+	if hc != null and hc.has_signal("damaged"):
+		hc.connect("damaged", func(amount: int, _kb: Vector2) -> void:
+			if _is_boss_room(current_room_id) and not completed:
+				boss_damage_taken += amount
+		)
 
 
 func _setup_fade_overlay() -> void:
@@ -121,6 +182,10 @@ func _on_room_cleared(room_id: String) -> void:
 	var r_info: Dictionary = (level_data.get("rooms", {}) as Dictionary).get(room_id, {})
 	if not bool(r_info.get("seal", false)):
 		return
+	if Progression != null:
+		Progression.on_seal_broken()
+		if not room_detected:
+			Progression.on_room_cleared_unseen()
 	var n: int = seal_count()
 	seal_broken.emit(room_id, n)
 	var msg: String = "SEAL BROKEN - %d / %d" % [n, seals_required()]
@@ -172,6 +237,7 @@ func load_room(room_id: String, spawn_id: String = "default") -> void:
 	current_room = new_room
 	current_room_id = room_id
 	current_spawn_id = spawn_id
+	room_detected = false
 
 	if new_room.has_signal("room_transition_requested"):
 		new_room.connect("room_transition_requested", Callable(self, "_on_room_transition_requested"))
@@ -183,6 +249,7 @@ func load_room(room_id: String, spawn_id: String = "default") -> void:
 	# Position player at spawn, carrying HP through doors. The old room is only
 	# queued for deletion, so look for the hero inside the new room.
 	var p: Node2D = _room_player(new_room)
+	_hook_player(p)
 	if p != null:
 		var spawn_pos: Vector2 = new_room.get_spawn_pixel_position(spawn_id)
 		p.global_position = spawn_pos
@@ -240,7 +307,7 @@ func _bind_boss_bar(room: Node) -> void:
 		bar.call("bind_boss", boss)
 		var title: Label = bar.get_node_or_null("TitleLabel") as Label
 		if title != null:
-			title.text = "THE LEVIATHAN"
+			title.text = boss_title()
 		(bar as CanvasItem).modulate.a = 1.0
 	else:
 		(bar as CanvasItem).visible = false
@@ -309,13 +376,20 @@ func _on_boss_defeated(_room_id: String) -> void:
 	if completed:
 		return
 	completed = true
-	_prompt("THE LEVIATHAN FALLS")
+	_prompt(boss_title() + " FALLS")
 	var stats: Dictionary = {
 		"chapter": int(level_data.get("chapter", 2)),
 		"time": elapsed,
 		"deaths": deaths,
 		"seals": seal_count(),
+		"detections": detections,
+		"pulses_loud": pulses_loud,
+		"level_json_path": level_json_path,
+		"start_room": str(level_data.get("start_room", initial_room)),
 	}
+	if Progression != null:
+		Progression.on_boss_defeated(boss_id(), boss_damage_taken)
+		Progression.on_chapter_completed(stats)
 	var save_res: Dictionary = {}
 	if SaveData != null and SaveData.has_method("save_chapter_result"):
 		save_res = SaveData.save_chapter_result(int(stats["chapter"]), stats)

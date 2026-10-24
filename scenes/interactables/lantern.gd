@@ -31,7 +31,7 @@ func _ready() -> void:
 	light.name = "LanternGlow"
 	light.texture = RevealTextureFactory.get_texture()
 	light.texture_scale = 0.625 # ~160 px radius
-	light.color = Color(1.0, 0.92, 0.8, 1.0)
+	light.color = Color(1.0, 1.0, 1.0, 1.0)
 	light.energy = base_energy
 	light.range_item_cull_mask = 7
 	light.shadow_enabled = true

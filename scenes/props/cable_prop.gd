@@ -32,6 +32,18 @@ func _ready() -> void:
 	cable_line.material = mat
 	add_child(cable_line)
 	_update_curve()
+	# Environmental motion reads sound: a loud noise on screen jolts the cable.
+	if NoiseBus != null:
+		NoiseBus.noise_emitted.connect(_on_noise)
+
+func _on_noise(event: NoiseEvent) -> void:
+	if event == null or event.loudness < 1.2 or not is_inside_tree():
+		return
+	var cam: Camera2D = get_viewport().get_camera_2d()
+	var k: float = 1.0
+	if cam != null:
+		k = clampf(1.0 - cam.get_screen_center_position().distance_to(event.position) / 900.0, 0.0, 1.0)
+	sway_velocity += event.loudness * k * 14.0 * (1.0 if randf() < 0.5 else -1.0)
 
 func _physics_process(delta: float) -> void:
 	# Ambient gentle swaying

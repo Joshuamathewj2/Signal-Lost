@@ -37,9 +37,9 @@ func load_level(path: String) -> void:
 
 	var map_px := Rect2(0, 0, data.width * 32, data.height * 32)
 
-	# 1. Background
+	# 1. Background (";theme=cathedral" in the room header picks the Chapter III set)
 	if background_root != null:
-		BackgroundBuilder.build(background_root, map_px, data.seed)
+		BackgroundBuilder.build(background_root, map_px, data.seed, BackgroundBuilder.theme_of(data))
 
 	# 2. Solids, OneWays, Edges
 	LevelBuilder.build(data, self)

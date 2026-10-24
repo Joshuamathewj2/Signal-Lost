@@ -24,7 +24,21 @@ func emit_noise_event(event: NoiseEvent) -> void:
 func emit_noise_params(pos: Vector2, rad: float, loud: float, n_type: int = 0, src: Node = null) -> void:
 	emit_noise(NoiseEvent.make(pos, rad, loud, n_type as NoiseEvent.NoiseType, src))
 
+## Damper hook: nodes in group `noise_dampers` with dampen(event) -> float
+## scale the event's loudness and radius (e.g. the Lung's inhale, x0.15).
+func apply_dampers(event: NoiseEvent) -> void:
+	if event == null or not is_inside_tree():
+		return
+	var k: float = 1.0
+	for d in get_tree().get_nodes_in_group(&"noise_dampers"):
+		if is_instance_valid(d) and d.has_method("dampen"):
+			k *= clampf(float(d.call("dampen", event)), 0.0, 1.0)
+	if k < 1.0:
+		event.loudness *= k
+		event.radius *= k
+
 func emit_noise(event: NoiseEvent) -> void:
+	apply_dampers(event)
 	# Vent routing: if event within 96 px of an intake and event.source is not a vent -> after 0.2s emit at outlet
 	var is_source_vent: bool = event.source != null and (event.source.is_in_group(&"vent_intakes") or event.source.is_in_group(&"vent_outlets") or event.source.is_in_group(&"vent_mutes"))
 	if not is_source_vent:

@@ -2,6 +2,7 @@ class_name PlaygroundRoom
 extends LevelRoot
 
 const DOOR_TRANSITION_SCRIPT: Script = preload("res://scenes/level/door_transition.gd")
+const PROP_SPAWNER_SCRIPT: Script = preload("res://scenes/level/prop_spawner.gd")
 
 signal room_transition_requested(target_room: String, target_spawn: String)
 ## Every villain listed for this room in level.json is dead.
@@ -16,6 +17,9 @@ var doors_node: Node2D = null
 ## Set by the host before entering: a cleared room stays empty.
 var skip_enemies: bool = false
 var spawned_enemies: Array[Node2D] = []
+## Chapter props (room_data.props) spawned by PropSpawner.
+var spawned_props: Array[Node2D] = []
+var props_node: Node2D = null
 var _alive: int = 0
 
 func _ready() -> void:
@@ -24,7 +28,16 @@ func _ready() -> void:
 		level_path = str(room_data["txt_file"])
 	super._ready()
 	_setup_doors()
+	_spawn_room_props()
 	_spawn_room_enemies()
+
+func _spawn_room_props() -> void:
+	if not room_data.has("props") or (room_data["props"] as Array).is_empty():
+		return
+	props_node = Node2D.new()
+	props_node.name = "Props"
+	add_child(props_node)
+	spawned_props = PROP_SPAWNER_SCRIPT.spawn_props(room_data["props"] as Array, props_node, room_id)
 
 func _load_room_config() -> void:
 	if not FileAccess.file_exists(level_json_path):
@@ -98,13 +111,17 @@ func _spawn_room_enemies() -> void:
 		_alive += 1
 		if inst.has_signal("boss_defeated"):
 			inst.connect("boss_defeated", func() -> void:
+				_reward_kill(inst)
 				boss_defeated.emit(room_id)
 				_on_enemy_down(inst)
 			)
 		else:
 			var hc: Node = inst.get_node_or_null("HealthComponent")
 			if hc != null:
-				hc.connect("died", func(_cause: StringName) -> void: _on_enemy_down(inst))
+				hc.connect("died", func(_cause: StringName) -> void:
+					_reward_kill(inst)
+					_on_enemy_down(inst)
+				)
 		# Lost to a pit / out-of-bounds cleanup without dying still counts.
 		inst.tree_exiting.connect(func() -> void:
 			if is_inside_tree() and not is_queued_for_deletion():
@@ -113,6 +130,14 @@ func _spawn_room_enemies() -> void:
 
 
 var _downed: Dictionary = {}
+
+## ◈ for a villain killed in a chapter room (rooms run by a PlaygroundHost).
+func _reward_kill(inst: Node) -> void:
+	if _downed.has(inst) or Progression == null:
+		return
+	var p: Node = get_parent()
+	if p != null and p.is_in_group(&"chapter_host"):
+		Progression.on_enemy_killed(inst)
 
 func _on_enemy_down(inst: Node) -> void:
 	if _downed.has(inst):

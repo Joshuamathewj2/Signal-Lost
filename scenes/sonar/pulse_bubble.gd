@@ -12,6 +12,9 @@ var brightness: float = 0.0
 var ring_alpha: float = 0.0
 var profile: PulseProfile = null
 var origin: Vector2 = Vector2.ZERO
+## Per-bubble hold multiplier (the "lingering_echo" upgrade). The shared
+## PulseProfile resource is never mutated; only the visual hold changes.
+var hold_mult: float = 1.0
 
 func _ready() -> void:
 	visible = false
@@ -42,6 +45,7 @@ func start(p_profile: PulseProfile, p_origin: Vector2) -> void:
 	radius = 0.0
 	brightness = 1.0
 	ring_alpha = 1.0
+	hold_mult = 1.6 if (Progression != null and Progression.has_upgrade("lingering_echo")) else 1.0
 
 	if light != null:
 		light.texture_scale = 0.01
@@ -57,7 +61,7 @@ func _process(delta: float) -> void:
 	var t_exp: float = profile.expand_time()
 
 	radius = MathUtil.wave_radius(profile.reveal_radius, age, t_exp)
-	brightness = MathUtil.bubble_brightness(age, t_exp, profile.hold_time, profile.fade_time, cfg.ghost_energy, cfg.ghost_time)
+	brightness = MathUtil.bubble_brightness(age, t_exp, profile.hold_time * hold_mult, profile.fade_time, cfg.ghost_energy, cfg.ghost_time)
 	ring_alpha = MathUtil.ring_alpha(age, t_exp, cfg.ring_fade_time)
 
 	if brightness < 0.0:

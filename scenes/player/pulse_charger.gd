@@ -75,6 +75,18 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_released(&"pulse"):
 			_release_pulse()
 
+## The dead zone (group `dead_zones`) that blocks a pulse of `tier` at `pos`, or null.
+static func dead_zone_blocking(tree: SceneTree, pos: Vector2, tier: int) -> Node:
+	if tree == null:
+		return null
+	for z in tree.get_nodes_in_group(&"dead_zones"):
+		if not is_instance_valid(z) or not z.has_method("contains"):
+			continue
+		var max_t: int = int(z.get("max_tier")) if z.get("max_tier") != null else 0
+		if tier > max_t and bool(z.call("contains", pos)):
+			return z
+	return null
+
 func _release_pulse() -> void:
 	is_charging = false
 	var cfg: GameConfigData = GameConfig.data
@@ -96,6 +108,13 @@ func _release_pulse() -> void:
 				if (j as Node2D).global_position.distance_to(player.global_position) <= rad:
 					pulse_failed.emit()
 					return
+		# Dead frequency zones (Chapter III): pulses above max_tier turn to static.
+		var dz: Node = dead_zone_blocking(get_tree(), player.global_position, affordable)
+		if dz != null:
+			if dz.has_method("fail_burst"):
+				dz.call("fail_burst", player.global_position, player)
+			pulse_failed.emit()
+			return
 
 	var chosen_profile: PulseProfile = GameConfig.pulse_for_tier(affordable)
 	if chosen_profile == null:

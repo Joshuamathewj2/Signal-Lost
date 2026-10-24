@@ -97,10 +97,10 @@ func _draw() -> void:
 	var bob_pos := Vector2(sin(swing_angle) * cord_length, cos(swing_angle) * cord_length)
 
 	# Cord
-	draw_line(anchor, bob_pos, Color(0.6, 0.6, 0.6, 0.8), 1.0)
+	draw_line(anchor, bob_pos, Color(1.0, 1.0, 1.0, 0.5), 1.0)
 
 	# Lantern Bell
-	var col: Color = Color(0.2, 0.9, 1.0) if is_rung else Color.WHITE
+	var col: Color = Color(0.878, 0.0, 0.0) if is_rung else Color.WHITE
 	draw_circle(bob_pos, 12.0, Color(0.05, 0.05, 0.05, 0.95))
 	draw_arc(bob_pos, 12.0, 0.0, TAU, 20, col, 1.5)
 

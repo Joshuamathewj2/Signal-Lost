@@ -399,3 +399,167 @@ static func make_random_prop(pos: Vector2, color: Color, rng: RandomNumberGenera
 			return make_steam_pipe(pos, color, rng)
 		_:
 			return make_machine_block(pos, Vector2(rng.randf_range(50.0, 90.0), rng.randf_range(40.0, 80.0)), color, rng)
+
+
+# --- v3 megacity set (line-work only; see BgSketch for the palette budget) ------
+
+## A vanishing megacity tower as white wireframe with a window grid. Some are
+## snapped in half: the top block leans away over a jagged red structural scar.
+static func make_wire_tower(base: Vector2, w: float, h: float, rng: RandomNumberGenerator, snapped: bool = false) -> Node2D:
+	var sk := BgSketch.new()
+	sk.name = "WireTower"
+	sk.position = base
+	var a: float = rng.randf_range(0.07, 0.12)
+	var white := Color(1, 1, 1, a)
+	var win := Color(1, 1, 1, a * 0.55)
+	var break_y: float = -h * rng.randf_range(0.45, 0.7) if snapped else -h
+	# Lower block (or the whole tower).
+	sk.poly(PackedVector2Array([Vector2(0, 0), Vector2(0, break_y), Vector2(w, break_y), Vector2(w, 0)]), white, 1.0)
+	_window_grid(sk, Rect2(4, break_y + 6, w - 8, -break_y - 12), win, rng)
+	if not snapped:
+		sk.line(Vector2(0, -h), Vector2(w, -h), white, 1.0)
+		if rng.randf() < 0.6:
+			var mx: float = w * rng.randf_range(0.3, 0.7)
+			sk.line(Vector2(mx, -h), Vector2(mx, -h - rng.randf_range(24.0, 70.0)), white, 1.0)
+		# Setback crown.
+		if rng.randf() < 0.5:
+			var inset: float = w * 0.2
+			sk.poly(PackedVector2Array([Vector2(inset, -h), Vector2(inset, -h - 28), Vector2(w - inset, -h - 28), Vector2(w - inset, -h)]), white, 1.0)
+		return sk
+	# Jagged scar across the break, in red.
+	var scar := PackedVector2Array()
+	var steps: int = maxi(4, int(w / 10.0))
+	for i in range(steps + 1):
+		var x: float = w * float(i) / float(steps)
+		scar.append(Vector2(x, break_y + rng.randf_range(-9.0, 9.0)))
+	sk.poly(scar, Color(0.878, 0, 0, rng.randf_range(0.22, 0.33)), 1.5)
+	# Cracks running down from the scar.
+	for i in range(rng.randi_range(1, 3)):
+		var cx: float = rng.randf_range(w * 0.15, w * 0.85)
+		var crack := PackedVector2Array([Vector2(cx, break_y)])
+		var cy: float = break_y
+		for j in range(4):
+			cy += rng.randf_range(10.0, 26.0)
+			crack.append(Vector2(cx + rng.randf_range(-8.0, 8.0), cy))
+		sk.poly(crack, Color(0.878, 0, 0, 0.2), 1.0)
+	# The upper block, leaning off the break.
+	var top_h: float = h + break_y
+	var lean: float = rng.randf_range(-0.22, 0.22)
+	var pivot := Vector2(w if lean > 0.0 else 0.0, break_y - 6.0)
+	var corners: Array[Vector2] = [Vector2(0, break_y - 6.0), Vector2(0, break_y - 6.0 - top_h), Vector2(w, break_y - 6.0 - top_h), Vector2(w, break_y - 6.0)]
+	var top := PackedVector2Array()
+	for c in corners:
+		top.append(pivot + (c - pivot).rotated(lean))
+	sk.poly(top, white, 1.0, true)
+	for i in range(1, 4):
+		var t: float = float(i) / 4.0
+		sk.line(top[0].lerp(top[1], t), top[3].lerp(top[2], t), win, 1.0)
+	return sk
+
+
+static func _window_grid(sk: BgSketch, r: Rect2, col: Color, rng: RandomNumberGenerator) -> void:
+	if r.size.x < 8.0 or r.size.y < 8.0:
+		return
+	var cols: int = maxi(1, int(r.size.x / rng.randf_range(10.0, 16.0)))
+	var rows: int = maxi(1, int(r.size.y / rng.randf_range(12.0, 20.0)))
+	for i in range(1, cols):
+		var x: float = r.position.x + r.size.x * float(i) / float(cols)
+		sk.line(Vector2(x, r.position.y), Vector2(x, r.end.y), col, 1.0)
+	for j in range(1, rows):
+		if rng.randf() < 0.75:
+			var y: float = r.position.y + r.size.y * float(j) / float(rows)
+			sk.line(Vector2(r.position.x, y), Vector2(r.end.x, y), col, 1.0)
+
+
+## A slowly drifting broken fragment: torii, stair flight or pipe segment.
+static func make_fragment(pos: Vector2, rng: RandomNumberGenerator, kind: int = -1) -> Node2D:
+	var sk := BgSketch.new()
+	sk.name = "Fragment"
+	sk.position = pos
+	var white := Color(1, 1, 1, rng.randf_range(0.1, 0.16))
+	var red := Color(0.878, 0, 0, rng.randf_range(0.18, 0.3))
+	var s: float = rng.randf_range(0.7, 1.3)
+	var k: int = kind if kind >= 0 else rng.randi_range(0, 2)
+	match k:
+		0:
+			# Broken torii: one pillar snapped, the kasagi tilted.
+			sk.line(Vector2(-22, 30) * s, Vector2(-20, -24) * s, white, 1.5)
+			sk.line(Vector2(22, 4) * s, Vector2(20, -24) * s, white, 1.5)
+			sk.poly(PackedVector2Array([Vector2(-34, -26) * s, Vector2(0, -31) * s, Vector2(34, -27) * s]), white, 2.0)
+			sk.line(Vector2(-26, -16) * s, Vector2(26, -16) * s, white, 1.0)
+			sk.poly(PackedVector2Array([Vector2(18, 4) * s, Vector2(21, 8) * s, Vector2(24, 3) * s, Vector2(26, 7) * s]), red, 1.0)
+		1:
+			# A flight of stairs, torn at both ends.
+			var pts := PackedVector2Array()
+			var x: float = -36.0
+			var y: float = 18.0
+			pts.append(Vector2(x, y) * s)
+			for i in range(6):
+				y -= 8.0
+				pts.append(Vector2(x, y) * s)
+				x += 12.0
+				pts.append(Vector2(x, y) * s)
+			sk.poly(pts, white, 1.5)
+			sk.line(Vector2(-36, 26) * s, Vector2(36, -22) * s, white, 1.0)
+			sk.line(Vector2(36, -30) * s, Vector2(40, -20) * s, red, 1.0)
+		_:
+			# Pipe segment with flanges, one end sheared.
+			var L: float = rng.randf_range(50.0, 90.0) * s
+			sk.line(Vector2(-L * 0.5, -5), Vector2(L * 0.5, -5), white, 1.0)
+			sk.line(Vector2(-L * 0.5, 5), Vector2(L * 0.5, 5), white, 1.0)
+			sk.line(Vector2(-L * 0.5, -8), Vector2(-L * 0.5, 8), white, 2.0)
+			sk.poly(PackedVector2Array([Vector2(L * 0.5, -5), Vector2(L * 0.5 + 4, -1), Vector2(L * 0.5 - 2, 2), Vector2(L * 0.5 + 3, 5)]), red, 1.0)
+	sk.rotation = rng.randf_range(-0.5, 0.5)
+	sk.drift_amp = Vector2(rng.randf_range(6.0, 16.0), rng.randf_range(8.0, 20.0))
+	sk.drift_speed = rng.randf_range(0.12, 0.25)
+	sk.spin_speed = rng.randf_range(-0.03, 0.03)
+	return sk
+
+
+## Wireframe truss gantry (mid layer, megacity).
+static func make_wire_gantry(pos: Vector2, length: float, rng: RandomNumberGenerator) -> Node2D:
+	var sk := BgSketch.new()
+	sk.name = "WireGantry"
+	sk.position = pos
+	var white := Color(1, 1, 1, rng.randf_range(0.08, 0.13))
+	var h: float = 14.0
+	sk.line(Vector2(0, 0), Vector2(length, 0), white, 1.0)
+	sk.line(Vector2(0, h), Vector2(length, h), white, 1.0)
+	var x: float = 0.0
+	var up: bool = true
+	while x < length:
+		var nx: float = minf(x + 16.0, length)
+		sk.line(Vector2(x, 0.0 if up else h), Vector2(nx, h if up else 0.0), white, 1.0)
+		up = not up
+		x = nx
+	# Hanging struts.
+	for i in range(rng.randi_range(1, 2)):
+		var sx: float = rng.randf_range(10.0, length - 10.0)
+		sk.line(Vector2(sx, h), Vector2(sx, h + rng.randf_range(40.0, 120.0)), white, 1.0)
+	return sk
+
+
+## Shoji lattice as pure outline (mid layer, megacity).
+static func make_wire_shoji(pos: Vector2, size: Vector2, rng: RandomNumberGenerator) -> Node2D:
+	var sk := BgSketch.new()
+	sk.name = "WireShoji"
+	sk.position = pos
+	var white := Color(1, 1, 1, rng.randf_range(0.07, 0.11))
+	sk.rect(Rect2(Vector2.ZERO, size), white, 1.5)
+	var cx: float = 22.0
+	while cx < size.x - 4.0:
+		sk.line(Vector2(cx, 0), Vector2(cx, size.y), Color(1, 1, 1, white.a * 0.6), 1.0)
+		cx += 22.0
+	var ry: float = 20.0
+	while ry < size.y - 4.0:
+		sk.line(Vector2(0, ry), Vector2(size.x, ry), Color(1, 1, 1, white.a * 0.6), 1.0)
+		ry += 20.0
+	# A torn corner.
+	if rng.randf() < 0.5:
+		sk.poly(PackedVector2Array([Vector2(size.x - 30, size.y), Vector2(size.x - 18, size.y - 14), Vector2(size.x, size.y - 22)]), Color(0.878, 0, 0, 0.22), 1.0)
+	return sk
+
+
+## White catenary cable that sways (harder after loud noise, see CableProp).
+static func make_wire_cable(p1: Vector2, p2: Vector2, rng: RandomNumberGenerator) -> Node2D:
+	return make_hanging_cable(p1, p2, Color(1, 1, 1, rng.randf_range(0.08, 0.14)), rng)
