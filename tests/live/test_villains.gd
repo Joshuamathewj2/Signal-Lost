@@ -1,12 +1,13 @@
 extends Node
 
-## Live test for Chapter II villains + Leviathan (headless):
+## Live test for Chapter II villains, the v3 Choir and the Leviathan (headless):
 ##   godot --headless --path . res://tests/live/test_villains.tscn
 ## For every manifest villain: spawn it facing the hero, keep the room lit,
 ## let its own AI (Patrol -> Chase -> Attack) run, and require the hero to
 ## take damage. Then it must die cleanly. Warden: frontal guard blocks, a hit
-## from behind lands. Leviathan: every attack fires, phases 1->2->3 on damage,
-## boss_defeated on death.
+## from behind lands. Choir: red halo, Bell Warden's blocked shield rings,
+## Silent Executioner is hyper-armoured. Leviathan: every attack fires, phases
+## 1->2->3 on damage, boss_defeated on death.
 ## Exit 0 = all checks pass.
 
 const LEVEL_ROOT: PackedScene = preload("res://scenes/level/level_root.tscn")
@@ -14,7 +15,10 @@ const GALLERY: String = "res://levels/test_villain_gallery.txt"
 const KINDS: Dictionary = {
 	"phantom": 44.0, "warden": 50.0, "executioner": 54.0, "iron_monk": 46.0,
 	"blood_archer": 190.0, "archer": 220.0, "acoustic_hunter": 180.0,
+	"echo_phantom": 44.0, "bell_warden": 50.0, "cantor": 220.0, "seismic_monk": 46.0,
+	"silent_executioner": 54.0,
 }
+const CHOIR: PackedStringArray = ["echo_phantom", "bell_warden", "cantor", "seismic_monk", "silent_executioner"]
 
 var level: Node2D = null
 var player: Node2D = null
@@ -75,6 +79,7 @@ func _run() -> void:
 	for kind in KINDS:
 		await _test_villain(kind, float(KINDS[kind]))
 	await _test_warden_guard()
+	await _test_choir_traits()
 	await _test_boss()
 	_report()
 
@@ -84,6 +89,8 @@ func _test_villain(kind: String, dx: float) -> void:
 	await _frames(5)
 	var v: Node2D = _spawn(kind, dx)
 	await _frames(3)
+	var has_halo: bool = v.get_node_or_null("Visual/Halo") != null
+	_check(has_halo == CHOIR.has(kind), "%s: red halo %s" % [kind, "shown" if CHOIR.has(kind) else "absent"])
 	var hp0: int = _player_hp()
 	var saw_attack: bool = false
 	var t: int = 0
@@ -129,6 +136,25 @@ func _test_warden_guard() -> void:
 	_check(not bool(w.call("intercept_hit", heavy)), "warden: heavy (60 poise) hit breaks through the shield")
 
 
+func _test_choir_traits() -> void:
+	await _new_level()
+	await _frames(3)
+	var w: Node2D = _spawn("bell_warden", 120.0)
+	w.process_mode = Node.PROCESS_MODE_DISABLED
+	await _frames(2)
+	var rang: Array = [false]
+	w.connect(&"shield_rang", func() -> void: rang[0] = true)
+	var light: Area2D = _hero_hitbox(1, 20.0)
+	light.global_position = w.global_position + Vector2(-20.0, 0.0)
+	_check(bool(w.call("intercept_hit", light)) and rang[0], "bell_warden: blocked frontal hit rings the shield")
+	var ex: Node2D = _spawn("silent_executioner", -160.0)
+	await _frames(2)
+	_check(bool(ex.call("is_hyper_armored")), "silent_executioner: hyper-armoured")
+	var ph: Node2D = _spawn("echo_phantom", 200.0)
+	await _frames(2)
+	_check(int((ph.get_node("HealthComponent") as HealthComponent).max_health) == 5, "echo_phantom: 5 HP from the Choir table")
+
+
 func _test_boss() -> void:
 	await _new_level()
 	await _frames(3)
@@ -148,7 +174,8 @@ func _test_boss() -> void:
 	var phases: Array[int] = []
 	boss.phase_changed.connect(func(n: int) -> void: phases.append(n))
 	var hc: HealthComponent = boss.get_node("HealthComponent") as HealthComponent
-	hc.take_damage(9, Vector2.ZERO, &"test")
+	_check(hc.max_health == 28, "leviathan: 28 HP after the v3 pass (got %d)" % hc.max_health)
+	hc.take_damage(hc.current_health - int(floor(float(hc.max_health) * 0.66)), Vector2.ZERO, &"test")
 	await _frames(100)
 	_check(boss.phase == 2, "leviathan: phase 2 at <=66%% HP (hp %d)" % hc.current_health)
 
@@ -160,7 +187,7 @@ func _test_boss() -> void:
 		_check(_player_hp() < before, "leviathan: %s damages the hero" % atk)
 		boss.action = BossLeviathan.Action.IDLE
 
-	hc.take_damage(8, Vector2.ZERO, &"test")
+	hc.take_damage(hc.current_health - int(floor(float(hc.max_health) * 0.33)), Vector2.ZERO, &"test")
 	await _frames(100)
 	_check(boss.phase == 3 and phases == [2, 3], "leviathan: phase 3 at <=33%% HP, phases %s" % str(phases))
 

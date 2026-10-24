@@ -2,8 +2,8 @@
  "manifest": "archer",
  "_doc": "Concealed sniper. Waits crouched, rolls away when rushed, mixes quick shots with a charged unblockable arrow.",
  "weight_class": "light",
- "health": 3,
- "poise": 35,
+ "health": 4,
+ "poise": 42,
  "bar_y": -42,
  "keep_distance": 200,
  "locomotion": {
@@ -68,7 +68,7 @@
    "telegraph": 0.55,
    "active": 0.15,
    "recovery": 0.4,
-   "cooldown": 1.2,
+   "cooldown": 1.02,
    "weight": 3,
    "damage": 1,
    "poise": 20,
@@ -86,7 +86,7 @@
    "telegraph": 1.0,
    "active": 0.15,
    "recovery": 0.6,
-   "cooldown": 4.0,
+   "cooldown": 3.4,
    "weight": 1,
    "damage": 2,
    "poise": 50,
@@ -103,12 +103,16 @@
    "telegraph": 0.1,
    "active": 0.3,
    "recovery": 0.2,
-   "cooldown": 2.2,
+   "cooldown": 1.87,
    "weight": 4,
    "distance": 128,
    "tint": false,
    "anim_telegraph": "alert",
    "anim_strike": "roll"
   }
+ ],
+ "hears": [
+  0,
+  7
  ]
 }

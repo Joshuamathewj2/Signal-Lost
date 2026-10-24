@@ -1,9 +1,14 @@
-"""Generate the Chapter II villain roster: data/enemies/<kind>.json + scenes/enemies/<kind>.tscn.
+"""Generate the villain roster: data/enemies/<kind>.json + scenes/enemies/<kind>.tscn.
 
 Every villain = enemy_base.tscn + ManifestVisual (data/manifests/<unit>.json art)
 + Fighter locomotion + StVillainAttack driven by the "attacks" list below.
+Chapter II roster = VILLAINS; v3 applies the global difficulty pass + chains on
+top of it (docs/v3/V3_ENEMIES_AI.md section 3). Chapter III "Choir" = CHOIR, built
+from the passed Chapter II specs with their own art unit ("manifest" override),
+HP / poise from the spec table and a red halo.
 Re-run after tuning:  python tools/gen_villains.py
 """
+import copy
 import json
 import os
 
@@ -80,10 +85,7 @@ VILLAINS = {
              "anim_telegraph": "windup", "anim_strike": "slam"},
             {"name": "sweep", "type": "melee", "range": 76, "reach": 74, "telegraph": 0.60, "active": 0.16,
              "recovery": 0.60, "cooldown": 2.4, "weight": 2, "damage": 2, "poise": 45, "knockback": 320,
-             "anim_telegraph": "windup", "anim_strike": "sweep", "then": "drag_finish"},
-            {"name": "drag_finish", "type": "lunge", "range": 0, "reach": 50, "telegraph": 0.10, "active": 0.25,
-             "recovery": 0.70, "cooldown": 0.0, "weight": 0, "damage": 1, "poise": 30, "knockback": 200,
-             "lunge_speed": 120, "tint": False, "anim_telegraph": "drag", "anim_strike": "drag"},
+             "anim_telegraph": "windup", "anim_strike": "sweep"},
         ],
     },
     "iron_monk": {
@@ -170,6 +172,114 @@ VILLAINS = {
     },
 }
 
+# --- v3 difficulty pass (Chapter II + III) -------------------------------------
+
+DIFFICULTY = {"health_add": 1, "poise_mult": 1.2, "cooldown_mult": 0.85}
+
+# attack -> follow-up chained right after its active frames (telegraph x0.6, >= 0.3 s)
+CHAINS = {
+    "phantom": {"slash": "dash_slash"},
+    "warden": {"shield_bash": "skewer"},
+    "executioner": {"sweep": "cleaver_slam"},
+    "iron_monk": {"flail_spin": "chain_throw"},  # the spec's "flail lob"
+}
+
+# NoiseType ids villains hear (PULSE 0, LAND 2, IMPACT 3, DECOY 7). The shared
+# kenshi / yumi profiles hear nothing, so AcousticMemory needs these.
+HEARS_CH2 = [0, 7]
+HEARS_CHOIR = [0, 2, 3, 7]
+
+
+def _attack(spec, name):
+    for a in spec["attacks"]:
+        if a["name"] == name:
+            return a
+    raise KeyError(name)
+
+
+def difficulty_pass(kind, spec):
+    out = copy.deepcopy(spec)
+    out["health"] = spec["health"] + DIFFICULTY["health_add"]
+    out["poise"] = round(spec["poise"] * DIFFICULTY["poise_mult"])
+    for a in out["attacks"]:
+        a["cooldown"] = round(a["cooldown"] * DIFFICULTY["cooldown_mult"], 3)
+    for src, dst in CHAINS.get(kind, {}).items():
+        _attack(out, dst)  # must exist
+        _attack(out, src)["chain"] = dst
+    out.setdefault("hears", list(HEARS_CH2))
+    return out
+
+
+PASSED = {kind: difficulty_pass(kind, spec) for kind, spec in VILLAINS.items()}
+
+
+def choir(base, art, cls, doc, health, poise, attacks, **extra):
+    """A Choir villain: a passed Chapter II spec, new numbers, new behaviour, red halo."""
+    spec = copy.deepcopy(PASSED[base])
+    spec.update({"_doc": doc, "class": cls, "manifest": art, "health": health, "poise": poise,
+                 "halo": True, "hears": list(HEARS_CHOIR), "attacks": attacks})
+    spec.update(extra)
+    return spec
+
+
+def _a(base, attack_name, **over):
+    a = copy.deepcopy(_attack(PASSED[base], attack_name))
+    a.pop("chain", None)
+    a.update(over)
+    return a
+
+
+CHOIR = {
+    "echo_phantom": choir(
+        "phantom", "phantom", "EchoPhantom",
+        "Choir duelist. Reads your dash: predicts the exit and dashes there (! 0.35 s). Slash chains into a dash.",
+        5, 45, [
+            _a("phantom", "slash", chain="dash_slash"),
+            _a("phantom", "double_slash"),
+            _a("phantom", "dash_slash"),
+        ], counter_dash=True, weight_class="light"),
+    "bell_warden": choir(
+        "warden", "warden", "BellWarden",
+        "Choir jailer. Frontal guard; a blocked blow rings the shield (reveals it, r 160). Bash chains into the skewer.",
+        7, 95, [
+            _a("warden", "thrust"),
+            _a("warden", "skewer", tell="!"),
+            _a("warden", "shield_bash", chain="skewer"),
+        ], frontal_guard=True, shield_ring=True, weight_class="medium"),
+    "cantor": choir(
+        "archer", "archer", "Cantor",
+        "Choir bowman. Arrows ricochet off walls once (white flash). 3-arrow chord volley, rolls away when rushed.",
+        3, 35, [
+            _a("archer", "quick_shot", name="snap_shot", ricochet=1),
+            {"name": "chord_volley", "type": "projectile", "range": 400, "min_range": 70, "max_dy": 180,
+             "telegraph": 0.80, "active": 0.15, "recovery": 0.60, "cooldown": round(3.0 * 0.85, 3), "weight": 2,
+             "count": 3, "spread": 18, "damage": 1, "poise": 20, "speed": 480, "ricochet": 1,
+             "projectile_anim": "arrow", "anim_telegraph": "aim", "anim_strike": "release", "tell": "!"},
+            _a("archer", "roll_away"),
+        ], weight_class="light"),
+    "seismic_monk": choir(
+        "iron_monk", "iron_monk", "SeismicMonk",
+        "Choir flail monk. Feels land / dash / heavy / fault-line through the floor (same height, <= 420 px, through walls). Spin chains into the lob; ground pound shockwave.",
+        7, 110, [
+            _a("iron_monk", "flail_spin", chain="flail_lob"),
+            _a("iron_monk", "chain_throw", name="flail_lob"),
+            {"name": "ground_pound", "type": "shockwave", "range": 52, "reach": 48, "telegraph": 0.70,
+             "active": 0.18, "recovery": 0.70, "cooldown": round(3.2 * 0.85, 3), "weight": 2, "damage": 2,
+             "poise": 50, "knockback": 280, "radius": 104, "shake": 0.4, "fx": "crescent", "fx_y": 16,
+             "anim_telegraph": "idle", "anim_strike": "chain_throw", "tell": "!"},
+        ], seismic=True, weight_class="medium"),
+    "silent_executioner": choir(
+        "executioner", "executioner", "SilentExecutioner",
+        "Choir headsman. Seismic, hyper-armoured; the cleaver slam makes no wind-up sound (visual tell only). Sweep chains into the slam.",
+        10, 170, [
+            _a("executioner", "cleaver_slam", silent=True),
+            _a("executioner", "sweep", chain="cleaver_slam"),
+        ], seismic=True, hyper_armor=True, weight_class="heavy"),
+}
+
+ROSTER = dict(PASSED)
+ROSTER.update(CHOIR)
+
 SCENE_TEMPLATE = """[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -241,7 +351,7 @@ SCENE_KEYS = ("class", "profile", "radius", "height")
 
 
 def main() -> None:
-    for kind, spec in VILLAINS.items():
+    for kind, spec in ROSTER.items():
         data = {"manifest": kind}
         data.update({k: v for k, v in spec.items() if k not in SCENE_KEYS})
         with open(os.path.join(ROOT, "data", "enemies", kind + ".json"), "w", encoding="utf-8") as f:

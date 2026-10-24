@@ -62,6 +62,28 @@ var enemy_data: Dictionary = {}
 signal reacted_to_hero(tag: StringName)
 signal executed
 signal wall_slammed
+## v3 adaptive AI: two heard pulses gave the hero's hiding spot away.
+signal triangulated(spot: Vector2)
+## v3 `seismic` villains: felt a hero vibration through the floor.
+signal felt_vibration(tag: StringName, pos: Vector2)
+## v3 Bell Warden: a blocked hit rang the shield (reveals the warden).
+signal shield_rang
+
+## Calm states a triangulation or a felt vibration may redirect.
+const CALM_STATES: Array[StringName] = [&"Patrol", &"Investigate", &"Search", &"Return"]
+## Hero action tags that travel through the floor (docs/v3/V3_ENEMIES_AI.md §2).
+const SEISMIC_TAGS: Array[StringName] = [&"land", &"dash", &"heavy", &"fault_line"]
+const SEISMIC_RANGE: float = 420.0
+const SEISMIC_MAX_DY: float = 28.0
+const SEISMIC_TELL: String = "≋"
+const COUNTER_DASH_RANGE: float = 220.0
+const COUNTER_DASH_LEAD: float = 96.0
+const COUNTER_DASH_TELL_TIME: float = 0.35
+const SHIELD_RING_RADIUS: float = 160.0
+
+## Pulse log + triangulation (Fighter-driven villains only).
+var acoustic: AcousticMemory = null
+var _seismic_tell_at: float = -100.0
 
 # Step 0C interaction state (tuning: data/combat.json)
 var _recent_hits: Array[float] = []
@@ -154,10 +176,12 @@ func _setup_fighter() -> void:
 		if mover != null:
 			mover.configure_nav(enemy_data.get("nav", {}))
 		_apply_vitals(enemy_data)
+		_apply_hearing(enemy_data)
 		if vision != null:
 			vision.close_sense = float(enemy_data.get("close_sense", 80.0 if enemy_data.has("attacks") else 0.0))
 	else:
 		push_warning("[EnemyBase] %s has a Fighter but no %s; using default stats" % [name, path])
+	acoustic = AcousticMemory.new()
 	fighter.landed.connect(func(impact: float) -> void:
 		if impact > 300.0:
 			ParticlesFactory.spawn_landing_dust(get_parent(), global_position)
@@ -172,6 +196,18 @@ func _apply_vitals(d: Dictionary) -> void:
 	if d.has("poise") and poise_component != null:
 		poise_component.max_poise = float(d["poise"])
 		poise_component.current_poise = float(d["poise"])
+
+
+## JSON "hears": NoiseType ids this villain can hear. The shared profile
+## resource is copied first so other villains keep theirs.
+func _apply_hearing(d: Dictionary) -> void:
+	if not d.has("hears") or profile == null:
+		return
+	profile = profile.duplicate() as EnemyProfile
+	var types: Array[int] = []
+	for t in d["hears"]:
+		types.append(int(t))
+	profile.accepted_types = types
 
 
 ## Velocity change routed through the Fighter when present (keeps one owner of
@@ -301,6 +337,45 @@ func _on_heard(event: NoiseEvent, strength: float) -> void:
 	if memory != null: memory.push_noise(event, strength)
 	if noise_reticle != null: noise_reticle.setup_noise(event.position, self)
 	trigger_smudge()
+	if acoustic != null and not is_dead:
+		_remember_heard(event)
+
+
+## AcousticMemory: lures wipe the pulse log; a second hero pulse from the same
+## spot (≤ 120 px, ≤ 8 s) gives the hero away.
+func _remember_heard(event: NoiseEvent) -> void:
+	if AcousticMemory.is_lure(event):
+		acoustic.reset()
+		last_noise["lure"] = true
+		return
+	if AcousticMemory.is_hero_pulse(event) and acoustic.push_pulse(event.position, float(Time.get_ticks_msec()) / 1000.0):
+		_on_triangulated(acoustic.triangulated_at)
+
+
+func _on_triangulated(spot: Vector2) -> void:
+	_show_tell(AcousticMemory.TELL, AcousticMemory.TELL_TIME)
+	if awareness != null:
+		awareness.set_value(1.0)
+	last_noise.clear()
+	triangulated.emit(spot)
+	if state_machine != null and state_machine.current != null and CALM_STATES.has(state_machine.current.name) \
+			and state_machine.states.has(&"Investigate"):
+		state_machine.change_state(&"Investigate", {"pos": spot, "speed_mult": AcousticMemory.INVESTIGATE_SPEED_MULT,
+				"triangulated": true, "force": true})
+
+
+## A villain walked off to investigate a lure: the hero misled it.
+func on_misled() -> void:
+	if Progression != null and Progression.has_method("bump_stat"):
+		Progression.bump_stat("misleads")
+
+
+func _show_tell(glyph: String, duration: float = -1.0) -> void:
+	var vis: Node = get_node_or_null("Visual")
+	if vis is ManifestVisual and duration > 0.0:
+		(vis as ManifestVisual).show_tell(glyph, duration)
+	elif vis != null and vis.has_method("show_tell"):
+		vis.call("show_tell", glyph)
 
 
 func _on_player_spotted(pos: Vector2) -> void:
@@ -526,6 +601,8 @@ func intercept_hit(hitbox_area: Area2D) -> bool:
 				var vis: Node = get_node_or_null("Visual")
 				if vis != null and vis.has_method("flash"):
 					vis.call("flash")
+				if bool(enemy_data.get("shield_ring", false)):
+					_ring_shield()
 				if enemy_data.has("manifest"):
 					ManifestFx.spawn(get_parent(), String(enemy_data["manifest"]), &"guard_spark",
 							global_position + Vector2(facing_dir * 12.0, -14.0), facing, 0.25)
@@ -550,6 +627,34 @@ func _shield_raised() -> bool:
 	return state_machine == null or state_machine.current == null or state_machine.current.name != &"Attack"
 
 
+## JSON "shield_ring" (Bell Warden): a blocked blow rings the shield like a bell
+## and the ring lights the warden up (Whisper-style sonar bubble, r 160).
+func _ring_shield() -> void:
+	if not is_inside_tree():
+		return
+	var sonar: Node = get_tree().get_first_node_in_group(&"sonar_system")
+	var base: PulseProfile = GameConfig.pulse_for_tier(0) if GameConfig != null else null
+	if sonar != null and base != null and sonar.has_method("spawn"):
+		var ring: PulseProfile = base.duplicate() as PulseProfile
+		ring.reveal_radius = SHIELD_RING_RADIUS
+		sonar.call("spawn", ring, global_position + Vector2(0.0, -12.0))
+	if AudioManager != null:
+		AudioManager.play_sfx(&"sfx_blade_clash", global_position, 0.7)
+	if NoiseBus != null:
+		NoiseBus.emit_noise(NoiseEvent.make(global_position, SHIELD_RING_RADIUS * 1.5, 1.6, NoiseEvent.NoiseType.COMBAT, self))
+	shield_rang.emit()
+
+
+## Forced stagger (Odachi fault line, scripted hazards). Hyper-armoured
+## villains only lose the poise; everyone else drops into the Stagger state.
+func stagger(duration: float) -> void:
+	if is_dead or is_hyper_armored():
+		return
+	if state_machine != null and state_machine.current != null and state_machine.current.has_method("interrupt"):
+		state_machine.current.call("interrupt")
+	_on_staggered(duration)
+
+
 # --- Step 0C: weight classes, execution, dodge, wall slam, noise reactions ---
 
 ## Attack states call this when their hit window opens (melee only).
@@ -565,6 +670,8 @@ func weight_class() -> StringName:
 
 
 func is_hyper_armored() -> bool:
+	if bool(enemy_data.get("hyper_armor", false)):
+		return true
 	var always: Variant = DataLoader.load_json(CombatTuning.COMBAT_JSON).get("legacy_hyper_armor_always", [])
 	if always is Array and (always as Array).has(String(kind)):
 		return true
@@ -663,6 +770,11 @@ func dodge_away() -> bool:
 func _on_bus_noise(event: NoiseEvent) -> void:
 	if is_dead or event == null or event.tag == &"" or event.source == null or not event.source.is_in_group(&"player"):
 		return
+	if fighter != null and is_inside_tree():
+		_feel_vibration(event)
+		if _try_counter_dash(event):
+			reacted_to_hero.emit(event.tag)
+			return
 	var r: Dictionary = CombatTuning.reaction(event.tag)
 	if r.is_empty() or not is_inside_tree():
 		return
@@ -671,8 +783,7 @@ func _on_bus_noise(event: NoiseEvent) -> void:
 	if poise_component != null and poise_component.is_staggered:
 		return
 	# Walls block the reaction (same rule hearing uses).
-	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0.0, -8.0), event.position + Vector2(0.0, -8.0), 1)
-	if not get_world_2d().direct_space_state.intersect_ray(q).is_empty():
+	if _wall_between(event.position):
 		return
 	var toward: int = 1 if event.position.x >= global_position.x else -1
 	if bool(r.get("face", false)):
@@ -689,6 +800,90 @@ func _on_bus_noise(event: NoiseEvent) -> void:
 				mover.stop()
 			apply_impulse(Vector2(float(-toward) * float(r.get("backoff", 120.0)), 0.0), float(r.get("hesitate", 0.35)))
 	reacted_to_hero.emit(event.tag)
+
+
+func _wall_between(pos: Vector2) -> bool:
+	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0.0, -8.0), pos + Vector2(0.0, -8.0), 1)
+	return not get_world_2d().direct_space_state.intersect_ray(q).is_empty()
+
+
+## Feet height of a body (capsule bottom), falling back to its origin.
+static func feet_y(body: Node2D) -> float:
+	var cs: CollisionShape2D = body.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if cs != null and cs.shape != null:
+		return body.global_position.y + cs.position.y + cs.shape.get_rect().end.y
+	return body.global_position.y
+
+
+## JSON "seismic": the hero's land / dash / heavy / fault-line runs through the
+## floor. Felt through walls, but only on the same floor height and only while
+## both stand on it (stay airborne to pass unfelt). Tell: ≋.
+func _feel_vibration(event: NoiseEvent) -> bool:
+	if not bool(enemy_data.get("seismic", false)) or not SEISMIC_TAGS.has(event.tag):
+		return false
+	if not is_on_floor() or (poise_component != null and poise_component.is_staggered):
+		return false
+	var src: Node2D = event.source as Node2D
+	if src is CharacterBody2D and not (src as CharacterBody2D).is_on_floor() and event.tag != &"fault_line":
+		return false
+	var src_feet: float = feet_y(src) if src != null else event.position.y
+	if absf(src_feet - feet_y(self)) >= SEISMIC_MAX_DY or global_position.distance_to(event.position) > SEISMIC_RANGE:
+		return false
+	var now: float = float(Time.get_ticks_msec()) / 1000.0
+	if now - _seismic_tell_at > 1.0:
+		_seismic_tell_at = now
+		_show_tell(SEISMIC_TELL, 0.6)
+	if awareness != null:
+		awareness.set_value(awareness.value + 0.5)
+	felt_vibration.emit(event.tag, event.position)
+	if state_machine != null and state_machine.current != null and CALM_STATES.has(state_machine.current.name):
+		last_noise = {"pos": event.position, "strength": 1.0, "loudness": event.loudness, "type": event.type, "seismic": true}
+		if noise_reticle != null:
+			noise_reticle.setup_noise(event.position, self)
+	return true
+
+
+## JSON "counter_dash": the hero dashes within 220 px while our `dash` attack is
+## ready -> predict the exit (hero + facing × 96 px) and dash there. Tell: ! +
+## red tint for 0.35 s. Only while chasing (it must already be fighting you).
+func _try_counter_dash(event: NoiseEvent) -> bool:
+	if event.tag != &"dash" or not bool(enemy_data.get("counter_dash", false)):
+		return false
+	if state_machine == null or state_machine.current == null or state_machine.current.name != &"Chase":
+		return false
+	if poise_component != null and poise_component.is_staggered:
+		return false
+	if global_position.distance_to(event.position) > COUNTER_DASH_RANGE or _wall_between(event.position):
+		return false
+	var atk_state: StVillainAttack = state_machine.get_node_or_null("Attack") as StVillainAttack
+	if atk_state == null:
+		return false
+	var dash_atk: Dictionary = atk_state.ready_attack_of_type("dash")
+	if dash_atk.is_empty():
+		return false
+	var token: bool = AttackTokenManager == null or AttackTokenManager.request_token(self)
+	if not token:
+		return false
+	var exit_pos: Vector2 = event.position + Vector2(float(hero_facing(event.source)) * COUNTER_DASH_LEAD, 0.0)
+	var atk: Dictionary = dash_atk.duplicate()
+	atk["telegraph"] = COUNTER_DASH_TELL_TIME
+	atk["tell"] = "!"
+	atk["track"] = false
+	atk["aim_x"] = exit_pos.x
+	atk["counter"] = true
+	state_machine.change_state(&"Attack", {"attack": atk, "has_token": AttackTokenManager != null})
+	return true
+
+
+static func hero_facing(hero: Node) -> int:
+	if hero == null:
+		return 1
+	var motor: Node = hero.get_node_or_null("PlayerMotor")
+	if motor != null and motor.get("facing") != null:
+		return 1 if int(motor.get("facing")) >= 0 else -1
+	if hero is CharacterBody2D and absf((hero as CharacterBody2D).velocity.x) > 1.0:
+		return 1 if (hero as CharacterBody2D).velocity.x > 0.0 else -1
+	return 1
 
 
 func _on_died(_cause: StringName) -> void:

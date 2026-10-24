@@ -2,8 +2,8 @@
  "manifest": "executioner",
  "_doc": "Hulking cleaver. Hyper-armored while attacking; slam shockwave also crushes nearby allies.",
  "weight_class": "heavy",
- "health": 8,
- "poise": 140,
+ "health": 9,
+ "poise": 168,
  "bar_y": -60,
  "hyper_armor_states": [
   "Attack"
@@ -59,7 +59,7 @@
    "telegraph": 0.75,
    "active": 0.18,
    "recovery": 0.75,
-   "cooldown": 1.4,
+   "cooldown": 1.19,
    "weight": 3,
    "damage": 2,
    "poise": 55,
@@ -79,32 +79,18 @@
    "telegraph": 0.6,
    "active": 0.16,
    "recovery": 0.6,
-   "cooldown": 2.4,
+   "cooldown": 2.04,
    "weight": 2,
    "damage": 2,
    "poise": 45,
    "knockback": 320,
    "anim_telegraph": "windup",
    "anim_strike": "sweep",
-   "then": "drag_finish"
-  },
-  {
-   "name": "drag_finish",
-   "type": "lunge",
-   "range": 0,
-   "reach": 50,
-   "telegraph": 0.1,
-   "active": 0.25,
-   "recovery": 0.7,
-   "cooldown": 0.0,
-   "weight": 0,
-   "damage": 1,
-   "poise": 30,
-   "knockback": 200,
-   "lunge_speed": 120,
-   "tint": false,
-   "anim_telegraph": "drag",
-   "anim_strike": "drag"
+   "chain": "cleaver_slam"
   }
+ ],
+ "hears": [
+  0,
+  7
  ]
 }

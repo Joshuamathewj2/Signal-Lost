@@ -32,8 +32,8 @@ script = ExtResource("5_vhb")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_hlt")
-max_health = 24
-current_health = 24
+max_health = 28
+current_health = 28
 
 [node name="PoiseComponent" type="Node" parent="."]
 script = ExtResource("3_poi")

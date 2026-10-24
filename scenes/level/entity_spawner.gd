@@ -32,6 +32,13 @@ const VILLAIN_SCENES: Dictionary = {
 	"archer": "res://scenes/enemies/archer.tscn",
 	"acoustic_hunter": "res://scenes/enemies/acoustic_hunter.tscn",
 	"boss_leviathan": "res://scenes/enemies/boss_leviathan.tscn",
+	# v3 Chapter III: the Choir (red halo) + The Curator
+	"echo_phantom": "res://scenes/enemies/echo_phantom.tscn",
+	"bell_warden": "res://scenes/enemies/bell_warden.tscn",
+	"cantor": "res://scenes/enemies/cantor.tscn",
+	"seismic_monk": "res://scenes/enemies/seismic_monk.tscn",
+	"silent_executioner": "res://scenes/enemies/silent_executioner.tscn",
+	"boss_curator": "res://scenes/enemies/boss_curator.tscn",
 }
 
 static var _warned_stubs: Dictionary = {}

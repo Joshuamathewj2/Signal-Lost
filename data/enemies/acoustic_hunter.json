@@ -2,8 +2,8 @@
  "manifest": "acoustic_hunter",
  "_doc": "Blind tracker with acute hearing. Crawls toward sounds, answers with an arrow volley.",
  "weight_class": "medium",
- "health": 4,
- "poise": 50,
+ "health": 5,
+ "poise": 60,
  "bar_y": -42,
  "keep_distance": 150,
  "locomotion": {
@@ -61,7 +61,7 @@
    "telegraph": 0.7,
    "active": 0.15,
    "recovery": 0.7,
-   "cooldown": 2.2,
+   "cooldown": 1.87,
    "weight": 2,
    "count": 3,
    "spread": 22,
@@ -82,7 +82,7 @@
    "telegraph": 0.45,
    "active": 0.15,
    "recovery": 0.4,
-   "cooldown": 1.1,
+   "cooldown": 0.935,
    "weight": 3,
    "damage": 1,
    "poise": 20,
@@ -98,7 +98,7 @@
    "telegraph": 0.4,
    "active": 0.2,
    "recovery": 0.5,
-   "cooldown": 2.0,
+   "cooldown": 1.7,
    "weight": 2,
    "damage": 1,
    "poise": 25,
@@ -107,5 +107,9 @@
    "anim_telegraph": "alert",
    "anim_strike": "run"
   }
+ ],
+ "hears": [
+  0,
+  7
  ]
 }

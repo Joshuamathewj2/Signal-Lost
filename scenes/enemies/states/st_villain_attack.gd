@@ -18,11 +18,17 @@ extends State
 ## cooldown, weight, damage, poise, knockback, unblockable, anim_telegraph,
 ## anim_strike, tell, plus per-type extras (lunge_speed, hits, radius, count,
 ## spread, speed, gravity, projectile_anim, projectile_spin, fx).
+## v3 keys: chain (follow-up attack name: starts right after this attack's
+## active frames with telegraph x0.6, never < 0.3 s), ricochet (projectile wall
+## bounces), silent (no wind-up sound, visual tell only), aim_x (face this x
+## instead of the hero; counter-dash), counter (set by EnemyBase counter-dash).
 
 enum Phase { TELEGRAPH, ACTIVE, RECOVERY }
 
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/enemies/manifest_projectile.tscn")
 const MELEE_TYPES: PackedStringArray = ["melee", "lunge", "dash", "spin", "shockwave"]
+const CHAIN_TELEGRAPH_MULT: float = 0.6
+const MIN_TELEGRAPH: float = 0.3
 
 var attack: Dictionary = {}
 var phase: Phase = Phase.TELEGRAPH
@@ -31,6 +37,9 @@ var hits_done: int = 0
 var has_token: bool = false
 var _cooldowns: Dictionary = {}
 var _hit_landed: bool = false
+var _keep_token: bool = false
+## Attack names this state has started (tests / chains).
+var history: Array[String] = []
 
 
 func _now() -> float:
@@ -76,6 +85,32 @@ func pick_attack(player: Node2D) -> Dictionary:
 	return pool[pool.size() - 1]
 
 
+## Off cooldown?
+func is_ready(attack_name: String) -> bool:
+	return _now() >= float(_cooldowns.get(attack_name, 0.0))
+
+
+## First attack of `type` that is off cooldown (counter-dash), else {}.
+func ready_attack_of_type(type: String) -> Dictionary:
+	for a in _attacks():
+		var atk: Dictionary = a
+		if String(atk.get("type", "")) == type and is_ready(str(atk.get("name", ""))):
+			return atk
+	return {}
+
+
+func find_attack(attack_name: String) -> Dictionary:
+	for a in _attacks():
+		if str((a as Dictionary).get("name", "")) == attack_name:
+			return a
+	return {}
+
+
+## A chained follow-up keeps 60 % of its wind-up, but never less than 0.3 s.
+static func chain_telegraph(base: float) -> float:
+	return maxf(base * CHAIN_TELEGRAPH_MULT, MIN_TELEGRAPH)
+
+
 func is_melee(atk: Dictionary) -> bool:
 	return MELEE_TYPES.has(String(atk.get("type", "melee")))
 
@@ -90,13 +125,18 @@ func enter(msg: Dictionary = {}) -> void:
 		return
 	hits_done = 0
 	_hit_landed = false
+	_keep_token = false
 	phase = Phase.TELEGRAPH
 	timer = float(attack.get("telegraph", 0.45))
+	history.append(str(attack.get("name", "")))
 
 	var mover: PlatformMover = actor.get_node_or_null("PlatformMover") as PlatformMover
 	if mover != null:
 		mover.stop()
-	_face_player()
+	if attack.has("aim_x"):
+		actor.call("face", 1 if float(attack["aim_x"]) >= actor.global_position.x else -1)
+	else:
+		_face_player()
 
 	var vis: Node = actor.get_node_or_null("Visual")
 	if vis != null:
@@ -110,7 +150,7 @@ func enter(msg: Dictionary = {}) -> void:
 	if String(attack.get("type", "")) == "dash" and actor.get("fighter") != null:
 		var f: Fighter = actor.get("fighter") as Fighter
 		f.facing = int(actor.get("facing"))
-	if NoiseBus != null:
+	if NoiseBus != null and not bool(attack.get("silent", false)):
 		NoiseBus.emit_noise(NoiseEvent.make(actor.global_position, 120.0, 0.8, NoiseEvent.NoiseType.ENEMY, actor))
 
 
@@ -127,7 +167,8 @@ func physics_update(delta: float) -> void:
 		Phase.ACTIVE:
 			_update_active()
 			if timer <= 0.0:
-				_begin_recovery()
+				if not _chain_into(str(attack.get("chain", ""))):
+					_begin_recovery()
 		Phase.RECOVERY:
 			if timer <= 0.0:
 				_finish()
@@ -202,9 +243,30 @@ func _finish() -> void:
 	if not then.is_empty():
 		for a in _attacks():
 			if str((a as Dictionary).get("name", "")) == then:
+				_keep_token = has_token
 				transition(&"Attack", {"attack": a, "force": true, "has_token": has_token})
 				return
 	transition(&"Chase", {"resume": true})
+
+
+## `chain`: skip recovery and wind straight into the named follow-up (when it
+## is off cooldown). The follow-up still flashes red (tint + tell) for >= 0.3 s.
+func _chain_into(next_name: String) -> bool:
+	if next_name.is_empty():
+		return false
+	var next: Dictionary = find_attack(next_name)
+	if next.is_empty() or not is_ready(next_name):
+		return false  # follow-up on cooldown: a normal recovery instead
+	var f: Fighter = actor.get("fighter") as Fighter
+	if f != null and f.is_dashing():
+		f.apply_knockback(Vector2(actor.velocity.x * 0.3, actor.velocity.y), 0.1)
+	_cooldowns[attack.get("name", "")] = _now() + float(attack.get("cooldown", 0.8))
+	var follow: Dictionary = next.duplicate()
+	follow["telegraph"] = chain_telegraph(float(next.get("telegraph", 0.45)))
+	follow["chained"] = true
+	_keep_token = has_token
+	transition(&"Attack", {"attack": follow, "force": true, "has_token": has_token})
+	return true
 
 
 ## Flinch / clash: the swing is cancelled into a short recovery.
@@ -219,6 +281,10 @@ func interrupt() -> void:
 
 
 func exit() -> void:
+	if _keep_token:
+		_keep_token = false
+		has_token = false
+		return
 	_release_token()
 
 
@@ -322,6 +388,7 @@ func _fire_projectiles() -> void:
 		proj.damage = int(attack.get("damage", 1))
 		proj.poise_damage = float(attack.get("poise", 20.0))
 		proj.lifetime = float(attack.get("lifetime", 2.5))
+		proj.ricochet = int(attack.get("ricochet", 0))
 		proj.source_turret = actor
 		proj.position = origin
 		parent.add_child(proj)

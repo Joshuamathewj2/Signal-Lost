@@ -24,13 +24,14 @@ func update(delta: float) -> void:
 
 	if actor.hearing != null and not actor.last_noise.is_empty():
 		var n_pos: Vector2 = actor.last_noise.get("pos", actor.global_position)
+		var n_lure: bool = bool(actor.last_noise.get("lure", false))
 		actor.last_noise.clear()
 		if machine != null and machine.has_node("Track"):
 			transition(&"Track", {"pos": n_pos})
 		elif machine != null and machine.has_node("Charge"):
 			transition(&"Charge", {"pos": n_pos})
 		else:
-			transition(&"Investigate", {"pos": n_pos})
+			transition(&"Investigate", {"pos": n_pos, "lure": n_lure})
 		return
 
 	search_timer -= delta

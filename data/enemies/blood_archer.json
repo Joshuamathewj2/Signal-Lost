@@ -2,8 +2,8 @@
  "manifest": "blood_archer",
  "_doc": "Crimson bowman. Holds ~170 px, draws and looses arrows; hops away if crowded.",
  "weight_class": "light",
- "health": 2,
- "poise": 30,
+ "health": 3,
+ "poise": 36,
  "bar_y": -44,
  "keep_distance": 170,
  "locomotion": {
@@ -55,7 +55,7 @@
    "telegraph": 0.65,
    "active": 0.15,
    "recovery": 0.45,
-   "cooldown": 1.4,
+   "cooldown": 1.19,
    "weight": 3,
    "damage": 1,
    "poise": 20,
@@ -71,12 +71,16 @@
    "telegraph": 0.15,
    "active": 0.3,
    "recovery": 0.2,
-   "cooldown": 2.5,
+   "cooldown": 2.125,
    "weight": 4,
    "distance": 120,
    "tint": false,
    "anim_telegraph": "idle",
    "anim_strike": "walk"
   }
+ ],
+ "hears": [
+  0,
+  7
  ]
 }

@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 ## BossLeviathan
 ## Chapter II finale (data/manifests/boss_leviathan.json art).
-## 24 HP, 260 poise, three phases split at 66% / 33% health:
+## 28 HP (v3 difficulty pass), 260 poise, three phases split at 66% / 33% health:
 ##   1 WARDEN OF THE DEEP  overhead slam (+ shockwave), wide sweep, telegraphed dash
 ##   2 FRACTURE            + leaping slam that cracks the floor, energy pillars under the hero
 ##   3 ENRAGED             faster tells, shadow-clone dashes from both walls, sword rain
@@ -20,7 +20,7 @@ const UNIT: String = "boss_leviathan"
 const GRAVITY: float = 1800.0
 const SWORD_SCENE: PackedScene = preload("res://scenes/enemies/manifest_projectile.tscn")
 
-@export var max_health: int = 24
+@export var max_health: int = 28
 @export var max_poise: float = 260.0
 @export var intro_time: float = 1.6
 

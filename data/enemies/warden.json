@@ -2,8 +2,8 @@
  "manifest": "warden",
  "_doc": "Shield + spear jailer. Shield blocks frontal light hits (heavy / >=50 poise breaks through; strike from behind).",
  "weight_class": "medium",
- "health": 5,
- "poise": 70,
+ "health": 6,
+ "poise": 84,
  "bar_y": -48,
  "frontal_guard": true,
  "locomotion": {
@@ -54,7 +54,7 @@
    "telegraph": 0.5,
    "active": 0.14,
    "recovery": 0.45,
-   "cooldown": 0.9,
+   "cooldown": 0.765,
    "weight": 3,
    "damage": 1,
    "poise": 25,
@@ -71,7 +71,7 @@
    "telegraph": 0.7,
    "active": 0.16,
    "recovery": 0.55,
-   "cooldown": 3.0,
+   "cooldown": 2.55,
    "weight": 1,
    "damage": 2,
    "poise": 40,
@@ -89,13 +89,18 @@
    "telegraph": 0.35,
    "active": 0.12,
    "recovery": 0.4,
-   "cooldown": 2.2,
+   "cooldown": 1.87,
    "weight": 2,
    "damage": 1,
    "poise": 45,
    "knockback": 340,
    "anim_telegraph": "idle",
-   "anim_strike": "shield_bash"
+   "anim_strike": "shield_bash",
+   "chain": "skewer"
   }
+ ],
+ "hears": [
+  0,
+  7
  ]
 }

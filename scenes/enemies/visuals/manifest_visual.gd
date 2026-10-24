@@ -40,6 +40,30 @@ var _fighter: Fighter = null
 var _oneshot: bool = false
 var _locked: bool = false   ## death pose: stays until freed
 var _tell_tween: Tween = null
+var halo: Node2D = null     ## v3 Choir mark (enemy_data.halo)
+
+
+## Thin red ring behind a Choir villain's head. Self-lit (unshaded) so it reads
+## in total darkness; breathes slowly so it is never mistaken for a tell.
+class HaloRing:
+	extends Node2D
+	const COLOR: Color = Color(0.878, 0.0, 0.0, 1.0)  # #E00000
+	var radius: float = 8.0
+	var _t: float = 0.0
+
+	func _ready() -> void:
+		var mat := CanvasItemMaterial.new()
+		mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		material = mat
+
+	func _process(delta: float) -> void:
+		_t += delta
+		modulate.a = 0.75 + 0.25 * sin(_t * 2.2)
+		queue_redraw()
+
+	func _draw() -> void:
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, COLOR, 1.25, true)
+		draw_arc(Vector2.ZERO, radius + 2.5, -2.4, -0.74, 12, COLOR, 1.0, true)
 
 
 func _ready() -> void:
@@ -58,6 +82,11 @@ func _ready() -> void:
 			anim_map[k] = m[k]
 		_fighter = _body.get_node_or_null("Fighter") as Fighter
 
+	if _body != null and bool(_body_data().get("halo", false)):
+		halo = HaloRing.new()
+		halo.name = "Halo"
+		add_child(halo)  # before the sprite: drawn behind the head
+
 	sprite = ManifestSprite.new()
 	sprite.name = "ManifestSprite"
 	add_child(sprite)
@@ -68,6 +97,10 @@ func _ready() -> void:
 		var cs: CollisionShape2D = _body.get_node_or_null("CollisionShape2D") as CollisionShape2D
 		if cs != null and cs.shape != null:
 			sprite.set_anchor_position(Vector2(0.0, cs.position.y + cs.shape.get_rect().end.y))
+
+	if halo != null:
+		var d: Dictionary = _body_data()
+		halo.position = Vector2(float(d.get("halo_x", 0.0)), float(d.get("halo_y", float(d.get("bar_y", -40.0)) + 14.0)))
 
 	tell_label = Label.new()
 	tell_label.visible = false
@@ -90,6 +123,22 @@ func _ready() -> void:
 		)
 		_fighter.dash_started.connect(func() -> void: play_anim(&"dash"))
 	play_anim(&"idle")
+
+
+func _body_data() -> Dictionary:
+	if _body == null:
+		return {}
+	var data: Dictionary = _body.get("enemy_data") if _body.get("enemy_data") != null else {}
+	if data.is_empty() and _body.get("kind") != null:
+		var path: String = "res://data/enemies/%s.json" % String(_body.get("kind"))
+		if FileAccess.file_exists(path):
+			data = DataLoader.load_json(path)
+	return data
+
+
+func set_facing_halo(dir: int) -> void:
+	if halo != null:
+		halo.position.x = absf(halo.position.x) * float(dir)
 
 
 func resolve(generic: StringName) -> StringName:
@@ -120,6 +169,7 @@ func play_anim(anim_name: StringName) -> void:
 func set_facing(dir: int) -> void:
 	if sprite != null:
 		sprite.set_facing(dir)
+	set_facing_halo(dir)
 
 
 func flash() -> void:
@@ -131,7 +181,8 @@ func set_alert(val: float) -> void:
 	modulate = Color(0.85 + 0.3 * val, 0.85 - 0.2 * val, 0.85 - 0.2 * val, 1.0)
 
 
-func show_tell(glyph: Variant = "!") -> void:
+## `duration` = total time on screen (pop 0.18 s + hold + fade 0.15 s).
+func show_tell(glyph: Variant = "!", duration: float = 0.73) -> void:
 	var text: String = "!" if glyph is StringName and glyph == &"exclamation" else str(glyph)
 	tell_label.text = text
 	tell_label.modulate = Color(1.0, 0.1, 0.1, 1.0)
@@ -142,7 +193,7 @@ func show_tell(glyph: Variant = "!") -> void:
 	_tell_tween = create_tween()
 	_tell_tween.tween_property(tell_label, "scale", Vector2(1.5, 1.5), 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tell_tween.tween_property(tell_label, "scale", Vector2.ONE, 0.08)
-	_tell_tween.tween_interval(0.4)
+	_tell_tween.tween_interval(maxf(duration - 0.33, 0.05))
 	_tell_tween.tween_property(tell_label, "modulate:a", 0.0, 0.15)
 	_tell_tween.tween_callback(func() -> void: tell_label.visible = false)
 	flash()
