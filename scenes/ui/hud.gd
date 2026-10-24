@@ -306,6 +306,14 @@ func _on_health_changed(cur: int, max_hp: int) -> void:
 		health_label.text = "HP: " + blocks
 
 
-func _on_weapon_swapped(_type: int, w_name: StringName) -> void:
+## Weapons whose how-to hint was already shown this session.
+static var _hinted_weapons: Dictionary = {}
+
+func _on_weapon_swapped(type: int, w_name: StringName) -> void:
 	if weapon_badge != null:
 		weapon_badge.text = "[Q] " + str(w_name).to_upper()
+	# First time each weapon is drawn: teach its heavy.
+	var id: String = WeaponSwapManager.id_for(type)
+	if id != "katana" and not _hinted_weapons.has(id) and is_inside_tree():
+		_hinted_weapons[id] = true
+		show_tutorial_prompt(str(WeaponData.info(id).get("hint", "")))
