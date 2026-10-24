@@ -1,0 +1,25 @@
+{
+ "_doc": "v3 awards. 'stat' + 'target' awards unlock automatically from Progression.bump_stat; the rest are unlocked by name from gameplay hooks.",
+ "awards": {
+  "first_echo": {"name": "First Echo", "desc": "Earn your first Echo Fragment.", "stat": "echoes_earned", "target": 1},
+  "the_unheard": {"name": "The Unheard", "desc": "Clear a seal room without ever being detected."},
+  "echo_minimalist": {"name": "Echo Minimalist", "desc": "Finish Chapter III with 10 or fewer Normal/Scream pulses."},
+  "the_misleader": {"name": "The Misleader", "desc": "Make villains chase your decoys, snares and gales 10 times.", "stat": "misleads", "target": 10},
+  "perfect_stillness": {"name": "Perfect Stillness", "desc": "Defeat a boss without taking damage."},
+  "redline": {"name": "Redline", "desc": "Finish Chapter III in under 12 minutes."},
+  "deathless": {"name": "Deathless Choir", "desc": "Finish Chapter III without dying."},
+  "parry_master": {"name": "Turned Aside", "desc": "Land 25 perfect parries.", "stat": "perfect_parries", "target": 25},
+  "executioner": {"name": "Final Verse", "desc": "Execute 10 staggered enemies.", "stat": "executions", "target": 10},
+  "ghost_blade": {"name": "Ghost Blade", "desc": "Assassinate 10 unaware enemies.", "stat": "assassinations", "target": 10},
+  "bell_ringer": {"name": "Bell Ringer", "desc": "Open the Foundry gate with a single chord.", "stat": "bell_chords", "target": 1},
+  "arsenal": {"name": "Full Arsenal", "desc": "Unlock all six weapons."},
+  "attuned": {"name": "Attuned", "desc": "Own five Resonance upgrades."},
+  "leviathan_slain": {"name": "Leviathan Slain", "desc": "Defeat the Leviathan."},
+  "curator_slain": {"name": "The Last Echo", "desc": "Silence the Curator."},
+  "cathedral_cleared": {"name": "Cathedral of Silence", "desc": "Complete Chapter III."},
+  "mastery_kusarigama": {"name": "Chain Psalm", "desc": "Defeat 15 enemies with the Kusarigama.", "stat": "kills_kusarigama", "target": 15},
+  "mastery_odachi": {"name": "Fault Hymn", "desc": "Defeat 15 enemies with the Odachi.", "stat": "kills_odachi", "target": 15},
+  "mastery_war_fan": {"name": "Gale Canticle", "desc": "Defeat 15 enemies with the War Fan.", "stat": "kills_war_fan", "target": 15},
+  "resonant": {"name": "Resonant", "desc": "Earn every other award.", "secret": true}
+ }
+}

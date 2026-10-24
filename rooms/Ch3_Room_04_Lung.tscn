@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level/level_root.tscn" id="1_lr"]
+[ext_resource type="Script" path="res://scripts/level/playground_room.gd" id="2_pr"]
+
+[node name="Ch3_Room_04_Lung" instance=ExtResource("1_lr")]
+script = ExtResource("2_pr")
+level_path = "res://levels/rooms/ch3_room_04_lung.txt"
+room_id = "ch3_room_04_lung"
+level_json_path = "res://data/chapter3.json"

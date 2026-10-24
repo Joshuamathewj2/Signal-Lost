@@ -1,0 +1,697 @@
+{
+ "name": "Chapter III: Cathedral of Silence",
+ "chapter": 3,
+ "start_room": "ch3_room_01_nave",
+ "seals_required": 5,
+ "boss_name": "THE CURATOR",
+ "intro": "CHAPTER III - CATHEDRAL OF SILENCE\nBreak the five seals. Silence the Curator.",
+ "rooms": {
+  "ch3_room_01_nave": {
+   "name": "Nave of the Dead Frequency",
+   "grid_size": [
+    48,
+    20
+   ],
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_foundry": [
+     45,
+     17
+    ],
+    "from_corridor": [
+     44,
+     9
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_foundry",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_02_foundry",
+     "target_spawn": "from_nave",
+     "label": "Bell Foundry"
+    },
+    {
+     "name": "to_corridor",
+     "trigger_rect": [
+      46,
+      7,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_03_corridor",
+     "target_spawn": "from_nave",
+     "label": "False Corridor"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "intro": "THE NAVE - the dead frequency jams loud pulses. Whisper, and listen.",
+   "enemies": [
+    {
+     "type": "echo_phantom",
+     "position": [
+      26,
+      17
+     ]
+    },
+    {
+     "type": "cantor",
+     "position": [
+      34,
+      11
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "dead_zone",
+     "rect": [
+      12,
+      3,
+      24,
+      15
+     ],
+     "max_tier": 0
+    },
+    {
+     "type": "shrine",
+     "pos": [
+      6,
+      17
+     ]
+    },
+    {
+     "type": "echo_cache",
+     "pos": [
+      31,
+      18
+     ],
+     "id": "c1"
+    }
+   ],
+   "txt_file": "res://levels/rooms/ch3_room_01_nave.txt",
+   "scene_file": "res://rooms/Ch3_Room_01_Nave.tscn"
+  },
+  "ch3_room_02_foundry": {
+   "name": "The Bell Foundry",
+   "grid_size": [
+    44,
+    22
+   ],
+   "spawns": {
+    "default": [
+     3,
+     19
+    ],
+    "from_nave": [
+     2,
+     19
+    ],
+    "from_lung": [
+     41,
+     7
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_nave",
+     "trigger_rect": [
+      0,
+      17,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_01_nave",
+     "target_spawn": "from_foundry",
+     "label": "Nave"
+    },
+    {
+     "name": "to_lung",
+     "trigger_rect": [
+      42,
+      5,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_04_lung",
+     "target_spawn": "from_foundry",
+     "label": "The Lung"
+    }
+   ],
+   "checkpoint": [
+    3,
+    19
+   ],
+   "seal": true,
+   "intro": "THE BELL FOUNDRY - strike the bells or sing to them. Three in one breath open the gate.",
+   "enemies": [
+    {
+     "type": "seismic_monk",
+     "position": [
+      14,
+      19
+     ]
+    },
+    {
+     "type": "bell_warden",
+     "position": [
+      26,
+      19
+     ]
+    },
+    {
+     "type": "cantor",
+     "position": [
+      32,
+      9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "bell",
+     "pos": [
+      8,
+      14
+     ],
+     "group": "foundry"
+    },
+    {
+     "type": "bell",
+     "pos": [
+      20,
+      10
+     ],
+     "group": "foundry"
+    },
+    {
+     "type": "bell",
+     "pos": [
+      32,
+      6
+     ],
+     "group": "foundry"
+    },
+    {
+     "type": "bell_gate",
+     "rect": [
+      36,
+      17,
+      1,
+      3
+     ],
+     "group": "foundry",
+     "bells": 3,
+     "window": 6.0
+    },
+    {
+     "type": "weapon_cache",
+     "pos": [
+      40,
+      19
+     ],
+     "weapon": "kusarigama"
+    },
+    {
+     "type": "echo_cache",
+     "pos": [
+      41,
+      7
+     ],
+     "id": "c2"
+    }
+   ],
+   "txt_file": "res://levels/rooms/ch3_room_02_foundry.txt",
+   "scene_file": "res://rooms/Ch3_Room_02_Foundry.tscn"
+  },
+  "ch3_room_03_corridor": {
+   "name": "The False Corridor",
+   "grid_size": [
+    26,
+    30
+   ],
+   "spawns": {
+    "default": [
+     3,
+     27
+    ],
+    "from_nave": [
+     2,
+     27
+    ],
+    "from_bridge": [
+     22,
+     5
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_nave",
+     "trigger_rect": [
+      0,
+      25,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_01_nave",
+     "target_spawn": "from_corridor",
+     "label": "Nave"
+    },
+    {
+     "name": "to_bridge",
+     "trigger_rect": [
+      24,
+      3,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_05_bridge",
+     "target_spawn": "from_corridor",
+     "label": "Resonance Bridge"
+    }
+   ],
+   "checkpoint": [
+    3,
+    27
+   ],
+   "seal": true,
+   "intro": "THE FALSE CORRIDOR - some ledges are only echoes. Pulse twice, from two places.",
+   "enemies": [
+    {
+     "type": "echo_phantom",
+     "position": [
+      14,
+      27
+     ]
+    },
+    {
+     "type": "cantor",
+     "position": [
+      16,
+      15
+     ]
+    },
+    {
+     "type": "cantor",
+     "position": [
+      6,
+      9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "ghost_platform",
+     "from": [
+      21,
+      22
+     ],
+     "len": 4
+    },
+    {
+     "type": "ghost_platform",
+     "from": [
+      21,
+      18
+     ],
+     "len": 4
+    },
+    {
+     "type": "ghost_platform",
+     "from": [
+      21,
+      14
+     ],
+     "len": 4
+    },
+    {
+     "type": "ghost_platform",
+     "from": [
+      21,
+      10
+     ],
+     "len": 4
+    },
+    {
+     "type": "ghost_platform",
+     "from": [
+      3,
+      6
+     ],
+     "len": 9
+    },
+    {
+     "type": "ghost_platform",
+     "from": [
+      8,
+      16
+     ],
+     "len": 4
+    },
+    {
+     "type": "echo_cache",
+     "pos": [
+      3,
+      9
+     ],
+     "id": "c3"
+    }
+   ],
+   "txt_file": "res://levels/rooms/ch3_room_03_corridor.txt",
+   "scene_file": "res://rooms/Ch3_Room_03_Corridor.tscn"
+  },
+  "ch3_room_04_lung": {
+   "name": "The Lung",
+   "grid_size": [
+    48,
+    20
+   ],
+   "spawns": {
+    "default": [
+     3,
+     7
+    ],
+    "from_foundry": [
+     2,
+     7
+    ],
+    "from_bridge": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_foundry",
+     "trigger_rect": [
+      0,
+      5,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_02_foundry",
+     "target_spawn": "from_lung",
+     "label": "Bell Foundry"
+    },
+    {
+     "name": "to_bridge",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_05_bridge",
+     "target_spawn": "from_lung",
+     "label": "Resonance Bridge"
+    }
+   ],
+   "checkpoint": [
+    3,
+    7
+   ],
+   "seal": true,
+   "intro": "THE LUNG - move while it inhales (silence). Climb when it exhales.",
+   "enemies": [
+    {
+     "type": "silent_executioner",
+     "position": [
+      28,
+      17
+     ]
+    },
+    {
+     "type": "acoustic_hunter",
+     "position": [
+      41,
+      17
+     ]
+    },
+    {
+     "type": "echo_phantom",
+     "position": [
+      16,
+      17
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "lung_vent",
+     "pos": [
+      13,
+      17
+     ],
+     "dir": 1,
+     "length": 15,
+     "period": 6.0,
+     "offset": 0.0
+    },
+    {
+     "type": "lung_vent",
+     "pos": [
+      45,
+      17
+     ],
+     "dir": -1,
+     "length": 12,
+     "period": 6.0,
+     "offset": 3.0
+    },
+    {
+     "type": "weapon_cache",
+     "pos": [
+      38,
+      12
+     ],
+     "weapon": "war_fan"
+    },
+    {
+     "type": "echo_cache",
+     "pos": [
+      22,
+      12
+     ],
+     "id": "c4"
+    }
+   ],
+   "txt_file": "res://levels/rooms/ch3_room_04_lung.txt",
+   "scene_file": "res://rooms/Ch3_Room_04_Lung.tscn"
+  },
+  "ch3_room_05_bridge": {
+   "name": "The Resonance Bridge",
+   "grid_size": [
+    48,
+    22
+   ],
+   "spawns": {
+    "default": [
+     4,
+     13
+    ],
+    "from_lung": [
+     2,
+     13
+    ],
+    "from_corridor": [
+     3,
+     3
+    ],
+    "from_sanctum": [
+     44,
+     13
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_corridor",
+     "trigger_rect": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_03_corridor",
+     "target_spawn": "from_bridge",
+     "label": "False Corridor"
+    },
+    {
+     "name": "to_lung",
+     "trigger_rect": [
+      0,
+      11,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_04_lung",
+     "target_spawn": "from_bridge",
+     "label": "The Lung"
+    },
+    {
+     "name": "to_sanctum",
+     "trigger_rect": [
+      46,
+      11,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_06_sanctum",
+     "target_spawn": "from_bridge",
+     "label": "Sanctum (5 seals)",
+     "requires_seals": 5
+    }
+   ],
+   "checkpoint": [
+    4,
+    13
+   ],
+   "seal": true,
+   "intro": "THE RESONANCE BRIDGE - pulse to make it sing. It holds while it rings.",
+   "enemies": [
+    {
+     "type": "bell_warden",
+     "position": [
+      40,
+      13
+     ]
+    },
+    {
+     "type": "cantor",
+     "position": [
+      45,
+      13
+     ]
+    },
+    {
+     "type": "echo_phantom",
+     "position": [
+      24,
+      20
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "resonant_platform",
+     "from": [
+      15,
+      14
+     ],
+     "len": 4
+    },
+    {
+     "type": "resonant_platform",
+     "from": [
+      21,
+      14
+     ],
+     "len": 4
+    },
+    {
+     "type": "resonant_platform",
+     "from": [
+      27,
+      14
+     ],
+     "len": 4
+    },
+    {
+     "type": "resonant_platform",
+     "from": [
+      33,
+      14
+     ],
+     "len": 3
+    },
+    {
+     "type": "shrine",
+     "pos": [
+      8,
+      13
+     ]
+    },
+    {
+     "type": "weapon_cache",
+     "pos": [
+      42,
+      13
+     ],
+     "weapon": "odachi"
+    },
+    {
+     "type": "echo_cache",
+     "pos": [
+      18,
+      20
+     ],
+     "id": "c5"
+    }
+   ],
+   "txt_file": "res://levels/rooms/ch3_room_05_bridge.txt",
+   "scene_file": "res://rooms/Ch3_Room_05_Bridge.tscn"
+  },
+  "ch3_room_06_sanctum": {
+   "name": "The Anechoic Sanctum",
+   "grid_size": [
+    48,
+    22
+   ],
+   "spawns": {
+    "default": [
+     4,
+     19
+    ],
+    "from_bridge": [
+     3,
+     19
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_bridge",
+     "trigger_rect": [
+      0,
+      17,
+      2,
+      3
+     ],
+     "target_room": "ch3_room_05_bridge",
+     "target_spawn": "from_sanctum",
+     "label": "Resonance Bridge"
+    }
+   ],
+   "checkpoint": [
+    4,
+    19
+   ],
+   "seal": false,
+   "boss": true,
+   "boss_title": "THE CURATOR",
+   "intro": "THE ANECHOIC SANCTUM",
+   "enemies": [
+    {
+     "type": "boss_curator",
+     "position": [
+      34,
+      19
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/rooms/ch3_room_06_sanctum.txt",
+   "scene_file": "res://rooms/Ch3_Room_06_Sanctum.tscn"
+  }
+ }
+}

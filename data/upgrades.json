@@ -1,0 +1,16 @@
+{
+ "_doc": "v3 Resonance upgrades (docs/v3/V3_WEAPONS_PROGRESSION.md section 4). Behaviour changes only. Read by autoload/progression.gd.",
+ "upgrades": {
+  "ghost_return": {"name": "Ghost Return", "cost": 20, "desc": "A perfect parry emits a free Whisper reveal."},
+  "resonant_parry": {"name": "Resonant Parry", "cost": 30, "desc": "A perfect parry deals 35 poise to every enemy within 110 px."},
+  "cold_dash": {"name": "Cold Dash", "cost": 15, "desc": "Your dash makes no sound. Landings still do."},
+  "lingering_echo": {"name": "Lingering Echo", "cost": 20, "desc": "Pulses hold the world lit 60% longer. Noise is unchanged."},
+  "execution_recovery": {"name": "Execution Recovery", "cost": 25, "desc": "Executions and assassinations heal 1 HP."},
+  "iron_heart": {"name": "Iron Heart", "cost": 50, "desc": "+1 maximum HP. The only number we will ever sell you."},
+  "silent_blade": {"name": "Silent Blade", "cost": 15, "desc": "Kunai strikes are 70% quieter.", "requires_weapon": "kunai"},
+  "snare_chorus": {"name": "Snare Chorus", "cost": 20, "desc": "Echo Snares ring 6 times instead of 3.", "requires_weapon": "kusarigama", "excludes": ["snare_reel"]},
+  "snare_reel": {"name": "Iron Reel", "cost": 20, "desc": "Reeled enemies are staggered and take +1 damage.", "requires_weapon": "kusarigama", "excludes": ["snare_chorus"]},
+  "aftershock": {"name": "Aftershock", "cost": 25, "desc": "Fault Line strikes the floor a second time.", "requires_weapon": "odachi"},
+  "tempest": {"name": "Tempest", "cost": 25, "desc": "Gale Redirect throws your sound twice as far, twice as loud.", "requires_weapon": "war_fan"}
+ }
+}
