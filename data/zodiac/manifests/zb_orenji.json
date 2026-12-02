@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "unit": "zb_orenji",
+ "atlas": "res://assets/zodiac/atlases/zb_orenji.png",
+ "atlas_size": [
+  2051,
+  528
+ ],
+ "scale": 0.4386,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "ORENJI, the Tentacle Elder - Google Flow sheet. idle walk1 walk2 rear coil / lash reach squeeze slam storm / hit recoil roar collapse smoke",
+ "sources": {
+  "zb_orenji": "zb_orenji.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zb_orenji:0",
+     "x": 2,
+     "y": 2,
+     "w": 215,
+     "h": 234,
+     "ox": 119,
+     "oy": 228,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      24,
+      28,
+      239,
+      262
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 1
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zb_orenji:1",
+     "x": 219,
+     "y": 2,
+     "w": 246,
+     "h": 218,
+     "ox": 129,
+     "oy": 212,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      273,
+      41,
+      519,
+      259
+     ]
+    },
+    {
+     "id": "zb_orenji:2",
+     "x": 467,
+     "y": 2,
+     "w": 286,
+     "h": 207,
+     "ox": 134,
+     "oy": 201,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      522,
+      52,
+      808,
+      259
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zb_orenji:1",
+     "x": 219,
+     "y": 2,
+     "w": 246,
+     "h": 218,
+     "ox": 129,
+     "oy": 212,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      273,
+      41,
+      519,
+      259
+     ]
+    },
+    {
+     "id": "zb_orenji:2",
+     "x": 467,
+     "y": 2,
+     "w": 286,
+     "h": 207,
+     "ox": 134,
+     "oy": 201,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      522,
+      52,
+      808,
+      259
+     ]
+    }
+   ],
+   "durations": [
+    0.1429,
+    0.1429
+   ],
+   "loop": true,
+   "fps": 7,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "lurk": {
+   "frames": [
+    {
+     "id": "zb_orenji:3",
+     "x": 755,
+     "y": 2,
+     "w": 214,
+     "h": 262,
+     "ox": 108,
+     "oy": 256,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      864,
+      0,
+      1078,
+      262
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "coil": {
+   "frames": [
+    {
+     "id": "zb_orenji:4",
+     "x": 971,
+     "y": 2,
+     "w": 214,
+     "h": 229,
+     "ox": 122,
+     "oy": 223,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      1120,
+      32,
+      1334,
+      261
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "lash": {
+   "frames": [
+    {
+     "id": "zb_orenji:5",
+     "x": 1187,
+     "y": 2,
+     "w": 333,
+     "h": 230,
+     "ox": 106,
+     "oy": 224,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      3,
+      283,
+      336,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "reach": {
+   "frames": [
+    {
+     "id": "zb_orenji:6",
+     "x": 1522,
+     "y": 2,
+     "w": 276,
+     "h": 229,
+     "ox": 102,
+     "oy": 223,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      292,
+      285,
+      568,
+      514
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "squeeze": {
+   "frames": [
+    {
+     "id": "zb_orenji:7",
+     "x": 1800,
+     "y": 2,
+     "w": 247,
+     "h": 235,
+     "ox": 105,
+     "oy": 229,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      578,
+      277,
+      825,
+      512
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slam": {
+   "frames": [
+    {
+     "id": "zb_orenji:8",
+     "x": 2,
+     "y": 266,
+     "w": 267,
+     "h": 180,
+     "ox": 129,
+     "oy": 174,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      842,
+      334,
+      1109,
+      514
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "spin": {
+   "frames": [
+    {
+     "id": "zb_orenji:9",
+     "x": 271,
+     "y": 266,
+     "w": 276,
+     "h": 256,
+     "ox": 152,
+     "oy": 250,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      1098,
+      258,
+      1374,
+      514
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zb_orenji:10",
+     "x": 549,
+     "y": 266,
+     "w": 207,
+     "h": 238,
+     "ox": 52,
+     "oy": 232,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      31,
+      526,
+      238,
+      764
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "recoil": {
+   "frames": [
+    {
+     "id": "zb_orenji:11",
+     "x": 758,
+     "y": 266,
+     "w": 180,
+     "h": 222,
+     "ox": 87,
+     "oy": 216,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      323,
+      539,
+      503,
+      761
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stun": {
+   "frames": [
+    {
+     "id": "zb_orenji:11",
+     "x": 758,
+     "y": 266,
+     "w": 180,
+     "h": 222,
+     "ox": 87,
+     "oy": 216,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      323,
+      539,
+      503,
+      761
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zb_orenji:11",
+     "x": 758,
+     "y": 266,
+     "w": 180,
+     "h": 222,
+     "ox": 87,
+     "oy": 216,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      323,
+      539,
+      503,
+      761
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zb_orenji:13",
+     "x": 1190,
+     "y": 266,
+     "w": 279,
+     "h": 159,
+     "ox": 157,
+     "oy": 152,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      820,
+      605,
+      1099,
+      764
+     ]
+    },
+    {
+     "id": "zb_orenji:14",
+     "x": 1471,
+     "y": 266,
+     "w": 209,
+     "h": 241,
+     "ox": 122,
+     "oy": 230,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      1131,
+      519,
+      1340,
+      760
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "roar": {
+   "frames": [
+    {
+     "id": "zb_orenji:12",
+     "x": 940,
+     "y": 266,
+     "w": 248,
+     "h": 260,
+     "ox": 133,
+     "oy": 254,
+     "override": null,
+     "sheet": "zb_orenji",
+     "src": [
+      560,
+      504,
+      808,
+      764
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

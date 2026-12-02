@@ -1,0 +1,592 @@
+{
+ "name": "Chapter VI: The Orange Mask",
+ "start_room": "zd6_r1_cove",
+ "seals_required": 4,
+ "boss_name": "ORENJI",
+ "intro": "THE ORANGE MASK - Squidkhan haunt Orenji's drowned shrine.",
+ "chapter": 6,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd6_r1_cove": {
+   "index": 1,
+   "name": "Ink Cove",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "INK COVE - Squidkhan grab from the dark. If one holds you, light makes it let go.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_grotto": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_grotto",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r2_grotto",
+     "target_spawn": "from_cove",
+     "label": "Drowned Grotto"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "squidkhan",
+     "position": [
+      22,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      18,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      33,
+      13
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      40,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        12,
+        13
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        30,
+        6
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch06/zd6_r1_cove.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd6_r2_grotto": {
+   "index": 2,
+   "name": "Drowned Grotto",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "DROWNED GROTTO - arms in every shadow. Keep your battery for the grabs.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_cove": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_cove",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r1_cove",
+     "target_spawn": "from_grotto",
+     "label": "Ink Cove"
+    },
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r3_shrine",
+     "target_spawn": "from_grotto",
+     "label": "Monkey Shrine"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "squidkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "squidkhan",
+     "position": [
+      26,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      17,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      30,
+      11
+     ]
+    },
+    {
+     "type": "sumokhan",
+     "position": [
+      38,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        7,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        24,
+        6
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        32,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        12,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        39,
+        15
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch06/zd6_r2_grotto.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd6_r3_shrine": {
+   "index": 3,
+   "name": "Monkey Shrine",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "MONKEY SHRINE - the MONKEY stone sleeps above the water. A Full Flash wakes it, and every arm in the shrine.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_grotto": [
+     2,
+     17
+    ],
+    "from_tide": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_grotto",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r2_grotto",
+     "target_spawn": "from_shrine",
+     "label": "Drowned Grotto"
+    },
+    {
+     "name": "to_tide",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r4_tide",
+     "target_spawn": "from_shrine",
+     "label": "Tide Halls"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "squidkhan",
+     "position": [
+      22,
+      17
+     ]
+    },
+    {
+     "type": "squidkhan",
+     "position": [
+      26,
+      9
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      35,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      34,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        8,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        10,
+        6
+       ]
+      }
+     ],
+     "at": 32
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      22,
+      9
+     ],
+     "stone": "monkey"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch06/zd6_r3_shrine.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd6_r4_tide": {
+   "index": 4,
+   "name": "Tide Halls",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "TIDE HALLS - the Elder's brood. Do not let two of them hold you at once.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     2,
+     17
+    ],
+    "from_abyss": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r3_shrine",
+     "target_spawn": "from_tide",
+     "label": "Monkey Shrine"
+    },
+    {
+     "name": "to_abyss",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd6_r5_abyss",
+     "target_spawn": "from_tide",
+     "label": "The Abyss",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "squidkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "squidkhan",
+     "position": [
+      36,
+      17
+     ]
+    },
+    {
+     "type": "squidkhan",
+     "position": [
+      24,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      30,
+      11
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      14,
+      6
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      15
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        18,
+        11
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        28,
+        17
+       ]
+      },
+      {
+       "type": "sumokhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        22,
+        5
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch06/zd6_r4_tide.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd6_r5_abyss": {
+   "index": 5,
+   "name": "The Abyss",
+   "grid_size": [
+    46,
+    20
+   ],
+   "boss": true,
+   "boss_title": "ORENJI, THE SQUIDKHAN ELDER",
+   "boss_id": "orenji",
+   "intro": "THE ABYSS - it reaches across the whole hall. Light is the only thing it lets go for.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_tide": [
+     3,
+     17
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_orenji",
+     "position": [
+      28,
+      17
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch06/zd6_r5_abyss.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

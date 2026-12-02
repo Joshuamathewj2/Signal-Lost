@@ -1,0 +1,137 @@
+{
+ "manifest": "zk_squidkhan",
+ "_doc": "SQUIDKHAN (Zodiac Ch VI). Iron Monk brain (tentacle spin, thrown lash) + squidkhan.gd GRAB: holds and squeezes the hero; light (any pulse close enough) makes it recoil and let go.",
+ "weight_class": "medium",
+ "health": 6,
+ "poise": 100,
+ "bar_y": -50,
+ "locomotion": {
+  "run_speed": 100.0,
+  "sneak_speed": 45.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 70.0,
+  "cooldown": 0.6,
+  "max_gap": 72.0
+ },
+ "dash": {
+  "speed": 280.0,
+  "time": 0.2,
+  "cooldown": 2.0,
+  "telegraph": 0.45
+ },
+ "nav": {
+  "stuck_time": 1.8,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk"
+  ],
+  "attack": [
+   "lash"
+  ],
+  "telegraph": [
+   "coil"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stun"
+  ],
+  "die": [
+   "defeat"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "lash",
+   "type": "lunge",
+   "range": 74,
+   "reach": 72,
+   "telegraph": 0.45,
+   "active": 0.16,
+   "recovery": 0.5,
+   "cooldown": 1.5,
+   "weight": 3,
+   "damage": 1,
+   "poise": 25,
+   "knockback": 220,
+   "lunge_speed": 120,
+   "anim_telegraph": "coil",
+   "anim_strike": "lash"
+  },
+  {
+   "name": "tentacle_slam",
+   "type": "shockwave",
+   "range": 64,
+   "reach": 60,
+   "telegraph": 0.6,
+   "active": 0.2,
+   "recovery": 0.6,
+   "cooldown": 2.6,
+   "weight": 2,
+   "damage": 2,
+   "poise": 45,
+   "knockback": 280,
+   "radius": 90,
+   "shake": 0.3,
+   "fx": "dust",
+   "fx_y": 10,
+   "anim_telegraph": "coil",
+   "anim_strike": "slam"
+  },
+  {
+   "name": "tentacle_spin",
+   "type": "spin",
+   "range": 62,
+   "reach": 64,
+   "telegraph": 0.55,
+   "active": 0.7,
+   "recovery": 0.5,
+   "cooldown": 2.4,
+   "weight": 2,
+   "hits": 3,
+   "damage": 1,
+   "poise": 20,
+   "knockback": 220,
+   "anim_telegraph": "coil",
+   "anim_strike": "spin",
+   "tell": "!"
+  }
+ ],
+ "hears": [
+  0,
+  7
+ ],
+ "halo": false,
+ "sense_y": -54,
+ "close_sense": 80.0,
+ "grab": {
+  "range": 110.0,
+  "cooldown": 5.0,
+  "reach_time": 0.5,
+  "hold_time": 1.6,
+  "tick": 0.7,
+  "damage": 1
+ }
+}

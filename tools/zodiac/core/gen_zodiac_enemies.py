@@ -290,6 +290,42 @@ ika['attacks'] = copy.deepcopy(sam['attacks']) + [
 ]
 VILLAINS['boss_ikazuki'] = (ika, None)
 
+# ---------------- Chapter VI: Orenji's Squidkhan ----------------
+monk = load('iron_monk')
+sq = copy.deepcopy(monk)
+sq.update({
+    '_doc': 'SQUIDKHAN (Zodiac Ch VI). Iron Monk brain (tentacle spin, thrown lash) + squidkhan.gd GRAB: holds and squeezes the hero; light (any pulse close enough) makes it recoil and let go.',
+    'manifest': 'zk_squidkhan', 'health': 6, 'poise': 100, 'halo': False, 'bar_y': -50, 'sense_y': -54,
+    'close_sense': 80.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['walk'], 'run': ['walk'], 'attack': ['lash'], 'telegraph': ['coil'],
+                 'hurt': ['hit'], 'stun': ['stun'], 'die': ['defeat']},
+    'grab': {'range': 110.0, 'cooldown': 5.0, 'reach_time': 0.5, 'hold_time': 1.6, 'tick': 0.7, 'damage': 1},
+    'attacks': [
+        {'name': 'lash', 'type': 'lunge', 'range': 74, 'reach': 72, 'telegraph': 0.45, 'active': 0.16,
+         'recovery': 0.5, 'cooldown': 1.5, 'weight': 3, 'damage': 1, 'poise': 25, 'knockback': 220,
+         'lunge_speed': 120, 'anim_telegraph': 'coil', 'anim_strike': 'lash'},
+        {'name': 'tentacle_slam', 'type': 'shockwave', 'range': 64, 'reach': 60, 'telegraph': 0.6, 'active': 0.2,
+         'recovery': 0.6, 'cooldown': 2.6, 'weight': 2, 'damage': 2, 'poise': 45, 'knockback': 280,
+         'radius': 90, 'shake': 0.3, 'fx': 'dust', 'fx_y': 10, 'anim_telegraph': 'coil', 'anim_strike': 'slam'},
+        {'name': 'tentacle_spin', 'type': 'spin', 'range': 62, 'reach': 64, 'telegraph': 0.55, 'active': 0.7,
+         'recovery': 0.5, 'cooldown': 2.4, 'weight': 2, 'hits': 3, 'damage': 1, 'poise': 20, 'knockback': 220,
+         'anim_telegraph': 'coil', 'anim_strike': 'spin', 'tell': '!'},
+    ],
+})
+VILLAINS['squidkhan'] = (sq, 'iron_monk')
+
+ore = copy.deepcopy(sq)
+ore.update({
+    '_doc': 'ORENJI, THE SQUIDKHAN ELDER (Zodiac Ch VI boss). boss_orenji.gd: long-reach grabs that squeeze hard; light breaks them. Phases call Squidkhan.',
+    'manifest': 'zb_orenji', 'health': 36, 'poise': 220, 'weight_class': 'heavy', 'bar_y': -140, 'sense_y': -144,
+    'close_sense': 110.0,
+    'grab': {'range': 170.0, 'cooldown': 3.6, 'reach_time': 0.55, 'hold_time': 2.0, 'tick': 0.55, 'damage': 1},
+})
+for a in ore['attacks']:
+    a['range'] = int(a['range'] * 1.5)
+    a['reach'] = int(a.get('reach', 60) * 1.5)
+VILLAINS['boss_orenji'] = (ore, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -372,6 +408,8 @@ BODIES = {
     'boss_midori': ('BossMidori', 16, 48, 'res://scenes/zodiac/bosses/boss_midori.gd'),
     'samuraikhan': ('Samuraikhan', 9, 30, 'res://scenes/zodiac/enemies/samuraikhan.gd'),
     'boss_ikazuki': ('BossIkazuki', 13, 44, 'res://scenes/zodiac/bosses/boss_ikazuki.gd'),
+    'squidkhan': ('Squidkhan', 9, 30, 'res://scenes/zodiac/enemies/squidkhan.gd'),
+    'boss_orenji': ('BossOrenji', 14, 44, 'res://scenes/zodiac/bosses/boss_orenji.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

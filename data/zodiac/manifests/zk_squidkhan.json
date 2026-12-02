@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "unit": "zk_squidkhan",
+ "atlas": "res://assets/zodiac/atlases/zk_squidkhan.png",
+ "atlas_size": [
+  1941,
+  506
+ ],
+ "scale": 0.1872,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "SQUIDKHAN - Google Flow sheet. idle walk1 walk2 lurk coil / lash reach squeeze slam spin / hit recoil stun defeat smoke",
+ "sources": {
+  "zk_squidkhan": "zk_squidkhan.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:0",
+     "x": 2,
+     "y": 2,
+     "w": 205,
+     "h": 241,
+     "ox": 124,
+     "oy": 235,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      26,
+      18,
+      231,
+      259
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 1
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:1",
+     "x": 209,
+     "y": 2,
+     "w": 222,
+     "h": 236,
+     "ox": 139,
+     "oy": 230,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      284,
+      21,
+      506,
+      257
+     ]
+    },
+    {
+     "id": "zk_squidkhan:2",
+     "x": 433,
+     "y": 2,
+     "w": 227,
+     "h": 242,
+     "ox": 136,
+     "oy": 235,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      554,
+      15,
+      781,
+      257
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:1",
+     "x": 209,
+     "y": 2,
+     "w": 222,
+     "h": 236,
+     "ox": 139,
+     "oy": 230,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      284,
+      21,
+      506,
+      257
+     ]
+    },
+    {
+     "id": "zk_squidkhan:2",
+     "x": 433,
+     "y": 2,
+     "w": 227,
+     "h": 242,
+     "ox": 136,
+     "oy": 235,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      554,
+      15,
+      781,
+      257
+     ]
+    }
+   ],
+   "durations": [
+    0.1429,
+    0.1429
+   ],
+   "loop": true,
+   "fps": 7,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "lurk": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:3",
+     "x": 662,
+     "y": 2,
+     "w": 229,
+     "h": 177,
+     "ox": 135,
+     "oy": 171,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      834,
+      77,
+      1063,
+      254
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "coil": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:4",
+     "x": 893,
+     "y": 2,
+     "w": 216,
+     "h": 199,
+     "ox": 106,
+     "oy": 193,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      1109,
+      57,
+      1325,
+      256
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "lash": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:5",
+     "x": 1111,
+     "y": 2,
+     "w": 371,
+     "h": 229,
+     "ox": 113,
+     "oy": 223,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      5,
+      284,
+      376,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "reach": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:6",
+     "x": 1484,
+     "y": 2,
+     "w": 323,
+     "h": 224,
+     "ox": 107,
+     "oy": 218,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      289,
+      289,
+      612,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "squeeze": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:7",
+     "x": 2,
+     "y": 246,
+     "w": 250,
+     "h": 230,
+     "ox": 92,
+     "oy": 224,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      578,
+      283,
+      828,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slam": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:8",
+     "x": 254,
+     "y": 246,
+     "w": 252,
+     "h": 258,
+     "ox": 121,
+     "oy": 252,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      839,
+      255,
+      1091,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "spin": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:9",
+     "x": 508,
+     "y": 246,
+     "w": 295,
+     "h": 221,
+     "ox": 126,
+     "oy": 215,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      1081,
+      292,
+      1376,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:10",
+     "x": 805,
+     "y": 246,
+     "w": 262,
+     "h": 254,
+     "ox": 133,
+     "oy": 248,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      11,
+      510,
+      273,
+      764
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "recoil": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:11",
+     "x": 1069,
+     "y": 246,
+     "w": 182,
+     "h": 232,
+     "ox": 90,
+     "oy": 226,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      328,
+      531,
+      510,
+      763
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stun": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:12",
+     "x": 1253,
+     "y": 246,
+     "w": 179,
+     "h": 232,
+     "ox": 72,
+     "oy": 226,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      578,
+      530,
+      757,
+      762
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:11",
+     "x": 1069,
+     "y": 246,
+     "w": 182,
+     "h": 232,
+     "ox": 90,
+     "oy": 226,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      328,
+      531,
+      510,
+      763
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zk_squidkhan:13",
+     "x": 1434,
+     "y": 246,
+     "w": 318,
+     "h": 121,
+     "ox": 176,
+     "oy": 120,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      794,
+      647,
+      1112,
+      768
+     ]
+    },
+    {
+     "id": "zk_squidkhan:14",
+     "x": 1754,
+     "y": 246,
+     "w": 183,
+     "h": 239,
+     "ox": 88,
+     "oy": 232,
+     "override": null,
+     "sheet": "zk_squidkhan",
+     "src": [
+      1129,
+      522,
+      1312,
+      761
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}
