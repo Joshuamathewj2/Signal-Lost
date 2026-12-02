@@ -211,7 +211,7 @@ VILLAINS['batkhan'] = (bk, 'speedster')
 kiiro = copy.deepcopy(bk)
 kiiro.update({
     '_doc': 'KIIRO, THE BATKHAN ALPHA (Zodiac Ch III boss). boss_kiiro.gd on the Batkhan flight: faster dives, screech storms, summons Batkhan at 66 / 33 %. Light stuns it longer: Full Flash it out of the sky.',
-    'manifest': 'zk_batkhan', 'skin_scale': 2.1, 'skin_tint': '#ffe27a', 'health': 32, 'poise': 180,
+    'manifest': 'zb_kiiro', 'health': 32, 'poise': 180,  # Google Flow sheet
     'bar_y': -96, 'sense_y': -100, 'close_sense': 100.0,
     'flight': {'roost_lift': 70.0, 'patrol_range': 160.0, 'patrol_speed': 110.0, 'hunt_speed': 190.0,
                'hover_above': 140.0, 'dive_range': 360.0, 'dive_telegraph': 0.5, 'dive_speed': 560.0,

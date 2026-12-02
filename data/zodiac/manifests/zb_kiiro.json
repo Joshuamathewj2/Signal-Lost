@@ -1,0 +1,552 @@
+{
+ "version": 1,
+ "unit": "zb_kiiro",
+ "atlas": "res://assets/zodiac/atlases/zb_kiiro.png",
+ "atlas_size": [
+  1974,
+  532
+ ],
+ "scale": 0.3498,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "KIIRO, the Bat Lord - Google Flow sheet. hover1 hover2 glide bank perch / screech dive claw rise cocoon / hit stagger roar fall smoke",
+ "sources": {
+  "zb_kiiro": "zb_kiiro.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zb_kiiro:0",
+     "x": 2,
+     "y": 2,
+     "w": 224,
+     "h": 269,
+     "ox": 106,
+     "oy": 263,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      22,
+      4,
+      246,
+      273
+     ]
+    },
+    {
+     "id": "zb_kiiro:1",
+     "x": 228,
+     "y": 2,
+     "w": 216,
+     "h": 238,
+     "ox": 93,
+     "oy": 232,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      294,
+      34,
+      510,
+      272
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hover": {
+   "frames": [
+    {
+     "id": "zb_kiiro:0",
+     "x": 2,
+     "y": 2,
+     "w": 224,
+     "h": 269,
+     "ox": 106,
+     "oy": 263,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      22,
+      4,
+      246,
+      273
+     ]
+    },
+    {
+     "id": "zb_kiiro:1",
+     "x": 228,
+     "y": 2,
+     "w": 216,
+     "h": 238,
+     "ox": 93,
+     "oy": 232,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      294,
+      34,
+      510,
+      272
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zb_kiiro:2",
+     "x": 446,
+     "y": 2,
+     "w": 397,
+     "h": 201,
+     "ox": 149,
+     "oy": 195,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      492,
+      57,
+      889,
+      258
+     ]
+    },
+    {
+     "id": "zb_kiiro:3",
+     "x": 845,
+     "y": 2,
+     "w": 247,
+     "h": 241,
+     "ox": 119,
+     "oy": 235,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      832,
+      15,
+      1079,
+      256
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zb_kiiro:2",
+     "x": 446,
+     "y": 2,
+     "w": 397,
+     "h": 201,
+     "ox": 149,
+     "oy": 195,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      492,
+      57,
+      889,
+      258
+     ]
+    },
+    {
+     "id": "zb_kiiro:3",
+     "x": 845,
+     "y": 2,
+     "w": 247,
+     "h": 241,
+     "ox": 119,
+     "oy": 235,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      832,
+      15,
+      1079,
+      256
+     ]
+    }
+   ],
+   "durations": [
+    0.1667,
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "glide": {
+   "frames": [
+    {
+     "id": "zb_kiiro:2",
+     "x": 446,
+     "y": 2,
+     "w": 397,
+     "h": 201,
+     "ox": 149,
+     "oy": 195,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      492,
+      57,
+      889,
+      258
+     ]
+    },
+    {
+     "id": "zb_kiiro:3",
+     "x": 845,
+     "y": 2,
+     "w": 247,
+     "h": 241,
+     "ox": 119,
+     "oy": 235,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      832,
+      15,
+      1079,
+      256
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "perch": {
+   "frames": [
+    {
+     "id": "zb_kiiro:4",
+     "x": 1094,
+     "y": 2,
+     "w": 190,
+     "h": 194,
+     "ox": 93,
+     "oy": 188,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      1118,
+      64,
+      1308,
+      258
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "screech": {
+   "frames": [
+    {
+     "id": "zb_kiiro:5",
+     "x": 1286,
+     "y": 2,
+     "w": 289,
+     "h": 272,
+     "ox": 161,
+     "oy": 266,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      2,
+      254,
+      291,
+      526
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "dive": {
+   "frames": [
+    {
+     "id": "zb_kiiro:6",
+     "x": 1577,
+     "y": 2,
+     "w": 224,
+     "h": 270,
+     "ox": 184,
+     "oy": 265,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      308,
+      254,
+      532,
+      524
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "claw": {
+   "frames": [
+    {
+     "id": "zb_kiiro:7",
+     "x": 2,
+     "y": 276,
+     "w": 269,
+     "h": 249,
+     "ox": 113,
+     "oy": 243,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      537,
+      264,
+      806,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "rise": {
+   "frames": [
+    {
+     "id": "zb_kiiro:8",
+     "x": 273,
+     "y": 276,
+     "w": 230,
+     "h": 234,
+     "ox": 74,
+     "oy": 227,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      844,
+      288,
+      1074,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "cocoon": {
+   "frames": [
+    {
+     "id": "zb_kiiro:9",
+     "x": 505,
+     "y": 276,
+     "w": 180,
+     "h": 200,
+     "ox": 97,
+     "oy": 194,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      1138,
+      296,
+      1318,
+      496
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zb_kiiro:10",
+     "x": 687,
+     "y": 276,
+     "w": 268,
+     "h": 243,
+     "ox": 147,
+     "oy": 237,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      18,
+      524,
+      286,
+      767
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zb_kiiro:11",
+     "x": 957,
+     "y": 276,
+     "w": 214,
+     "h": 239,
+     "ox": 122,
+     "oy": 233,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      302,
+      528,
+      516,
+      767
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "roar": {
+   "frames": [
+    {
+     "id": "zb_kiiro:12",
+     "x": 1173,
+     "y": 276,
+     "w": 331,
+     "h": 254,
+     "ox": 181,
+     "oy": 248,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      514,
+      514,
+      845,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zb_kiiro:13",
+     "x": 1506,
+     "y": 276,
+     "w": 239,
+     "h": 221,
+     "ox": 162,
+     "oy": 214,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      846,
+      545,
+      1085,
+      766
+     ]
+    },
+    {
+     "id": "zb_kiiro:14",
+     "x": 1747,
+     "y": 276,
+     "w": 223,
+     "h": 232,
+     "ox": 129,
+     "oy": 226,
+     "override": null,
+     "sheet": "zb_kiiro",
+     "src": [
+      1102,
+      532,
+      1325,
+      764
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

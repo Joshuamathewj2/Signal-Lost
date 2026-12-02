@@ -1,5 +1,5 @@
 {
- "manifest": "zk_batkhan",
+ "manifest": "zb_kiiro",
  "_doc": "KIIRO, THE BATKHAN ALPHA (Zodiac Ch III boss). boss_kiiro.gd on the Batkhan flight: faster dives, screech storms, summons Batkhan at 66 / 33 %. Light stuns it longer: Full Flash it out of the sky.",
  "weight_class": "light",
  "health": 32,
@@ -88,7 +88,5 @@
   "damage": 2,
   "screech_every": 5.0,
   "stun_time": 2.6
- },
- "skin_scale": 2.1,
- "skin_tint": "#ffe27a"
+ }
 }
