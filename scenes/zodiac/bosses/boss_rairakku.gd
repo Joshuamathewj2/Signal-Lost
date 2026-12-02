@@ -191,7 +191,8 @@ class _EyeGlint extends Node2D:
 			want = 1.0
 		_lit = move_toward(_lit, want, delta * 6.0)
 		visible = _lit > 0.01
-		queue_redraw()
+		if visible:
+			queue_redraw()
 
 	func _draw() -> void:
 		var flick: float = 0.75 + 0.25 * sin(_t * 17.0)

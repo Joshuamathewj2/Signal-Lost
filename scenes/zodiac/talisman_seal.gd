@@ -21,6 +21,7 @@ enum SealState { SEALED, UNSEALED, TAKEN }
 var state: SealState = SealState.SEALED
 var _t: float = 0.0
 var _rise: float = 0.0
+var _was_shimmering: bool = false
 
 
 func _ready() -> void:
@@ -65,6 +66,7 @@ func collect() -> void:
 	if state != SealState.UNSEALED:
 		return
 	state = SealState.TAKEN
+	queue_redraw()
 	set_deferred(&"monitoring", false)
 	var spec: Dictionary = Zodiac.stone(stone_id) if Zodiac != null else {}
 	if Zodiac != null:
@@ -91,7 +93,11 @@ func _process(delta: float) -> void:
 	_t += delta
 	if state == SealState.UNSEALED:
 		_rise = move_toward(_rise, 1.0, delta * 1.5)
-	queue_redraw()
+	# Redraw only while something moves: the shimmer window, thermal sight, a rising stone.
+	var shimmering: bool = fmod(_t, 4.0) < 0.9 or _thermal()
+	if state == SealState.UNSEALED or (state == SealState.SEALED and (shimmering or _was_shimmering)):
+		queue_redraw()
+	_was_shimmering = state == SealState.SEALED and shimmering
 
 
 func _thermal() -> bool:

@@ -240,7 +240,9 @@ func activate(id: String) -> bool:
 	_start(id)
 	stone_used.emit(id)
 	if AudioManager != null:
-		AudioManager.play_sfx(&"terminal_restore", player.global_position)
+		# Each stone rings at its own pitch, so the ear learns which one fired.
+		var idx: int = Zodiac.stone_order.find(id) if Zodiac != null else 0
+		AudioManager.play_sfx(&"terminal_restore", player.global_position, 0.75 + 0.05 * float(maxi(idx, 0)))
 	return true
 
 
