@@ -463,6 +463,35 @@ aka['attacks'].append({'name': 'flame_dash', 'type': 'dash', 'range': 420, 'min_
 aka['dash'] = {'speed': 600.0, 'time': 0.3, 'cooldown': 1.6, 'telegraph': 0.0}
 VILLAINS['boss_aka'] = (aka, None)
 
+# ---------------- Chapter X: Torudo ----------------
+tor = copy.deepcopy(sumo)
+tor.update({
+    '_doc': 'TORUDO, THE MASKED KING (Zodiac Ch X finale). boss_torudo.gd: the Shield of Nine (a third of every blow; the Tiger talisman shatters it) and the nine generals\' powers in a cycle.',
+    'manifest': 'zb_torudo', 'health': 70, 'poise': 400, 'weight_class': 'heavy', 'hyper_armor': False, 'halo': False,
+    'seismic': True, 'bar_y': -170, 'sense_y': -174, 'close_sense': 130.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['walk'], 'run': ['walk'], 'attack': ['swipe'], 'telegraph': ['summon'],
+                 'hurt': ['hit'], 'stun': ['crack'], 'die': ['defeat']},
+    'attacks': [
+        {'name': 'claw_swipe', 'type': 'lunge', 'range': 90, 'reach': 88, 'telegraph': 0.5, 'active': 0.16,
+         'recovery': 0.5, 'cooldown': 1.4, 'weight': 3, 'damage': 2, 'poise': 40, 'knockback': 300,
+         'lunge_speed': 160, 'anim_telegraph': 'summon', 'anim_strike': 'swipe'},
+        {'name': 'king_smash', 'type': 'shockwave', 'range': 100, 'reach': 96, 'telegraph': 0.7, 'active': 0.2,
+         'recovery': 0.7, 'cooldown': 2.8, 'weight': 2, 'damage': 2, 'poise': 60, 'knockback': 360,
+         'radius': 150, 'shake': 0.6, 'fx': 'dust', 'fx_y': 14, 'anim_telegraph': 'summon', 'anim_strike': 'smash'},
+        {'name': 'dark_roar', 'type': 'shockwave', 'range': 180, 'reach': 170, 'telegraph': 0.8, 'active': 0.3,
+         'recovery': 0.8, 'cooldown': 5.0, 'weight': 1, 'damage': 1, 'poise': 50, 'knockback': 420,
+         'radius': 220, 'shake': 0.7, 'anim_telegraph': 'summon', 'anim_strike': 'roar', 'tell': '!'},
+        {'name': 'shadow_dash', 'type': 'dash', 'range': 560, 'min_range': 0, 'max_dy': 64, 'telegraph': 0.5,
+         'active': 0.32, 'recovery': 0.9, 'cooldown': 4.0, 'weight': 0, 'damage': 2, 'poise': 60,
+         'knockback': 360, 'contact': 40, 'anim_telegraph': 'summon', 'anim_strike': 'dash', 'tell': '!'},
+        {'name': 'quake', 'type': 'shockwave', 'range': 900, 'reach': 900, 'telegraph': 0.9, 'active': 0.3,
+         'recovery': 0.6, 'cooldown': 9.0, 'weight': 0, 'damage': 2, 'poise': 70, 'knockback': 420,
+         'radius': 420, 'shake': 0.9, 'anim_telegraph': 'summon', 'anim_strike': 'smash', 'tell': '≋'},
+    ],
+})
+tor['dash'] = {'speed': 640.0, 'time': 0.32, 'cooldown': 1.8, 'telegraph': 0.0}
+VILLAINS['boss_torudo'] = (tor, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -554,6 +583,7 @@ BODIES = {
     'mantiskhan': ('Mantiskhan', 8, 30, 'res://scenes/zodiac/enemies/mantiskhan.gd'),
     'mantiskhan_spitter': ('MantiskhanSpitter', 8, 30, 'res://scenes/zodiac/enemies/mantiskhan.gd'),
     'boss_aka': ('BossAka', 13, 46, 'res://scenes/zodiac/bosses/boss_aka.gd'),
+    'boss_torudo': ('BossTorudo', 18, 56, 'res://scenes/zodiac/bosses/boss_torudo.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

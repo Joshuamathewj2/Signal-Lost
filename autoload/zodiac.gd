@@ -31,6 +31,7 @@ var campaign: Dictionary = {}
 var stones: Array[String] = []
 var cleared: Array[int] = []
 var story_seen: bool = false
+var ending_seen: bool = false
 var intros_seen: Array[int] = []
 
 ## Runtime
@@ -94,6 +95,7 @@ func load_state() -> void:
 		if not cleared.has(int(c)):
 			cleared.append(int(c))
 	story_seen = bool(f.get_value("zodiac", "story_seen", false))
+	ending_seen = bool(f.get_value("zodiac", "ending_seen", false))
 	intros_seen.clear()
 	for c in _array(f.get_value("zodiac", "intros_seen", [])):
 		if not intros_seen.has(int(c)):
@@ -116,6 +118,7 @@ func save_state() -> void:
 	f.set_value("zodiac", "stones", stones)
 	f.set_value("zodiac", "cleared", cleared)
 	f.set_value("zodiac", "story_seen", story_seen)
+	f.set_value("zodiac", "ending_seen", ending_seen)
 	f.set_value("zodiac", "intros_seen", intros_seen)
 	f.save(save_path)
 	# SaveData / Progression keep their own copies in memory: refresh them so their
@@ -132,6 +135,7 @@ func reset_progress() -> void:
 		stones.append(str(id))
 	cleared.clear()
 	story_seen = false
+	ending_seen = false
 	intros_seen.clear()
 	save_state()
 
@@ -221,6 +225,17 @@ func signal_percent() -> int:
 func mark_story_seen() -> void:
 	if not story_seen:
 		story_seen = true
+		save_state()
+
+
+## The ending plays once, the first time the map opens after the finale is cleared.
+func ending_due() -> bool:
+	return not ending_seen and is_chapter_cleared(10) and not campaign.get("ending", []).is_empty()
+
+
+func mark_ending_seen() -> void:
+	if not ending_seen:
+		ending_seen = true
 		save_state()
 
 

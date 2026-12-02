@@ -1,0 +1,172 @@
+{
+ "manifest": "zb_torudo",
+ "_doc": "TORUDO, THE MASKED KING (Zodiac Ch X finale). boss_torudo.gd: the Shield of Nine (a third of every blow; the Tiger talisman shatters it) and the nine generals' powers in a cycle.",
+ "weight_class": "heavy",
+ "health": 70,
+ "poise": 400,
+ "bar_y": -170,
+ "hyper_armor": false,
+ "seismic": true,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 82.0,
+  "sneak_speed": 40.0,
+  "ground_accel": 800.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 56.0,
+  "cooldown": 0.9,
+  "max_gap": 64.0
+ },
+ "dash": {
+  "speed": 640.0,
+  "time": 0.32,
+  "cooldown": 1.8,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 2.0,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk"
+  ],
+  "attack": [
+   "swipe"
+  ],
+  "telegraph": [
+   "summon"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "crack"
+  ],
+  "die": [
+   "defeat"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "claw_swipe",
+   "type": "lunge",
+   "range": 90,
+   "reach": 88,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.5,
+   "cooldown": 1.4,
+   "weight": 3,
+   "damage": 2,
+   "poise": 40,
+   "knockback": 300,
+   "lunge_speed": 160,
+   "anim_telegraph": "summon",
+   "anim_strike": "swipe"
+  },
+  {
+   "name": "king_smash",
+   "type": "shockwave",
+   "range": 100,
+   "reach": 96,
+   "telegraph": 0.7,
+   "active": 0.2,
+   "recovery": 0.7,
+   "cooldown": 2.8,
+   "weight": 2,
+   "damage": 2,
+   "poise": 60,
+   "knockback": 360,
+   "radius": 150,
+   "shake": 0.6,
+   "fx": "dust",
+   "fx_y": 14,
+   "anim_telegraph": "summon",
+   "anim_strike": "smash"
+  },
+  {
+   "name": "dark_roar",
+   "type": "shockwave",
+   "range": 180,
+   "reach": 170,
+   "telegraph": 0.8,
+   "active": 0.3,
+   "recovery": 0.8,
+   "cooldown": 5.0,
+   "weight": 1,
+   "damage": 1,
+   "poise": 50,
+   "knockback": 420,
+   "radius": 220,
+   "shake": 0.7,
+   "anim_telegraph": "summon",
+   "anim_strike": "roar",
+   "tell": "!"
+  },
+  {
+   "name": "shadow_dash",
+   "type": "dash",
+   "range": 560,
+   "min_range": 0,
+   "max_dy": 64,
+   "telegraph": 0.5,
+   "active": 0.32,
+   "recovery": 0.9,
+   "cooldown": 4.0,
+   "weight": 0,
+   "damage": 2,
+   "poise": 60,
+   "knockback": 360,
+   "contact": 40,
+   "anim_telegraph": "summon",
+   "anim_strike": "dash",
+   "tell": "!"
+  },
+  {
+   "name": "quake",
+   "type": "shockwave",
+   "range": 900,
+   "reach": 900,
+   "telegraph": 0.9,
+   "active": 0.3,
+   "recovery": 0.6,
+   "cooldown": 9.0,
+   "weight": 0,
+   "damage": 2,
+   "poise": 70,
+   "knockback": 420,
+   "radius": 420,
+   "shake": 0.9,
+   "anim_telegraph": "summon",
+   "anim_strike": "smash",
+   "tell": "≋"
+  }
+ ],
+ "sense_y": -174,
+ "close_sense": 130.0
+}

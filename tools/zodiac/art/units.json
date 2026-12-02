@@ -2384,5 +2384,145 @@
     "fps": 8
    }
   }
+ },
+ "zb_torudo": {
+  "source": "assets/zodiac/_source/zb_torudo.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 118,
+  "join": 3,
+  "min_h_frac": 0.04,
+  "min_area": 300,
+  "ink_rects": [
+   [
+    1212,
+    602,
+    1275,
+    672
+   ]
+  ],
+  "ink_color": [
+   48,
+   26,
+   44
+  ],
+  "lift": 6,
+  "outline": {
+   "px": 5,
+   "color": [
+    255,
+    74,
+    26
+   ],
+   "alpha": 0.8
+  },
+  "notes": "TORUDO, the Masked King - Google Flow sheet. idle walk1 walk2 summon shield / swipe smash dash roar_blast drain / hit crack rage kneel dissolve",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 5,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 7,
+    "loop": true
+   },
+   "summon": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "ready": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "shield": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "swipe": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "smash": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "dash": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "roar": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "drain": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "crack": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "rage": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13,
+     14
+    ],
+    "fps": 3
+   }
+  }
  }
 }

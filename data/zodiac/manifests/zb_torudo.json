@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "unit": "zb_torudo",
+ "atlas": "res://assets/zodiac/atlases/zb_torudo.png",
+ "atlas_size": [
+  2019,
+  516
+ ],
+ "scale": 0.472,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "TORUDO, the Masked King - Google Flow sheet. idle walk1 walk2 summon shield / swipe smash dash roar_blast drain / hit crack rage kneel dissolve",
+ "sources": {
+  "zb_torudo": "zb_torudo.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zb_torudo:0",
+     "x": 2,
+     "y": 2,
+     "w": 227,
+     "h": 256,
+     "ox": 124,
+     "oy": 250,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      11,
+      7,
+      238,
+      263
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 1
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zb_torudo:1",
+     "x": 231,
+     "y": 2,
+     "w": 204,
+     "h": 252,
+     "ox": 131,
+     "oy": 246,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      297,
+      9,
+      501,
+      261
+     ]
+    },
+    {
+     "id": "zb_torudo:2",
+     "x": 437,
+     "y": 2,
+     "w": 222,
+     "h": 253,
+     "ox": 130,
+     "oy": 247,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      560,
+      8,
+      782,
+      261
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zb_torudo:1",
+     "x": 231,
+     "y": 2,
+     "w": 204,
+     "h": 252,
+     "ox": 131,
+     "oy": 246,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      297,
+      9,
+      501,
+      261
+     ]
+    },
+    {
+     "id": "zb_torudo:2",
+     "x": 437,
+     "y": 2,
+     "w": 222,
+     "h": 253,
+     "ox": 130,
+     "oy": 247,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      560,
+      8,
+      782,
+      261
+     ]
+    }
+   ],
+   "durations": [
+    0.1429,
+    0.1429
+   ],
+   "loop": true,
+   "fps": 7,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "summon": {
+   "frames": [
+    {
+     "id": "zb_torudo:3",
+     "x": 661,
+     "y": 2,
+     "w": 260,
+     "h": 258,
+     "ox": 124,
+     "oy": 252,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      832,
+      5,
+      1092,
+      263
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "ready": {
+   "frames": [
+    {
+     "id": "zb_torudo:3",
+     "x": 661,
+     "y": 2,
+     "w": 260,
+     "h": 258,
+     "ox": 124,
+     "oy": 252,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      832,
+      5,
+      1092,
+      263
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "shield": {
+   "frames": [
+    {
+     "id": "zb_torudo:4",
+     "x": 923,
+     "y": 2,
+     "w": 266,
+     "h": 254,
+     "ox": 121,
+     "oy": 249,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      1105,
+      9,
+      1371,
+      263
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "swipe": {
+   "frames": [
+    {
+     "id": "zb_torudo:5",
+     "x": 1191,
+     "y": 2,
+     "w": 281,
+     "h": 238,
+     "ox": 127,
+     "oy": 232,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      0,
+      284,
+      281,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "smash": {
+   "frames": [
+    {
+     "id": "zb_torudo:6",
+     "x": 1474,
+     "y": 2,
+     "w": 251,
+     "h": 199,
+     "ox": 128,
+     "oy": 193,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      293,
+      320,
+      544,
+      519
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "dash": {
+   "frames": [
+    {
+     "id": "zb_torudo:7",
+     "x": 1727,
+     "y": 2,
+     "w": 288,
+     "h": 198,
+     "ox": 104,
+     "oy": 192,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      548,
+      320,
+      836,
+      518
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "roar": {
+   "frames": [
+    {
+     "id": "zb_torudo:8",
+     "x": 2,
+     "y": 262,
+     "w": 293,
+     "h": 235,
+     "ox": 119,
+     "oy": 230,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      827,
+      286,
+      1120,
+      521
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "drain": {
+   "frames": [
+    {
+     "id": "zb_torudo:9",
+     "x": 297,
+     "y": 262,
+     "w": 274,
+     "h": 237,
+     "ox": 119,
+     "oy": 232,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      1102,
+      284,
+      1376,
+      521
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zb_torudo:10",
+     "x": 573,
+     "y": 262,
+     "w": 246,
+     "h": 236,
+     "ox": 131,
+     "oy": 236,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      10,
+      532,
+      256,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "crack": {
+   "frames": [
+    {
+     "id": "zb_torudo:11",
+     "x": 821,
+     "y": 262,
+     "w": 279,
+     "h": 221,
+     "ox": 127,
+     "oy": 221,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      274,
+      547,
+      553,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zb_torudo:11",
+     "x": 821,
+     "y": 262,
+     "w": 279,
+     "h": 221,
+     "ox": 127,
+     "oy": 221,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      274,
+      547,
+      553,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "rage": {
+   "frames": [
+    {
+     "id": "zb_torudo:12",
+     "x": 1102,
+     "y": 262,
+     "w": 297,
+     "h": 252,
+     "ox": 153,
+     "oy": 252,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      543,
+      516,
+      840,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zb_torudo:13",
+     "x": 1401,
+     "y": 262,
+     "w": 215,
+     "h": 174,
+     "ox": 130,
+     "oy": 170,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      850,
+      594,
+      1065,
+      768
+     ]
+    },
+    {
+     "id": "zb_torudo:14",
+     "x": 1618,
+     "y": 262,
+     "w": 211,
+     "h": 227,
+     "ox": 105,
+     "oy": 225,
+     "override": null,
+     "sheet": "zb_torudo",
+     "src": [
+      1134,
+      541,
+      1345,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

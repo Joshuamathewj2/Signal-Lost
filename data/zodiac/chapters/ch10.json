@@ -1,0 +1,718 @@
+{
+ "name": "Chapter X: The Masked King",
+ "start_room": "zd10_r1_gate",
+ "seals_required": 4,
+ "boss_name": "TORUDO",
+ "intro": "THE MASKED KING - the nine masks bow to Torudo. End it.",
+ "chapter": 10,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd10_r1_gate": {
+   "index": 1,
+   "name": "Gate of Nine Masks",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "GATE OF NINE MASKS - every shadow the generals ever led stands between you and the King.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_bridge": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_bridge",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r2_bridge",
+     "target_spawn": "from_gate",
+     "label": "Bridge of Echoes"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "samuraikhan",
+     "position": [
+      30,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      15,
+      11
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      30,
+      11
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      38,
+      17
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      24,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "crabkhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "minikhan",
+       "position": [
+        10,
+        17
+       ]
+      },
+      {
+       "type": "minikhan",
+       "position": [
+        12,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      }
+     ],
+     "at": 28
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        26,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        34,
+        13
+       ]
+      },
+      {
+       "type": "mantiskhan_spitter",
+       "position": [
+        16,
+        11
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      6,
+      17
+     ]
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch10/zd10_r1_gate.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd10_r2_bridge": {
+   "index": 2,
+   "name": "Bridge of Echoes",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "BRIDGE OF ECHOES - the brutes hold the bridge, the wings hold the sky.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_gate": [
+     2,
+     17
+    ],
+    "from_hall": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_gate",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r1_gate",
+     "target_spawn": "from_bridge",
+     "label": "Gate of Nine Masks"
+    },
+    {
+     "name": "to_hall",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r3_hall",
+     "target_spawn": "from_bridge",
+     "label": "Hall of Generals"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "sumokhan",
+     "position": [
+      24,
+      15
+     ]
+    },
+    {
+     "type": "samuraikhan",
+     "position": [
+      36,
+      17
+     ]
+    },
+    {
+     "type": "mantiskhan_spitter",
+     "position": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      36,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      18,
+      6
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      32,
+      5
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "crabkhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        15,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        31,
+        17
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        23,
+        13
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        10,
+        6
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch10/zd10_r2_bridge.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd10_r3_hall": {
+   "index": 3,
+   "name": "Hall of Generals",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "HALL OF GENERALS - the light-eaters swarm the floor. Keep the fish for when they latch.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_bridge": [
+     2,
+     17
+    ],
+    "from_stair": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_bridge",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r2_bridge",
+     "target_spawn": "from_hall",
+     "label": "Bridge of Echoes"
+    },
+    {
+     "name": "to_stair",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r4_stair",
+     "target_spawn": "from_hall",
+     "label": "Tiger's Stair"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "minikhan",
+     "position": [
+      18,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      21,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      24,
+      17
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      30,
+      17
+     ]
+    },
+    {
+     "type": "mantiskhan_spitter",
+     "position": [
+      22,
+      9
+     ]
+    },
+    {
+     "type": "samuraikhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      34,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        33,
+        13
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        8,
+        15
+       ]
+      }
+     ],
+     "at": 28
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "sumokhan",
+       "position": [
+        26,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        16,
+        11
+       ]
+      },
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        37,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        12,
+        5
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      4,
+      17
+     ]
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch10/zd10_r3_hall.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd10_r4_stair": {
+   "index": 4,
+   "name": "Tiger's Stair",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "TIGER'S STAIR - the TIGER stone sleeps above. Balance is the only thing the King fears.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_hall": [
+     2,
+     17
+    ],
+    "from_throne": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_hall",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r3_hall",
+     "target_spawn": "from_stair",
+     "label": "Hall of Generals"
+    },
+    {
+     "name": "to_throne",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd10_r5_throne",
+     "target_spawn": "from_stair",
+     "label": "Throne of Masks",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      26,
+      9
+     ]
+    },
+    {
+     "type": "samuraikhan",
+     "position": [
+      22,
+      17
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      34,
+      17
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      12,
+      13
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      36,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      24,
+      5
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "sumokhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        16,
+        11
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "squidkhan",
+       "position": [
+        28,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan_spitter",
+       "position": [
+        32,
+        11
+       ]
+      },
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        10,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        38,
+        6
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      24,
+      9
+     ],
+     "stone": "tiger"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch10/zd10_r4_stair.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd10_r5_throne": {
+   "index": 5,
+   "name": "Throne of Masks",
+   "grid_size": [
+    48,
+    20
+   ],
+   "boss": true,
+   "boss_title": "TORUDO, THE MASKED KING",
+   "boss_id": "torudo",
+   "intro": "THRONE OF MASKS - his shield turns every blow. Wake the Tiger, then strike.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_stair": [
+     3,
+     17
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_torudo",
+     "position": [
+      30,
+      17
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch10/zd10_r5_throne.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

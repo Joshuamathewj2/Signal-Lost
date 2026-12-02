@@ -64,6 +64,8 @@ func _ready() -> void:
 	_focus_selected.call_deferred()
 	if Zodiac != null and not Zodiac.story_seen:
 		play_story.call_deferred()
+	elif Zodiac != null and Zodiac.ending_due():
+		play_ending.call_deferred()
 
 
 func _button(text: String, pos: Vector2, cb: Callable) -> Button:
@@ -118,6 +120,20 @@ func play_story() -> void:
 		_busy = false
 		if Zodiac != null:
 			Zodiac.mark_story_seen()
+		_focus_selected.call_deferred())
+
+
+## The ending story (campaign.json "ending"), once, after Torudo falls.
+func play_ending() -> void:
+	if _busy:
+		return
+	_busy = true
+	var sp := StoryPlayer.new()
+	sp.panels = Zodiac.campaign.get("ending", [])
+	add_child(sp)
+	sp.finished.connect(func(_skipped: bool) -> void:
+		_busy = false
+		Zodiac.mark_ending_seen()
 		_focus_selected.call_deferred())
 
 

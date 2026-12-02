@@ -2,6 +2,14 @@
  "_doc": "Zodiac Shadows campaign (docs/zodiac/ZODIAC_DESIGN.md). One entry per chapter, in map order. 'json' is the room file run by ZodiacHost; chapters without one show as SEALED on the map. 'signal' = signal % restored when the chapter's bearer falls. difficulty scales villain HP and wave timers.",
  "difficulty": 1.0,
  "start_stones": ["ox"],
+ "ending": [
+  {"title": "", "text": "The ninth mask cracks. Then the King's.\nThe Shield of Nine shatters into white and black light.", "art": "torudo"},
+  {"title": "", "text": "Without a bearer, the Shadowkhan forget their shapes.\nThey sink back into the dark between the stars.", "art": "masks"},
+  {"title": "", "text": "Twelve stones, gathered at last.\nThey hum together, the way Lo Pei meant them to.", "art": "talismans"},
+  {"title": "", "text": "The static thins. A tone. A voice. Another.\nAcross the city, every screen flickers back to life.", "art": "static"},
+  {"title": "", "text": "The fighter who saw by pulse alone lowers the light.\nFor the first time in a long time, the dark is only dark.", "art": "hero"},
+  {"title": "SIGNAL RESTORED", "text": "The masks are broken. The stones are home.\nThank you for playing.", "art": "title"}
+ ],
  "story": [
   {"title": "", "text": "Long ago the demon TORUDO forged nine Oni masks.\nEach mask calls a different kind of SHADOWKHAN: living shadows that serve whoever wears it.", "art": "torudo"},
   {"title": "", "text": "Nine Generals wore the nine masks.\nTorudo ruled them all from the dark between the stars.", "art": "masks"},
