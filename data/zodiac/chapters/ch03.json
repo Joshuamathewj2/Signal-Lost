@@ -1,0 +1,592 @@
+{
+ "name": "Chapter III: The Yellow Mask",
+ "start_room": "zd3_r1_cliffs",
+ "seals_required": 4,
+ "boss_name": "KIIRO",
+ "intro": "THE YELLOW MASK - Batkhan hunt the belfry of Kiiro.",
+ "chapter": 3,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd3_r1_cliffs": {
+   "index": 1,
+   "name": "Moonlit Cliffs",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "MOONLIT CLIFFS - Batkhan hunt from above. Their screech finds you without light; a Scream knocks them out of the sky.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_tower": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_tower",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r2_tower",
+     "target_spawn": "from_cliffs",
+     "label": "Bell Tower"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "batkhan",
+     "position": [
+      20,
+      9
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      30,
+      8
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      24,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      38,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        40,
+        7
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        13,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        42,
+        17
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch03/zd3_r1_cliffs.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd3_r2_tower": {
+   "index": 2,
+   "name": "Bell Tower",
+   "grid_size": [
+    44,
+    20
+   ],
+   "intro": "BELL TOWER - the shaft is theirs. Fight on the floor, or climb and meet them.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_cliffs": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     41,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_cliffs",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r1_cliffs",
+     "target_spawn": "from_tower",
+     "label": "Moonlit Cliffs"
+    },
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      42,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r3_shrine",
+     "target_spawn": "from_tower",
+     "label": "Pig Shrine"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "batkhan",
+     "position": [
+      16,
+      7
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      28,
+      6
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      22,
+      10
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      33,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        38,
+        6
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        6,
+        7
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 25
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        22,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        22,
+        5
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        8,
+        15
+       ]
+      }
+     ],
+     "at": 52
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch03/zd3_r2_tower.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd3_r3_shrine": {
+   "index": 3,
+   "name": "Pig Shrine",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "PIG SHRINE - a stone sleeps on the altar ledge. Full Flash it awake - and every wing in the shrine turns.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_tower": [
+     2,
+     17
+    ],
+    "from_rafters": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_tower",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r2_tower",
+     "target_spawn": "from_shrine",
+     "label": "Bell Tower"
+    },
+    {
+     "name": "to_rafters",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r4_rafters",
+     "target_spawn": "from_shrine",
+     "label": "Rafters"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "batkhan",
+     "position": [
+      24,
+      5
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      36,
+      8
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      27,
+      9
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      12,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      35,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        40,
+        6
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 32
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      22,
+      9
+     ],
+     "stone": "pig"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch03/zd3_r3_shrine.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd3_r4_rafters": {
+   "index": 4,
+   "name": "Rafters",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "RAFTERS - the roost is close. Stay out of the open, and keep a Scream ready.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     2,
+     17
+    ],
+    "from_roost": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r3_shrine",
+     "target_spawn": "from_rafters",
+     "label": "Pig Shrine"
+    },
+    {
+     "name": "to_roost",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd3_r5_roost",
+     "target_spawn": "from_rafters",
+     "label": "The Roost",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "batkhan",
+     "position": [
+      14,
+      7
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      24,
+      6
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      34,
+      7
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      24,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        6,
+        6
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        42,
+        6
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        28,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        20,
+        5
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        36,
+        5
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch03/zd3_r4_rafters.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd3_r5_roost": {
+   "index": 5,
+   "name": "The Roost",
+   "grid_size": [
+    44,
+    20
+   ],
+   "boss": true,
+   "boss_title": "KIIRO, THE BATKHAN ALPHA",
+   "boss_id": "kiiro",
+   "intro": "THE ROOST - it sees in the dark. Make it see your light instead.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_rafters": [
+     3,
+     17
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_kiiro",
+     "position": [
+      28,
+      9
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch03/zd3_r5_roost.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

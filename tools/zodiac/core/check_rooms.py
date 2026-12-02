@@ -10,6 +10,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from roomkit import ROOT, check_room  # noqa: E402
 
+FLYERS = ('batkhan', 'boss_kiiro')  # spawn in the air
+
 
 def grid_of(res_path):
     path = os.path.join(ROOT, res_path.replace('res://', ''))
@@ -20,11 +22,12 @@ def grid_of(res_path):
 def points(info):
     pts = {}
     for i, en in enumerate(info.get("enemies", [])):
-        if not en["type"].startswith("boss_"):
+        if not en["type"].startswith("boss_") and en["type"] not in FLYERS:
             pts['enemy%d %s' % (i, en["type"])] = tuple(en["position"])
     for wi, wv in enumerate(info.get("waves", [])):
         for i, en in enumerate(wv["enemies"]):
-            pts['wave%d.%d' % (wi, i)] = tuple(en["position"])
+            if en["type"] not in FLYERS:
+                pts['wave%d.%d' % (wi, i)] = tuple(en["position"])
     for p in info.get("props", []):
         if "pos" in p:
             pts[p["type"]] = tuple(p["pos"])

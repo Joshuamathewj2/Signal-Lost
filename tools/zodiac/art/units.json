@@ -495,5 +495,141 @@
     "fps": 8
    }
   }
+ },
+ "zk_batkhan": {
+  "source": "assets/zodiac/_source/zk_batkhan.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 44,
+  "join": 5,
+  "min_h_frac": 0.05,
+  "min_area": 300,
+  "ink_rects": [
+   [
+    1212,
+    604,
+    1278,
+    668
+   ]
+  ],
+  "ink_color": [
+   255,
+   0,
+   255
+  ],
+  "lift": 18,
+  "outline": {
+   "px": 6,
+   "color": [
+    240,
+    196,
+    25
+   ],
+   "alpha": 0.9
+  },
+  "notes": "BATKHAN - Google Flow sheet. hover1 hover2 glide bank perch / screech dive claw rise cocoon / hit stagger fall smoke ring",
+  "anims": {
+   "idle": {
+    "cells": [
+     0,
+     1
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "hover": {
+    "cells": [
+     0,
+     1
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "cells": [
+     2,
+     3
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     2,
+     3
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "glide": {
+    "cells": [
+     2,
+     3
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "perch": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "screech": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "dive": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "claw": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "rise": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "cocoon": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     12,
+     13
+    ],
+    "fps": 3
+   },
+   "ring": {
+    "cells": [
+     14
+    ],
+    "fps": 8
+   }
+  }
  }
 }

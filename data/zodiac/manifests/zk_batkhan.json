@@ -1,0 +1,552 @@
+{
+ "version": 1,
+ "unit": "zk_batkhan",
+ "atlas": "res://assets/zodiac/atlases/zk_batkhan.png",
+ "atlas_size": [
+  2022,
+  540
+ ],
+ "scale": 0.1789,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "BATKHAN - Google Flow sheet. hover1 hover2 glide bank perch / screech dive claw rise cocoon / hit stagger fall smoke ring",
+ "sources": {
+  "zk_batkhan": "zk_batkhan.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zk_batkhan:0",
+     "x": 2,
+     "y": 2,
+     "w": 237,
+     "h": 256,
+     "ox": 104,
+     "oy": 246,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      18,
+      8,
+      255,
+      264
+     ]
+    },
+    {
+     "id": "zk_batkhan:1",
+     "x": 241,
+     "y": 2,
+     "w": 220,
+     "h": 212,
+     "ox": 117,
+     "oy": 202,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      301,
+      38,
+      521,
+      250
+     ]
+    }
+   ],
+   "durations": [
+    0.1667,
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hover": {
+   "frames": [
+    {
+     "id": "zk_batkhan:0",
+     "x": 2,
+     "y": 2,
+     "w": 237,
+     "h": 256,
+     "ox": 104,
+     "oy": 246,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      18,
+      8,
+      255,
+      264
+     ]
+    },
+    {
+     "id": "zk_batkhan:1",
+     "x": 241,
+     "y": 2,
+     "w": 220,
+     "h": 212,
+     "ox": 117,
+     "oy": 202,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      301,
+      38,
+      521,
+      250
+     ]
+    }
+   ],
+   "durations": [
+    0.1667,
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zk_batkhan:2",
+     "x": 463,
+     "y": 2,
+     "w": 346,
+     "h": 146,
+     "ox": 114,
+     "oy": 138,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      521,
+      63,
+      867,
+      209
+     ]
+    },
+    {
+     "id": "zk_batkhan:3",
+     "x": 811,
+     "y": 2,
+     "w": 264,
+     "h": 204,
+     "ox": 97,
+     "oy": 194,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      818,
+      26,
+      1082,
+      230
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zk_batkhan:2",
+     "x": 463,
+     "y": 2,
+     "w": 346,
+     "h": 146,
+     "ox": 114,
+     "oy": 138,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      521,
+      63,
+      867,
+      209
+     ]
+    },
+    {
+     "id": "zk_batkhan:3",
+     "x": 811,
+     "y": 2,
+     "w": 264,
+     "h": 204,
+     "ox": 97,
+     "oy": 194,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      818,
+      26,
+      1082,
+      230
+     ]
+    }
+   ],
+   "durations": [
+    0.1667,
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "glide": {
+   "frames": [
+    {
+     "id": "zk_batkhan:2",
+     "x": 463,
+     "y": 2,
+     "w": 346,
+     "h": 146,
+     "ox": 114,
+     "oy": 138,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      521,
+      63,
+      867,
+      209
+     ]
+    },
+    {
+     "id": "zk_batkhan:3",
+     "x": 811,
+     "y": 2,
+     "w": 264,
+     "h": 204,
+     "ox": 97,
+     "oy": 194,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      818,
+      26,
+      1082,
+      230
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "perch": {
+   "frames": [
+    {
+     "id": "zk_batkhan:4",
+     "x": 1077,
+     "y": 2,
+     "w": 171,
+     "h": 168,
+     "ox": 82,
+     "oy": 159,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      1153,
+      52,
+      1324,
+      220
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "screech": {
+   "frames": [
+    {
+     "id": "zk_batkhan:5",
+     "x": 1250,
+     "y": 2,
+     "w": 267,
+     "h": 217,
+     "ox": 129,
+     "oy": 208,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      5,
+      285,
+      272,
+      502
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "dive": {
+   "frames": [
+    {
+     "id": "zk_batkhan:6",
+     "x": 1519,
+     "y": 2,
+     "w": 220,
+     "h": 263,
+     "ox": 188,
+     "oy": 252,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      301,
+      252,
+      521,
+      515
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "claw": {
+   "frames": [
+    {
+     "id": "zk_batkhan:7",
+     "x": 1741,
+     "y": 2,
+     "w": 277,
+     "h": 240,
+     "ox": 68,
+     "oy": 230,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      551,
+      273,
+      828,
+      513
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "rise": {
+   "frames": [
+    {
+     "id": "zk_batkhan:8",
+     "x": 2,
+     "y": 267,
+     "w": 248,
+     "h": 271,
+     "ox": 86,
+     "oy": 261,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      834,
+      251,
+      1082,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "cocoon": {
+   "frames": [
+    {
+     "id": "zk_batkhan:9",
+     "x": 252,
+     "y": 267,
+     "w": 149,
+     "h": 205,
+     "ox": 74,
+     "oy": 196,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      1164,
+      284,
+      1313,
+      489
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zk_batkhan:10",
+     "x": 403,
+     "y": 267,
+     "w": 245,
+     "h": 251,
+     "ox": 116,
+     "oy": 243,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      17,
+      517,
+      262,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zk_batkhan:11",
+     "x": 650,
+     "y": 267,
+     "w": 220,
+     "h": 239,
+     "ox": 120,
+     "oy": 229,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      304,
+      524,
+      524,
+      763
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zk_batkhan:12",
+     "x": 872,
+     "y": 267,
+     "w": 245,
+     "h": 244,
+     "ox": 187,
+     "oy": 234,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      570,
+      523,
+      815,
+      767
+     ]
+    },
+    {
+     "id": "zk_batkhan:13",
+     "x": 1119,
+     "y": 267,
+     "w": 211,
+     "h": 240,
+     "ox": 62,
+     "oy": 231,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      859,
+      525,
+      1070,
+      765
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "ring": {
+   "frames": [
+    {
+     "id": "zk_batkhan:14",
+     "x": 1332,
+     "y": 267,
+     "w": 252,
+     "h": 175,
+     "ox": 124,
+     "oy": 167,
+     "override": null,
+     "sheet": "zk_batkhan",
+     "src": [
+      1113,
+      551,
+      1365,
+      726
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

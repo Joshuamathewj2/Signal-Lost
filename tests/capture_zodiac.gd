@@ -54,7 +54,12 @@ func _run() -> void:
 	await _shot("05_intro_card")
 	card.close()
 	SceneRouter.load_zodiac(1)
-	await _wait(1.5)
+	# Wait for the host itself (the first frames after a load can be slow on some GPUs).
+	for i in 200:
+		if SceneRouter.current_level_root is ZodiacHost:
+			break
+		await _wait(0.1)
+	await _wait(1.0)
 	var host: ZodiacHost = SceneRouter.current_level_root as ZodiacHost
 	var p: Node2D = host._room_player(host.current_room)
 	await _shot("06_torii")

@@ -25,9 +25,10 @@ static var _scan_tex: ImageTexture = null
 
 static func _scanlines() -> ImageTexture:
 	if _scan_tex == null:
-		var img := Image.create(1, 4, false, Image.FORMAT_RGBA8)
+		var img := Image.create(1, 2048, false, Image.FORMAT_RGBA8)
 		img.fill(Color(0, 0, 0, 0))
-		img.set_pixel(0, 0, Color(0, 0, 0, 0.12))
+		for y in range(0, 2048, 4):
+			img.set_pixel(0, y, Color(0, 0, 0, 0.12))
 		_scan_tex = ImageTexture.create_from_image(img)
 	return _scan_tex
 
@@ -61,6 +62,11 @@ func _draw() -> void:
 		draw_texture_rect(art, Rect2((s - ts) * 0.5 + Vector2(sin(_t * 0.05) * 8.0, 0.0), ts), false)
 	else:
 		_paint_placeholder(s)
+	_draw_overlays(s)
+
+
+## Smoke, signal-lost static, scanlines and letterbox bands (shared with TitleBackdrop).
+func _draw_overlays(s: Vector2) -> void:
 	# Drifting smoke (both art and placeholder).
 	for v in _smoke:
 		var x: float = fmod(v.x * s.x + _t * 14.0 * v.z, s.x + 400.0) - 200.0
@@ -75,8 +81,9 @@ func _draw() -> void:
 			var off: float = randf_range(-30.0, 30.0)
 			draw_rect(Rect2(off, gy + float(i) * 3.0, s.x, 1.5), Color(1, 1, 1, a))
 		draw_rect(Rect2(0, gy - 2.0, s.x, 2.0), Color(tint, a * 2.0))
-	# Fine scanlines: one tiled 1x4 texture instead of hundreds of rects.
-	draw_texture_rect(_scanlines(), Rect2(Vector2.ZERO, s), true)
+	# Fine scanlines: a 1-px-wide strip stretched across, so ONE quad per frame (a tiled
+	# texture without repeat expands into a quad per tile).
+	draw_texture_rect_region(_scanlines(), Rect2(Vector2.ZERO, s), Rect2(0, 0, 1, minf(s.y, 2048.0)))
 	draw_rect(Rect2(0, 0, s.x, 70.0), Color(0, 0, 0, 0.35))
 	draw_rect(Rect2(0, s.y - 70.0, s.x, 70.0), Color(0, 0, 0, 0.35))
 

@@ -191,6 +191,34 @@ mur = {
 }
 VILLAINS['boss_murasaki'] = (mur, None)
 
+# ---------------- Chapter III: Kiiro's Batkhan ----------------
+# Flyers: EnemyBase senses/health + batkhan.gd flight (ground Fighter switched off).
+bk = copy.deepcopy(speed)
+bk.update({
+    '_doc': 'BATKHAN (Zodiac Ch III). Flies (scenes/zodiac/enemies/batkhan.gd): hovers, screeches to light you up and call the pack, dives. A Scream / Full Flash close by stuns it.',
+    'manifest': 'zk_batkhan', 'health': 3, 'poise': 30, 'halo': False, 'echo_sprint': False,
+    'counter_dash': False, 'close_sense': 70.0, 'bar_y': -40, 'sense_y': -44,
+    'jump': {'can_jump': False, 'jump_height': 0.0, 'cooldown': 9.0, 'max_gap': 0.0},
+    'anim_map': {'idle': ['hover'], 'walk': ['glide'], 'run': ['glide'], 'hurt': ['hit'], 'stun': ['stagger'],
+                 'die': ['defeat'], 'attack': ['claw'], 'telegraph': ['screech']},
+    'flight': {'roost_lift': 40.0, 'patrol_range': 70.0, 'patrol_speed': 70.0, 'hunt_speed': 140.0,
+               'hover_above': 110.0, 'dive_range': 260.0, 'dive_telegraph': 0.45, 'dive_speed': 430.0,
+               'dive_cooldown': 2.6, 'contact': 30.0, 'damage': 1, 'screech_every': 7.0, 'stun_time': 1.6},
+})
+bk['attacks'] = []
+VILLAINS['batkhan'] = (bk, 'speedster')
+
+kiiro = copy.deepcopy(bk)
+kiiro.update({
+    '_doc': 'KIIRO, THE BATKHAN ALPHA (Zodiac Ch III boss). boss_kiiro.gd on the Batkhan flight: faster dives, screech storms, summons Batkhan at 66 / 33 %. Light stuns it longer: Full Flash it out of the sky.',
+    'manifest': 'zk_batkhan', 'skin_scale': 2.1, 'skin_tint': '#ffe27a', 'health': 32, 'poise': 180,
+    'bar_y': -96, 'sense_y': -100, 'close_sense': 100.0,
+    'flight': {'roost_lift': 70.0, 'patrol_range': 160.0, 'patrol_speed': 110.0, 'hunt_speed': 190.0,
+               'hover_above': 140.0, 'dive_range': 360.0, 'dive_telegraph': 0.5, 'dive_speed': 560.0,
+               'dive_cooldown': 1.6, 'contact': 46.0, 'damage': 2, 'screech_every': 5.0, 'stun_time': 2.6},
+})
+VILLAINS['boss_kiiro'] = (kiiro, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -267,6 +295,8 @@ BODIES = {
     'razorkhan': ('Razorkhan', 8, 28, None),
     'razorkhan_elite': ('RazorkhanElite', 8, 28, None),
     'boss_murasaki': ('BossMurasaki', 11, 36, 'res://scenes/zodiac/bosses/boss_murasaki.gd'),
+    'batkhan': ('Batkhan', 9, 24, 'res://scenes/zodiac/enemies/batkhan.gd'),
+    'boss_kiiro': ('BossKiiro', 16, 40, 'res://scenes/zodiac/bosses/boss_kiiro.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

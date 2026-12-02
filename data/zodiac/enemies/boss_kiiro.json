@@ -1,0 +1,94 @@
+{
+ "manifest": "zk_batkhan",
+ "_doc": "KIIRO, THE BATKHAN ALPHA (Zodiac Ch III boss). boss_kiiro.gd on the Batkhan flight: faster dives, screech storms, summons Batkhan at 66 / 33 %. Light stuns it longer: Full Flash it out of the sky.",
+ "weight_class": "light",
+ "health": 32,
+ "poise": 180,
+ "bar_y": -96,
+ "echo_sprint": false,
+ "counter_dash": false,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 255.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 2200.0,
+  "ground_friction": 2400.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": false,
+  "jump_height": 0.0,
+  "cooldown": 9.0,
+  "max_gap": 0.0
+ },
+ "dash": {
+  "speed": 640.0,
+  "time": 0.28,
+  "cooldown": 0.9,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.2,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "hover"
+  ],
+  "walk": [
+   "glide"
+  ],
+  "run": [
+   "glide"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stagger"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "attack": [
+   "claw"
+  ],
+  "telegraph": [
+   "screech"
+  ]
+ },
+ "attacks": [],
+ "close_sense": 100.0,
+ "sense_y": -100,
+ "flight": {
+  "roost_lift": 70.0,
+  "patrol_range": 160.0,
+  "patrol_speed": 110.0,
+  "hunt_speed": 190.0,
+  "hover_above": 140.0,
+  "dive_range": 360.0,
+  "dive_telegraph": 0.5,
+  "dive_speed": 560.0,
+  "dive_cooldown": 1.6,
+  "contact": 46.0,
+  "damage": 2,
+  "screech_every": 5.0,
+  "stun_time": 2.6
+ },
+ "skin_scale": 2.1,
+ "skin_tint": "#ffe27a"
+}

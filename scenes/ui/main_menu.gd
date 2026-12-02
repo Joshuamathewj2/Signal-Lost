@@ -13,6 +13,14 @@ extends Control
 @onready var title_logo: TitleLogo = $CenterContainer/VBoxContainer/TitleLogo
 
 func _ready() -> void:
+	# Zodiac Shadows art pass: the Flow title painting sits just above the plain
+	# Background (which stays as the fallback when the art file is missing).
+	var bg: Node = get_node_or_null("Background")
+	if bg != null:
+		var title_bg := TitleBackdrop.new()
+		title_bg.name = "TitleBackdrop"
+		add_child(title_bg)
+		move_child(title_bg, bg.get_index() + 1)
 	# Check for existing save
 	var can_continue: bool = false
 	if SaveData != null and SaveData.has_method("has_save"):
