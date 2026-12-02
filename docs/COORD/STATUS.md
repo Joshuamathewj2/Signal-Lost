@@ -1,49 +1,44 @@
-# Zodiac Shadows: project status (owner T1, updated 2026-12-02)
+# Zodiac Shadows: project status (owner T1, updated 2026-12-03)
 
-Integration branch: **`feature/zodiac-shadows`** (cut from tag `signal-lost-v1-stable`, pushed).
-Lanes: T1 lead (main dir `C:\vibe-game`), T2 content, T3 story/UI/art, agy support (see `LANE_*.md`).
+Integration branch: **`feature/zodiac-shadows`** (cut from tag `signal-lost-v1-stable`, pushed). `main` untouched.
+Lanes: T2 and T3 were removed for not producing work; T1 did all remaining work (see `T1.md`).
 Contracts: `docs/CONTRACTS.md`. Design notes: `docs/zodiac/ZODIAC_DESIGN.md`. Audit: `docs/zodiac/AUDIT.md`.
 
-## Done (on feature/zodiac-shadows)
-- Phase 0: backup commit + tag `signal-lost-v1-stable` pushed, branch, audit.
-- Phase 2, data layer: `Zodiac` autoload, `data/zodiac/stones.json`, `campaign.json`, `[zodiac]` save section (v1),
-  menu entry `ZODIAC SHADOWS`, campaign map with 10 nodes, signal meter, talisman panel.
-- Phase 3, stones: `TalismanController` with Chi, cooldowns, keys 1–0 + Z/C/X, stone bar; **all 12 powers work as a first pass**;
-  Ox / Rooster / Snake are the polished ones.
-- Phase 4: Full Flash (4th pulse tier, hold 0.7 s past full), `talisman_seal` hidden stones, collection panel.
-- Phase 5, Chapter I slice: 5 rooms (`data/zodiac/chapters/ch01.json`, `levels/zodiac/ch01/`) with reinforcement waves;
-  Shadowkhan, Shadowkhan elite, Rairakku (3 shadow splits, eye-glint tell, echo-sprint) + clones; opening story,
-  intro/outro cards with SKIP; outro → map; signal 10 %.
-- Tests: `tests/live/test_zodiac_slice.tscn` (39 checks). Screenshots: `tests/capture_zodiac.tscn` → `qa/shots/zodiac/`.
-- Regression at checkpoint: unit suite ALL PASS; Chapter II (21), Chapter III (48), v4 (67), v3 flow (15), playground (12) all pass.
+## Done
+- Phase 0: backup commit + tag `signal-lost-v1-stable`, branch, audit.
+- Phases 2–4: `Zodiac` autoload, `[zodiac]` save section (v1), campaign map (10 masks, signal meter, talisman panel),
+  `TalismanController` (12 stones, Chi), Full Flash and `talisman_seal` hidden stones.
+- Phase 5–7: **all ten chapters** (`data/zodiac/chapters/ch01`–`ch10.json`, `levels/zodiac/ch01`–`ch10/`), each with a
+  new Shadowkhan kind, a bearer boss and its stone(s). Generators `tools/zodiac/core/gen_ch01`–`gen_ch10.py`; villains
+  from `gen_zodiac_enemies.py`.
+- Finale: Torudo (`boss_torudo.gd`): Shield of Nine (a third of each blow) broken only while the Tiger runs; cycles all
+  nine generals' powers; summons capped at 5; phases at 66 / 33 %. The Tiger seal is in Chapter X room 4.
+- Ending story (`campaign.json` `ending`), played once on the map after Torudo falls; `ending_seen` saved.
+- Phase 6 art: Google Flow sheets for every Shadowkhan and bearer, 10 masks, 12 stones (+ locked), fish lure, the
+  title painting (`TitleBackdrop`). Log: `assets/zodiac/GENERATION_LOG.md` (22 entries).
+- Platforms: real hero apex measured (88 px); `roomkit.can_move` + `check_rooms.py` enforce reachable 2-tile steps.
+- Settings → Reduced Flash.
 
-## Half-done
-- All art is **placeholder** (drawn masks/stones/backdrop; Shadowkhan and Rairakku are tinted reuses of existing atlases).
-  The Flow pipeline belongs to T3.
-- Rabbit / Sheep / Rat / Dragon / Pig / Dog / Horse / Monkey / Tiger are first-pass: functional, plain visuals, not tuned.
-- Chapter I balance has not been playtested by a human yet. Difficulty multiplier is in `campaign.json`.
-- Title/menu background refresh: not started (T3 builds `TitleBackdrop`; T1 hooks it into the menu).
+## Tests (all passing at 00a86dd)
+- Unit suite `tests/run_tests.gd`: ALL TESTS PASSED.
+- Zodiac live: slice 48, core fixes 21, jumps 9, ch02 19, ch03 21, ch04 16, ch05 19, ch06 17, ch07 20, ch08 25, ch09 18, ch10 24.
+- Classic live tests: all pass (Chapter II, Chapter III, v3, v4 Overdrive, playground, villains, interactions…).
+- Screenshots: `tests/capture_zodiac*.tscn` → `qa/shots/zodiac/`.
 
-## Since the checkpoint
-- Chapter II "The Violet Mask": Razorkhan + elite (blade brain), Murasaki boss (blade storm, light-blind weakness, phase III summons), 5 rooms, Rabbit seal; `tests/live/test_zodiac_ch02.tscn` (19).
-- Reachability: `tools/zodiac/core/check_rooms.py` (rise <= 2, gap <= 3) runs in every generator; Chapter I rooms re-laid in 2-tile steps (several ledges, both seal shelves and the altar door were unreachable).
-- Google Flow: blocked on Google sign-in in the Playwright browser (no Claude-in-Chrome connection). Waiting for the owner to sign in.
-
-## Remaining (master plan)
-- Phase 6: Flow art for Chapter I, then replace placeholders and refresh the background (T3).
-- Phase 7: Chapters II–IX + Torudo finale (T2), tuning pass (T1 + T2).
-- Phase 8: reduced-flash toggle in Settings (T1, setting key already read), remappable keys, audio hooks per stone,
-  perf pass, README / TESTING.md, final regression.
+## Known gaps
+- No human playtest of Chapters II–X yet; difficulty multiplier lives in `campaign.json`.
+- Chapters V/VI and III/VII reuse room geometry (Chapter X has its own); varying them is cosmetic follow-up work.
+- Rabbit / Sheep / Rat / Dragon / Pig / Dog / Horse / Monkey are functional first-pass visuals.
 
 ## Decisions not in the master prompt
 1. The "torch" is the existing sonar pulse. Full Flash = hold 0.7 s **past** a full Scream charge; it costs the Scream's battery.
 2. Stone cycle is **Z / C** with **X** to use, because Q / E / mouse wheel are already weapon swap / interact. Keys 1–4 drive the
    stones in Zodiac runs, and the v4 hidden powers are inert there.
-3. Archetype mapping: Shadowkhan ← speedster, elite ← blade, **Razorkhan ← blade** (not speedster: its razor x-cuts fit),
-   Rairakku ← EnemyBase + boss_listener art.
+3. Archetype mapping: Shadowkhan ← speedster, elite ← blade, Razorkhan ← blade, Mantiskhan ← blade, Sumokhan ← sumo.
 4. The Classic menu stays as it is. Zodiac never writes the `chapter_N` save records, so Zodiac chapters can't mark Classic chapters cleared.
 5. Talisman cooldowns start on use. Horse: 2 uses per room. Pig: press again for the eye-beam (10 Chi).
 6. A chapter is "built" when `data/zodiac/chapters/chNN.json` exists; unbuilt chapters show SEALED on the map.
-7. `Masks/` and `Stones/` reference screenshots got a `.gdignore`, so the show's logos never enter the game build.
+7. `Masks/` and `Stones/` reference screenshots got a `.gdignore`, so the show's logos never enter the game build. Flow
+   prompts are text-only descriptions of original designs; no reference image was uploaded.
 8. The master prompt's `src/zodiac/...` lanes map onto this Godot layout (CONTRACTS §9).
 9. `docs/AUDIT.md` kept its old v1 audit; the new audit is `docs/zodiac/AUDIT.md`, linked from the top of `docs/AUDIT.md`.

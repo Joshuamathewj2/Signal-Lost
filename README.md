@@ -126,7 +126,7 @@ Chapter III gets harder (20 villains / 120 HP against Chapter II's 14 / 66) and 
 - **Title screen**: the hero turns 360° on a sonar pedestal; the menu sits on the right.
 - **Story**: the Great Listening, and what waits in Chapter IV. See `docs/v4/V4_OVERDRIVE.md`.
 
-## 2e. Zodiac Shadows: a new campaign (fan mode, in progress)
+## 2e. Zodiac Shadows: a new campaign (fan mode)
 
 **ZODIAC SHADOWS** on the main menu opens a separate campaign map. The Campaign, Chapter II and Chapter III
 play exactly as before.
@@ -134,7 +134,20 @@ play exactly as before.
 Nine Oni masks jam the world's signal; each mask calls its own kind of **Shadowkhan**, and their master
 **Torudo** waits behind them. Ten chapters (one per mask, then Torudo), five rooms each: four Shadowkhan
 gauntlets that always outnumber you, then a duel with the mask's bearer. Each fallen bearer brings back
-part of the **signal** (shown on the map). Chapter I, *The Crimson Oni* (Rairakku), is playable now.
+part of the **signal** (shown on the map). All ten chapters are playable; each opens when the one before it is cleared.
+
+| Ch | Mask (bearer) | Shadowkhan | What changes | Stone |
+|---|---|---|---|---|
+| I | Crimson Oni (Rairakku) | Shadowkhan | the bearer splits into shadow clones | Rooster, Snake |
+| II | Violet (Murasaki) | Razorkhan | blade storms; light blinds him | Rabbit |
+| III | Yellow (Kiiro) | Batkhan | flyers dive from the dark; light stuns them | Pig |
+| IV | Green (Midori) | Sumokhan | stomp waves along the floor; jump or stay high | Dog |
+| V | Blue (Ikazuki) | Samuraikhan | guards that only light can crack | Horse |
+| VI | Orange (Orenji) | Squidkhan | grabs and squeezes; light makes them let go | Monkey |
+| VII | Black (Kuro) | Crabkhan | shells block from the front; tear puddles slow you | Rat |
+| VIII | Hundred Legs (Mosugurin) | Minikhan | latch on and eat your battery; a fish lure pulls them off | Sheep |
+| IX | Mantis Tribe (Aka) | Mantiskhan | hunt in pairs and pincer you from both sides | Dragon |
+| X | The Masked King (Torudo) | all nine | his Shield of Nine turns blows until the Tiger runs; he uses every general's power | Tiger |
 
 - **Full Flash**: keep holding Pulse ~0.7 s *past* a full charge (a white ring fills) and release. The light
   crosses the whole room, breaks the seal on any hidden talisman, and shows you to every villain it touches.
@@ -158,8 +171,10 @@ part of the **signal** (shown on the map). Chapter I, *The Crimson Oni* (Rairakk
 - Story screens, chapter cards and the map always have **SKIP** / **BACK** (Esc, or hold for 1 s). The
   opening story plays once and can be replayed from the map. **Settings → Reduced Flash** dims the white-outs.
 - Design and interfaces: `docs/zodiac/ZODIAC_DESIGN.md`, `docs/CONTRACTS.md`. Art pipeline (Google Flow →
-  `tools/zodiac/art/` → `assets/zodiac/`): `docs/COORD/LANE_T3.md`. Live test:
-  `godot --headless --path . res://tests/live/test_zodiac_slice.tscn`.
+  `tools/zodiac/art/` → `assets/zodiac/`, log in `assets/zodiac/GENERATION_LOG.md`): `docs/COORD/LANE_T3.md`.
+  Live tests: `test_zodiac_slice`, `test_zodiac_core_fixes`, `test_zodiac_jumps`, `test_zodiac_ch02` … `test_zodiac_ch10`
+  (`godot --headless --path . res://tests/live/<name>.tscn`). Rooms are checked for reachability by
+  `python tools/zodiac/core/check_rooms.py <chapter>`.
 - *Zodiac Shadows is a personal, non-commercial fan project inspired by* Jackie Chan Adventures. *All rights
   to that series belong to their owners; no logos or likenesses from it are used in the game.*
 

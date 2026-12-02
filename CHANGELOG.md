@@ -2,7 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## Milestone (in progress): Zodiac Shadows — Chapter I vertical slice
+## Milestone: Zodiac Shadows — Chapters II–X, Google Flow art, the ending
+- **Chapters II–X**: nine more 5-room chapters, each with a new Shadowkhan kind and bearer boss: Razorkhan / Murasaki, Batkhan / Kiiro, Sumokhan / Midori, Samuraikhan / Ikazuki, Squidkhan / Orenji, Crabkhan / Kuro (tear puddles), Minikhan / Mosugurin (battery-eating latches, `fish_lure` prop), Mantiskhan + spitter / Aka (paired pincers), and the finale Torudo (Shield of Nine broken only by the Tiger; cycles all nine generals' powers; phases at 66 / 33 %).
+- **Ending**: six story panels (`campaign.json` `ending`) play once on the map after Torudo falls (`Zodiac.ending_seen`).
+- **Art**: every Shadowkhan, bearer, mask, stone (with locked variants), the fish lure and the title painting are Google Flow sheets, text-only prompts of original designs, sliced by `tools/zodiac/art/sheet_to_atlas.py` / `slice_icons.py` (caption, sparkle, grid-line and badge removal; `erase_rects`). Log: `assets/zodiac/GENERATION_LOG.md` (22 entries).
+- **Platforms**: the hero's real jump apex (88 px) was measured; `roomkit.can_move` enforces 2-tile steps and every generator checks reachability. All rooms re-laid; `test_zodiac_jumps` climbs them with real input.
+- **Loading cards**: the chapter card doubles as the loading card, with the Flow mask art drawn calm, not gory.
+- **Verification**: `run_tests.gd` ALL PASS; live Zodiac tests slice 48, core fixes 21, jumps 9, ch02 19, ch03 21, ch04 16, ch05 19, ch06 17, ch07 20, ch08 25, ch09 18, ch10 24, plus every Classic live test.
+
+## Milestone: Zodiac Shadows — Chapter I vertical slice
 - **Mode**: new main-menu entry and campaign map (10 mask nodes, signal meter, 12-slot talisman panel); opening story, chapter intro/outro cards, all skippable. Classic modes untouched (13 existing files got one-line hooks that are no-ops outside a Zodiac run).
 - **Talismans**: `Zodiac` autoload + `[zodiac]` save section (v1); `TalismanController` with Chi, cooldowns, keys `1`–`0` + `Z`/`C`/`X`, stone bar; all 12 stones in a first pass (Ox, Rooster, Snake polished).
 - **Full Flash**: a 4th pulse tier (hold past full charge) that lights the room, unseals `talisman_seal` stones and exposes the hero.
