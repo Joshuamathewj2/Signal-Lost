@@ -132,6 +132,34 @@ func _run() -> void:
 	tc.end("rooster")
 	_check(st != null and is_equal_approx(st.gravity, g0), "gravity restored after Rooster")
 
+	# 5b. Snake ghosts the sprite (and survives a hurt flash); Monkey shrinks and restores; Sheep snaps back on a hit
+	var spr: Node2D = TalismanFx.hero_sprite(p)
+	tc.chi = tc.chi_max
+	tc.ready_at.clear()
+	tc.activate("snake")
+	await _frames(4)
+	_check(spr != null and spr.self_modulate.a < 0.5, "Snake ghosts the hero sprite")
+	tc.end("snake")
+	await _frames(4)
+	_check(spr != null and is_equal_approx(spr.self_modulate.a, 1.0), "the sprite is solid again after Snake")
+	var sc0: Vector2 = spr.scale if spr != null else Vector2.ONE
+	tc.chi = tc.chi_max
+	tc.activate("monkey")
+	_check(spr != null and spr.scale.x < sc0.x, "Monkey shrinks the hero")
+	tc.end("monkey")
+	_check(spr != null and spr.scale.is_equal_approx(sc0), "Monkey restores the hero's size")
+	await _frames(20)
+	tc.chi = tc.chi_max
+	tc.ready_at.clear()
+	if tc.activate("sheep"):
+		var phc: HealthComponent = p.get_node("HealthComponent") as HealthComponent
+		phc.is_invulnerable = false
+		phc.take_damage(1, Vector2.ZERO, &"test")
+		phc.heal(1)
+		_check(not tc.is_active("sheep") and bool((p.get("motor") as Node).get("input_enabled")), "a hit on the body ends Sheep and frees the hero")
+	else:
+		_check(false, "Sheep could not start for the snap-back check")
+
 	# 6. All twelve fire
 	var fired: int = 0
 	for id in Zodiac.stone_order:

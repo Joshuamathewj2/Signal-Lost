@@ -28,6 +28,12 @@ static func light_burst(from: Node, origin: Vector2, tier: int, noisy: bool = tr
 		NoiseBus.emit_noise(NoiseEvent.make(origin, profile.noise_radius(), profile.loudness, NoiseEvent.NoiseType.PULSE, hero))
 
 
+## The hero's drawn sprite (PlayerVisual.sprite), or null.
+static func hero_sprite(hero: Node) -> Node2D:
+	var vis: Node = hero.get_node_or_null("Visual") if hero != null else null
+	return vis.get("sprite") as Node2D if vis != null and "sprite" in vis else null
+
+
 ## Rings in the colours of the running stones, around the hero.
 class Aura extends Node2D:
 	var controller: Node = null
@@ -42,11 +48,11 @@ class Aura extends Node2D:
 	func _process(delta: float) -> void:
 		_t += delta
 		var hidden_now: bool = controller != null and (controller.is_active("snake") or controller.is_active("monkey"))
-		if hidden_now != _ghosted:
-			_ghosted = hidden_now
-			var vis: CanvasItem = get_parent().get_node_or_null("Visual") as CanvasItem
-			if vis != null:
-				vis.modulate.a = 0.3 if hidden_now else 1.0
+		# The inner sprite's self_modulate: the Visual's own modulate is reset by hurt flashes.
+		var spr: CanvasItem = TalismanFx.hero_sprite(get_parent())
+		if spr != null and (hidden_now or _ghosted):
+			spr.self_modulate.a = 0.3 + 0.08 * sin(_t * 5.0) if hidden_now else 1.0
+		_ghosted = hidden_now
 		queue_redraw()
 
 	func _draw() -> void:

@@ -62,6 +62,13 @@ func _ready() -> void:
 	horse_charges = int(Zodiac.stone("horse").get("charges_per_room", 2)) if Zodiac != null else 2
 	var owned: Array[String] = owned()
 	selected = owned[0] if not owned.is_empty() else ""
+	var hc: HealthComponent = player.get_node_or_null("HealthComponent") as HealthComponent
+	if hc != null:
+		# Sheep: the body is defenceless; a hit on it snaps the spirit home.
+		hc.damaged.connect(func(_amount: int, _kb: Vector2) -> void:
+			if is_active("sheep"):
+				end("sheep")
+				_prompt("YOUR BODY WAS STRUCK - THE SPIRIT RETURNS"))
 	_aura = TalismanFx.Aura.new()
 	_aura.controller = self
 	player.add_child.call_deferred(_aura)
@@ -333,9 +340,10 @@ func _start(id: String) -> void:
 				_save_stat("jump_velocity")
 				st.run_speed *= float(s.get("speed_mult", 1.4))
 				st.jump_velocity *= float(s.get("jump_mult", 1.35))
-			var vis: Node2D = player.get_node_or_null("Visual") as Node2D
-			if vis != null:
-				vis.scale = Vector2(0.65, 0.65)
+			var spr: Node2D = TalismanFx.hero_sprite(player)
+			if spr != null:
+				_saved_stats["_sprite_scale"] = spr.scale
+				spr.scale *= 0.65
 			_prompt("MONKEY - A SHADOW AMONG SHADOWS. Strike and they will know you.")
 		"tiger":
 			_tiger_pacify()
@@ -351,9 +359,10 @@ func _stop(id: String) -> void:
 			_restore_stats(["run_speed", "dash_speed"])
 		"monkey":
 			_restore_stats(["run_speed", "jump_velocity"])
-			var vis: Node2D = player.get_node_or_null("Visual") as Node2D if player != null else null
-			if vis != null:
-				vis.scale = Vector2.ONE
+			var spr: Node2D = TalismanFx.hero_sprite(player)
+			if spr != null and _saved_stats.has("_sprite_scale"):
+				spr.scale = _saved_stats["_sprite_scale"]
+			_saved_stats.erase("_sprite_scale")
 		"sheep":
 			if _spirit != null and is_instance_valid(_spirit):
 				_spirit.queue_free()
@@ -368,6 +377,8 @@ func _stop(id: String) -> void:
 				_thermal.queue_free()
 			_thermal = null
 	stone_ended.emit(id)
+	if AudioManager != null and player != null and player.is_inside_tree():
+		AudioManager.play_sfx(&"ui_back", player.global_position, 0.8)
 
 
 func _facing() -> int:
