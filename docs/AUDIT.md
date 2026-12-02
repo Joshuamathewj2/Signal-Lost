@@ -1,3 +1,5 @@
+> **Zodiac Shadows upgrade (2026-12-02):** the current pre-upgrade audit and integration plan is in [`docs/zodiac/AUDIT.md`](zodiac/AUDIT.md). This file is the older v1 traceability audit.
+
 # SIGNAL LOST - HONEST SYSTEM AUDIT & TRACEABILITY MATRIX
 **Date:** 2026-10-14  
 **Auditor:** Senior Godot 4 Gameplay Engineer, Level Designer & QA Lead  
