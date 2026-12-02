@@ -1,0 +1,592 @@
+{
+ "name": "Chapter IV: The Green Mask",
+ "start_room": "zd4_r1_gate",
+ "seals_required": 4,
+ "boss_name": "MIDORI",
+ "intro": "THE GREEN MASK - Sumokhan hold Midori's mountain.",
+ "chapter": 4,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd4_r1_gate": {
+   "index": 1,
+   "name": "Mountain Gate",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "MOUNTAIN GATE - Sumokhan stomps run along the floor. Jump them, or stay up high.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_quarry": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_quarry",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r2_quarry",
+     "target_spawn": "from_gate",
+     "label": "Stone Quarry"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "sumokhan",
+     "position": [
+      24,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      15,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      36,
+      15
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        13
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        10,
+        17
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch04/zd4_r1_gate.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd4_r2_quarry": {
+   "index": 2,
+   "name": "Stone Quarry",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "STONE QUARRY - two mountains walk the floor. The ledges are yours.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_gate": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_gate",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r1_gate",
+     "target_spawn": "from_quarry",
+     "label": "Mountain Gate"
+    },
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r3_shrine",
+     "target_spawn": "from_quarry",
+     "label": "Dog Shrine"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "sumokhan",
+     "position": [
+      18,
+      17
+     ]
+    },
+    {
+     "type": "sumokhan",
+     "position": [
+      34,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      17,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      30,
+      11
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      24,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        7,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        40,
+        6
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "sumokhan",
+       "position": [
+        26,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        12,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        39,
+        15
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch04/zd4_r2_quarry.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd4_r3_shrine": {
+   "index": 3,
+   "name": "Dog Shrine",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "DOG SHRINE - a stone sleeps on the terrace. Wake it with light; the mountain below will feel it.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_quarry": [
+     2,
+     17
+    ],
+    "from_steps": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_quarry",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r2_quarry",
+     "target_spawn": "from_shrine",
+     "label": "Stone Quarry"
+    },
+    {
+     "name": "to_steps",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r4_steps",
+     "target_spawn": "from_shrine",
+     "label": "Thousand Steps"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "sumokhan",
+     "position": [
+      22,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      26,
+      9
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      35,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      34,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "sumokhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        8,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        10,
+        6
+       ]
+      }
+     ],
+     "at": 32
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      24,
+      9
+     ],
+     "stone": "dog"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch04/zd4_r3_shrine.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd4_r4_steps": {
+   "index": 4,
+   "name": "Thousand Steps",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "THOUSAND STEPS - the Titan's roar shakes the stairs. Keep moving.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     2,
+     17
+    ],
+    "from_arena": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r3_shrine",
+     "target_spawn": "from_steps",
+     "label": "Dog Shrine"
+    },
+    {
+     "name": "to_arena",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd4_r5_arena",
+     "target_spawn": "from_steps",
+     "label": "Titan's Ring",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "sumokhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "sumokhan",
+     "position": [
+      38,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      24,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      30,
+      6
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      35,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        18,
+        11
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "sumokhan",
+       "position": [
+        28,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        40,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        22,
+        5
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch04/zd4_r4_steps.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd4_r5_arena": {
+   "index": 5,
+   "name": "Titan's Ring",
+   "grid_size": [
+    46,
+    20
+   ],
+   "boss": true,
+   "boss_title": "MIDORI, THE SUMOKHAN TITAN",
+   "boss_id": "midori",
+   "intro": "TITAN'S RING - when the mountain stamps, leave the ground. When it gasps, strike.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_steps": [
+     3,
+     17
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_midori",
+     "position": [
+      28,
+      17
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch04/zd4_r5_arena.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

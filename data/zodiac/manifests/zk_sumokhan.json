@@ -1,0 +1,483 @@
+{
+ "version": 1,
+ "unit": "zk_sumokhan",
+ "atlas": "res://assets/zodiac/atlases/zk_sumokhan.png",
+ "atlas_size": [
+  1915,
+  532
+ ],
+ "scale": 0.1961,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "SUMOKHAN - Google Flow sheet. idle walk1 walk2 stomp_raise stomp / windup charge slap grab body_slam / hit stagger defeat shockwave dust",
+ "sources": {
+  "zk_sumokhan": "zk_sumokhan.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:0",
+     "x": 2,
+     "y": 2,
+     "w": 213,
+     "h": 262,
+     "ox": 101,
+     "oy": 255,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      37,
+      8,
+      250,
+      270
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 2
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:1",
+     "x": 217,
+     "y": 2,
+     "w": 199,
+     "h": 260,
+     "ox": 94,
+     "oy": 253,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      318,
+      6,
+      517,
+      266
+     ]
+    },
+    {
+     "id": "zk_sumokhan:2",
+     "x": 418,
+     "y": 2,
+     "w": 210,
+     "h": 265,
+     "ox": 103,
+     "oy": 258,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      588,
+      3,
+      798,
+      268
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:1",
+     "x": 217,
+     "y": 2,
+     "w": 199,
+     "h": 260,
+     "ox": 94,
+     "oy": 253,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      318,
+      6,
+      517,
+      266
+     ]
+    },
+    {
+     "id": "zk_sumokhan:2",
+     "x": 418,
+     "y": 2,
+     "w": 210,
+     "h": 265,
+     "ox": 103,
+     "oy": 258,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      588,
+      3,
+      798,
+      268
+     ]
+    }
+   ],
+   "durations": [
+    0.1667,
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stomp_raise": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:3",
+     "x": 630,
+     "y": 2,
+     "w": 255,
+     "h": 268,
+     "ox": 113,
+     "oy": 261,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      840,
+      0,
+      1095,
+      268
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stomp": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:4",
+     "x": 887,
+     "y": 2,
+     "w": 232,
+     "h": 230,
+     "ox": 170,
+     "oy": 223,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      1116,
+      38,
+      1348,
+      268
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "windup": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:5",
+     "x": 1121,
+     "y": 2,
+     "w": 239,
+     "h": 236,
+     "ox": 103,
+     "oy": 229,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      22,
+      286,
+      261,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "charge": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:6",
+     "x": 1362,
+     "y": 2,
+     "w": 273,
+     "h": 240,
+     "ox": 79,
+     "oy": 233,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      281,
+      278,
+      554,
+      518
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slap": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:7",
+     "x": 1637,
+     "y": 2,
+     "w": 274,
+     "h": 253,
+     "ox": 103,
+     "oy": 246,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      556,
+      269,
+      830,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "grab": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:8",
+     "x": 2,
+     "y": 272,
+     "w": 286,
+     "h": 244,
+     "ox": 103,
+     "oy": 237,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      824,
+      278,
+      1110,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "body_slam": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:9",
+     "x": 290,
+     "y": 272,
+     "w": 249,
+     "h": 192,
+     "ox": 100,
+     "oy": 185,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      1090,
+      286,
+      1339,
+      478
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:10",
+     "x": 541,
+     "y": 272,
+     "w": 223,
+     "h": 258,
+     "ox": 100,
+     "oy": 258,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      32,
+      510,
+      255,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:11",
+     "x": 766,
+     "y": 272,
+     "w": 211,
+     "h": 255,
+     "ox": 87,
+     "oy": 255,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      310,
+      513,
+      521,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:12",
+     "x": 979,
+     "y": 272,
+     "w": 293,
+     "h": 143,
+     "ox": 152,
+     "oy": 136,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      542,
+      622,
+      835,
+      765
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "shockwave": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:13",
+     "x": 1274,
+     "y": 272,
+     "w": 271,
+     "h": 76,
+     "ox": 135,
+     "oy": 69,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      828,
+      684,
+      1099,
+      760
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "dust": {
+   "frames": [
+    {
+     "id": "zk_sumokhan:14",
+     "x": 1547,
+     "y": 272,
+     "w": 271,
+     "h": 202,
+     "ox": 138,
+     "oy": 195,
+     "override": null,
+     "sheet": "zk_sumokhan",
+     "src": [
+      1100,
+      558,
+      1371,
+      760
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

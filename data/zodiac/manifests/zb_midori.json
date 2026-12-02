@@ -1,0 +1,473 @@
+{
+ "version": 1,
+ "unit": "zb_midori",
+ "atlas": "res://assets/zodiac/atlases/zb_midori.png",
+ "atlas_size": [
+  1974,
+  543
+ ],
+ "scale": 0.3831,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "MIDORI, the Mountain Titan - Google Flow sheet. idle walk1 walk2 stomp_raise stomp / windup charge slap grab body_slam / hit stagger roar kneel fallen",
+ "sources": {
+  "zb_midori": "zb_midori.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zb_midori:0",
+     "x": 2,
+     "y": 2,
+     "w": 213,
+     "h": 267,
+     "ox": 101,
+     "oy": 261,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      44,
+      0,
+      257,
+      267
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 2
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zb_midori:1",
+     "x": 217,
+     "y": 2,
+     "w": 218,
+     "h": 265,
+     "ox": 96,
+     "oy": 259,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      312,
+      0,
+      530,
+      265
+     ]
+    },
+    {
+     "id": "zb_midori:2",
+     "x": 437,
+     "y": 2,
+     "w": 231,
+     "h": 265,
+     "ox": 115,
+     "oy": 259,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      567,
+      0,
+      798,
+      265
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": true,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zb_midori:1",
+     "x": 217,
+     "y": 2,
+     "w": 218,
+     "h": 265,
+     "ox": 96,
+     "oy": 259,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      312,
+      0,
+      530,
+      265
+     ]
+    },
+    {
+     "id": "zb_midori:2",
+     "x": 437,
+     "y": 2,
+     "w": 231,
+     "h": 265,
+     "ox": 115,
+     "oy": 259,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      567,
+      0,
+      798,
+      265
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stomp_raise": {
+   "frames": [
+    {
+     "id": "zb_midori:3",
+     "x": 670,
+     "y": 2,
+     "w": 261,
+     "h": 266,
+     "ox": 128,
+     "oy": 261,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      820,
+      0,
+      1081,
+      266
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stomp": {
+   "frames": [
+    {
+     "id": "zb_midori:4",
+     "x": 933,
+     "y": 2,
+     "w": 245,
+     "h": 274,
+     "ox": 125,
+     "oy": 265,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      1096,
+      8,
+      1341,
+      282
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "windup": {
+   "frames": [
+    {
+     "id": "zb_midori:5",
+     "x": 1180,
+     "y": 2,
+     "w": 203,
+     "h": 251,
+     "ox": 95,
+     "oy": 246,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      40,
+      271,
+      243,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "charge": {
+   "frames": [
+    {
+     "id": "zb_midori:6",
+     "x": 1385,
+     "y": 2,
+     "w": 304,
+     "h": 254,
+     "ox": 127,
+     "oy": 249,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      242,
+      264,
+      546,
+      518
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slap": {
+   "frames": [
+    {
+     "id": "zb_midori:7",
+     "x": 1691,
+     "y": 2,
+     "w": 279,
+     "h": 270,
+     "ox": 106,
+     "oy": 264,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      554,
+      252,
+      833,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "grab": {
+   "frames": [
+    {
+     "id": "zb_midori:8",
+     "x": 2,
+     "y": 278,
+     "w": 291,
+     "h": 263,
+     "ox": 103,
+     "oy": 258,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      815,
+      259,
+      1106,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "body_slam": {
+   "frames": [
+    {
+     "id": "zb_midori:9",
+     "x": 295,
+     "y": 278,
+     "w": 305,
+     "h": 222,
+     "ox": 127,
+     "oy": 217,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      1069,
+      266,
+      1374,
+      488
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zb_midori:10",
+     "x": 602,
+     "y": 278,
+     "w": 244,
+     "h": 259,
+     "ox": 144,
+     "oy": 253,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      14,
+      504,
+      258,
+      763
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zb_midori:11",
+     "x": 848,
+     "y": 278,
+     "w": 224,
+     "h": 249,
+     "ox": 95,
+     "oy": 243,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      311,
+      513,
+      535,
+      762
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "roar": {
+   "frames": [
+    {
+     "id": "zb_midori:12",
+     "x": 1074,
+     "y": 278,
+     "w": 271,
+     "h": 257,
+     "ox": 141,
+     "oy": 251,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      548,
+      506,
+      819,
+      763
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zb_midori:13",
+     "x": 1347,
+     "y": 278,
+     "w": 239,
+     "h": 216,
+     "ox": 103,
+     "oy": 210,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      834,
+      542,
+      1073,
+      758
+     ]
+    },
+    {
+     "id": "zb_midori:14",
+     "x": 1588,
+     "y": 278,
+     "w": 308,
+     "h": 140,
+     "ox": 146,
+     "oy": 133,
+     "override": null,
+     "sheet": "zb_midori",
+     "src": [
+      1068,
+      620,
+      1376,
+      760
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

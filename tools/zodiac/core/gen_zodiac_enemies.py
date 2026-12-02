@@ -219,6 +219,34 @@ kiiro.update({
 })
 VILLAINS['boss_kiiro'] = (kiiro, None)
 
+# ---------------- Chapter IV: Midori's Sumokhan ----------------
+smk = copy.deepcopy(sumo)
+smk.update({
+    '_doc': 'SUMOKHAN (Zodiac Ch IV). Sumo brain: seismic sensing, hyper-armour, stomp + floor wave (jump it), belly charge, slap into body slam. Slow, huge, loud.',
+    'manifest': 'zk_sumokhan', 'health': 9, 'poise': 190, 'halo': False, 'bar_y': -74, 'sense_y': -78,
+})
+smk['attacks'] = pick(sumo['attacks'], ['stomp', 'ground_wave', 'belly_charge', 'slap', 'body_slam'],
+                      ground_wave={'cooldown': 4.0}, belly_charge={'cooldown': 3.6})
+VILLAINS['sumokhan'] = (smk, 'sumo')
+
+mid = copy.deepcopy(smk)
+mid.update({
+    '_doc': 'MIDORI, THE SUMOKHAN TITAN (Zodiac Ch IV boss). boss_midori.gd: the MOUNTAIN QUAKE (arena-wide shockwave, jump or hover over it) leaves him winded; phases call Sumokhan.',
+    'manifest': 'zb_midori', 'health': 40, 'poise': 300, 'hyper_armor': False, 'halo': False,
+    'bar_y': -150, 'sense_y': -154, 'close_sense': 110.0,
+})
+mid['attacks'] = copy.deepcopy(smk['attacks']) + [
+    {'name': 'quake', 'type': 'shockwave', 'range': 900, 'reach': 900, 'telegraph': 0.9, 'active': 0.3,
+     'recovery': 0.6, 'cooldown': 9.0, 'weight': 0, 'damage': 2, 'poise': 70, 'knockback': 420,
+     'radius': 420, 'shake': 0.9, 'fx': 'shockwave', 'fx_y': 22, 'anim_telegraph': 'stomp_raise',
+     'anim_strike': 'stomp', 'tell': '≋'},
+]
+for a in mid['attacks']:
+    if a['name'] in ('stomp', 'body_slam'):
+        a['radius'] = int(a.get('radius', 100) * 1.5)
+        a['damage'] = a.get('damage', 1) + 1
+VILLAINS['boss_midori'] = (mid, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -297,6 +325,8 @@ BODIES = {
     'boss_murasaki': ('BossMurasaki', 11, 36, 'res://scenes/zodiac/bosses/boss_murasaki.gd'),
     'batkhan': ('Batkhan', 9, 24, 'res://scenes/zodiac/enemies/batkhan.gd'),
     'boss_kiiro': ('BossKiiro', 16, 40, 'res://scenes/zodiac/bosses/boss_kiiro.gd'),
+    'sumokhan': ('Sumokhan', 13, 40, None),
+    'boss_midori': ('BossMidori', 16, 48, 'res://scenes/zodiac/bosses/boss_midori.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

@@ -1,0 +1,163 @@
+{
+ "manifest": "zk_sumokhan",
+ "_doc": "SUMOKHAN (Zodiac Ch IV). Sumo brain: seismic sensing, hyper-armour, stomp + floor wave (jump it), belly charge, slap into body slam. Slow, huge, loud.",
+ "weight_class": "heavy",
+ "health": 9,
+ "poise": 190,
+ "bar_y": -74,
+ "hyper_armor": true,
+ "seismic": true,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 82.0,
+  "sneak_speed": 40.0,
+  "ground_accel": 800.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 56.0,
+  "cooldown": 0.9,
+  "max_gap": 64.0
+ },
+ "dash": {
+  "speed": 430.0,
+  "time": 0.42,
+  "cooldown": 2.6,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 2.0,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "attack": [
+   "stomp"
+  ],
+  "telegraph": [
+   "windup"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "evade": [
+   "charge"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "stomp",
+   "type": "shockwave",
+   "range": 70,
+   "reach": 62,
+   "telegraph": 0.8,
+   "active": 0.2,
+   "recovery": 0.8,
+   "cooldown": 2.0,
+   "weight": 3,
+   "damage": 2,
+   "poise": 60,
+   "knockback": 340,
+   "radius": 112,
+   "shake": 0.55,
+   "fx": "shockwave",
+   "fx_y": 22,
+   "anim_telegraph": "stomp_raise",
+   "anim_strike": "stomp"
+  },
+  {
+   "name": "ground_wave",
+   "type": "ground_wave",
+   "range": 340,
+   "min_range": 70,
+   "max_dy": 40,
+   "telegraph": 0.9,
+   "active": 0.2,
+   "recovery": 0.9,
+   "cooldown": 4.0,
+   "weight": 3,
+   "damage": 2,
+   "poise": 50,
+   "knockback": 300,
+   "wave_speed": 300,
+   "wave_range": 460,
+   "shake": 0.4,
+   "anim_telegraph": "stomp_raise",
+   "anim_strike": "stomp",
+   "tell": "≋"
+  },
+  {
+   "name": "belly_charge",
+   "type": "dash",
+   "range": 280,
+   "min_range": 80,
+   "max_dy": 40,
+   "telegraph": 0.75,
+   "active": 0.42,
+   "recovery": 0.9,
+   "cooldown": 3.6,
+   "weight": 2,
+   "damage": 2,
+   "poise": 65,
+   "knockback": 400,
+   "contact": 30,
+   "anim_telegraph": "windup",
+   "anim_strike": "charge",
+   "tell": "!"
+  },
+  {
+   "name": "slap",
+   "type": "lunge",
+   "range": 58,
+   "reach": 56,
+   "telegraph": 0.5,
+   "active": 0.14,
+   "recovery": 0.5,
+   "cooldown": 1.3,
+   "weight": 2,
+   "damage": 1,
+   "poise": 35,
+   "knockback": 260,
+   "lunge_speed": 140,
+   "anim_telegraph": "windup",
+   "anim_strike": "slap",
+   "chain": "body_slam"
+  },
+  {
+   "name": "body_slam",
+   "type": "shockwave",
+   "range": 60,
+   "reach": 56,
+   "telegraph": 0.6,
+   "active": 0.2,
+   "recovery": 0.9,
+   "cooldown": 3.0,
+   "weight": 1,
+   "damage": 2,
+   "poise": 60,
+   "knockback": 320,
+   "radius": 86,
+   "shake": 0.45,
+   "fx": "dust",
+   "fx_y": 10,
+   "anim_telegraph": "grab",
+   "anim_strike": "body_slam"
+  }
+ ],
+ "sense_y": -78
+}
