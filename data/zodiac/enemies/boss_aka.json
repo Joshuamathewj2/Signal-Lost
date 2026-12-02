@@ -1,0 +1,168 @@
+{
+ "manifest": "zb_aka",
+ "_doc": "AKA, THE MANTISKHAN QUEEN (Zodiac Ch IX boss). boss_aka.gd: always hunts with a flanking escort (pincers), re-summons it, a whole pair joins at 50 %.",
+ "weight_class": "heavy",
+ "health": 40,
+ "poise": 240,
+ "bar_y": -140,
+ "rhythm_parry": false,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 178.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 92.0,
+  "cooldown": 0.3,
+  "max_gap": 112.0
+ },
+ "dash": {
+  "speed": 600.0,
+  "time": 0.3,
+  "cooldown": 1.6,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.4,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk"
+  ],
+  "attack": [
+   "slash"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stun"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "leap"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "slash",
+   "type": "lunge",
+   "range": 81,
+   "reach": 78,
+   "telegraph": 0.4,
+   "active": 0.12,
+   "recovery": 0.4,
+   "cooldown": 1.2,
+   "weight": 3,
+   "damage": 1,
+   "poise": 22,
+   "knockback": 180,
+   "lunge_speed": 160,
+   "anim_telegraph": "ready",
+   "anim_strike": "slash"
+  },
+  {
+   "name": "stab",
+   "type": "lunge",
+   "range": 180,
+   "min_range": 50,
+   "reach": 90,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.6,
+   "cooldown": 2.4,
+   "weight": 2,
+   "damage": 3,
+   "poise": 35,
+   "knockback": 260,
+   "lunge_speed": 320,
+   "anim_telegraph": "ready",
+   "anim_strike": "stab"
+  },
+  {
+   "name": "whirl",
+   "type": "spin",
+   "range": 84,
+   "reach": 87,
+   "telegraph": 0.5,
+   "active": 0.5,
+   "recovery": 0.5,
+   "cooldown": 2.8,
+   "weight": 1,
+   "hits": 2,
+   "damage": 1,
+   "poise": 18,
+   "knockback": 160,
+   "anim_telegraph": "ready",
+   "anim_strike": "whirl"
+  },
+  {
+   "name": "pincer",
+   "type": "melee",
+   "range": 180,
+   "reach": 105,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.7,
+   "cooldown": 4.0,
+   "weight": 0,
+   "damage": 3,
+   "poise": 50,
+   "knockback": 200,
+   "anim_telegraph": "ready",
+   "anim_strike": "pincer",
+   "tell": "><"
+  },
+  {
+   "name": "flame_dash",
+   "type": "dash",
+   "range": 420,
+   "min_range": 100,
+   "max_dy": 60,
+   "telegraph": 0.55,
+   "active": 0.3,
+   "recovery": 0.8,
+   "cooldown": 4.0,
+   "weight": 2,
+   "damage": 2,
+   "poise": 50,
+   "knockback": 320,
+   "contact": 32,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash",
+   "tell": "!"
+  }
+ ],
+ "sense_y": -144,
+ "close_sense": 110.0
+}

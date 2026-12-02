@@ -1,0 +1,134 @@
+{
+ "manifest": "zk_mantiskhan",
+ "_doc": "MANTISKHAN SPITTER (Zodiac Ch IX): the ranged variant - keeps its distance and spits acid; still pairs and pincers.",
+ "weight_class": "light",
+ "health": 4,
+ "poise": 55,
+ "bar_y": -52,
+ "rhythm_parry": false,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 178.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 92.0,
+  "cooldown": 0.3,
+  "max_gap": 112.0
+ },
+ "dash": {
+  "speed": 460.0,
+  "time": 0.2,
+  "cooldown": 1.0,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.4,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk"
+  ],
+  "attack": [
+   "slash"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stun"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "leap"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "slash",
+   "type": "lunge",
+   "range": 54,
+   "reach": 52,
+   "telegraph": 0.4,
+   "active": 0.12,
+   "recovery": 0.4,
+   "cooldown": 1.2,
+   "weight": 3,
+   "damage": 1,
+   "poise": 22,
+   "knockback": 180,
+   "lunge_speed": 160,
+   "anim_telegraph": "ready",
+   "anim_strike": "slash"
+  },
+  {
+   "name": "pincer",
+   "type": "melee",
+   "range": 120,
+   "reach": 70,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.7,
+   "cooldown": 4.0,
+   "weight": 0,
+   "damage": 2,
+   "poise": 50,
+   "knockback": 200,
+   "anim_telegraph": "ready",
+   "anim_strike": "pincer",
+   "tell": "><"
+  },
+  {
+   "name": "acid_spit",
+   "type": "projectile",
+   "range": 340,
+   "min_range": 90,
+   "max_dy": 140,
+   "telegraph": 0.5,
+   "active": 0.15,
+   "recovery": 0.5,
+   "cooldown": 1.8,
+   "weight": 3,
+   "damage": 1,
+   "poise": 15,
+   "speed": 360,
+   "gravity": 400,
+   "projectile_anim": "acid",
+   "projectile_scale": 0.12,
+   "anim_telegraph": "ready",
+   "anim_strike": "spit"
+  }
+ ],
+ "sense_y": -56,
+ "close_sense": 80.0
+}

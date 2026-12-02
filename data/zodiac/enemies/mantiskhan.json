@@ -1,0 +1,149 @@
+{
+ "manifest": "zk_mantiskhan",
+ "_doc": "MANTISKHAN (Zodiac Ch IX). mantiskhan.gd: hunts in pairs - one in front, the flanker circles behind; when the hero stands between them both snap a PINCER at once.",
+ "weight_class": "light",
+ "health": 5,
+ "poise": 55,
+ "bar_y": -52,
+ "rhythm_parry": false,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 178.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 92.0,
+  "cooldown": 0.3,
+  "max_gap": 112.0
+ },
+ "dash": {
+  "speed": 460.0,
+  "time": 0.2,
+  "cooldown": 1.0,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.4,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk"
+  ],
+  "attack": [
+   "slash"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stun"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "leap"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "slash",
+   "type": "lunge",
+   "range": 54,
+   "reach": 52,
+   "telegraph": 0.4,
+   "active": 0.12,
+   "recovery": 0.4,
+   "cooldown": 1.2,
+   "weight": 3,
+   "damage": 1,
+   "poise": 22,
+   "knockback": 180,
+   "lunge_speed": 160,
+   "anim_telegraph": "ready",
+   "anim_strike": "slash"
+  },
+  {
+   "name": "stab",
+   "type": "lunge",
+   "range": 120,
+   "min_range": 50,
+   "reach": 60,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.6,
+   "cooldown": 2.4,
+   "weight": 2,
+   "damage": 2,
+   "poise": 35,
+   "knockback": 260,
+   "lunge_speed": 320,
+   "anim_telegraph": "ready",
+   "anim_strike": "stab"
+  },
+  {
+   "name": "whirl",
+   "type": "spin",
+   "range": 56,
+   "reach": 58,
+   "telegraph": 0.5,
+   "active": 0.5,
+   "recovery": 0.5,
+   "cooldown": 2.8,
+   "weight": 1,
+   "hits": 2,
+   "damage": 1,
+   "poise": 18,
+   "knockback": 160,
+   "anim_telegraph": "ready",
+   "anim_strike": "whirl"
+  },
+  {
+   "name": "pincer",
+   "type": "melee",
+   "range": 120,
+   "reach": 70,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.7,
+   "cooldown": 4.0,
+   "weight": 0,
+   "damage": 2,
+   "poise": 50,
+   "knockback": 200,
+   "anim_telegraph": "ready",
+   "anim_strike": "pincer",
+   "tell": "><"
+  }
+ ],
+ "sense_y": -56,
+ "close_sense": 80.0
+}

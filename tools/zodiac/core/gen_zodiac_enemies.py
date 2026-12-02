@@ -408,6 +408,61 @@ mos.update({
 })
 VILLAINS['boss_mosugurin'] = (mos, None)
 
+# ---------------- Chapter IX: Aka's Mantiskhan ----------------
+mt = copy.deepcopy(blade)
+mt.update({
+    '_doc': 'MANTISKHAN (Zodiac Ch IX). mantiskhan.gd: hunts in pairs - one in front, the flanker circles behind; when the hero stands between them both snap a PINCER at once.',
+    'manifest': 'zk_mantiskhan', 'health': 5, 'poise': 55, 'halo': False, 'rhythm_parry': False,
+    'bar_y': -52, 'sense_y': -56, 'close_sense': 80.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['walk'], 'run': ['walk'], 'attack': ['slash'], 'telegraph': ['ready'],
+                 'hurt': ['hit'], 'stun': ['stun'], 'die': ['defeat'], 'evade': ['leap']},
+    'attacks': [
+        {'name': 'slash', 'type': 'lunge', 'range': 54, 'reach': 52, 'telegraph': 0.4, 'active': 0.12,
+         'recovery': 0.4, 'cooldown': 1.2, 'weight': 3, 'damage': 1, 'poise': 22, 'knockback': 180,
+         'lunge_speed': 160, 'anim_telegraph': 'ready', 'anim_strike': 'slash'},
+        {'name': 'stab', 'type': 'lunge', 'range': 120, 'min_range': 50, 'reach': 60, 'telegraph': 0.5,
+         'active': 0.16, 'recovery': 0.6, 'cooldown': 2.4, 'weight': 2, 'damage': 2, 'poise': 35,
+         'knockback': 260, 'lunge_speed': 320, 'anim_telegraph': 'ready', 'anim_strike': 'stab'},
+        {'name': 'whirl', 'type': 'spin', 'range': 56, 'reach': 58, 'telegraph': 0.5, 'active': 0.5,
+         'recovery': 0.5, 'cooldown': 2.8, 'weight': 1, 'hits': 2, 'damage': 1, 'poise': 18, 'knockback': 160,
+         'anim_telegraph': 'ready', 'anim_strike': 'whirl'},
+        {'name': 'pincer', 'type': 'melee', 'range': 120, 'reach': 70, 'telegraph': 0.5, 'active': 0.16,
+         'recovery': 0.7, 'cooldown': 4.0, 'weight': 0, 'damage': 2, 'poise': 50, 'knockback': 200,
+         'anim_telegraph': 'ready', 'anim_strike': 'pincer', 'tell': '><'},
+    ],
+})
+VILLAINS['mantiskhan'] = (mt, 'blade')
+
+spit = copy.deepcopy(mt)
+spit.update({
+    '_doc': 'MANTISKHAN SPITTER (Zodiac Ch IX): the ranged variant - keeps its distance and spits acid; still pairs and pincers.',
+    'health': 4,
+})
+spit['attacks'] = [a for a in copy.deepcopy(mt['attacks']) if a['name'] in ('slash', 'pincer')] + [
+    {'name': 'acid_spit', 'type': 'projectile', 'range': 340, 'min_range': 90, 'max_dy': 140, 'telegraph': 0.5,
+     'active': 0.15, 'recovery': 0.5, 'cooldown': 1.8, 'weight': 3, 'damage': 1, 'poise': 15, 'speed': 360,
+     'gravity': 400, 'projectile_anim': 'acid', 'projectile_scale': 0.12, 'anim_telegraph': 'ready',
+     'anim_strike': 'spit'},
+]
+VILLAINS['mantiskhan_spitter'] = (spit, 'blade')
+
+aka = copy.deepcopy(mt)
+aka.update({
+    '_doc': 'AKA, THE MANTISKHAN QUEEN (Zodiac Ch IX boss). boss_aka.gd: always hunts with a flanking escort (pincers), re-summons it, a whole pair joins at 50 %.',
+    'manifest': 'zb_aka', 'health': 40, 'poise': 240, 'weight_class': 'heavy', 'bar_y': -140, 'sense_y': -144,
+    'close_sense': 110.0,
+})
+for a in aka['attacks']:
+    a['range'] = int(a['range'] * 1.5)
+    a['reach'] = int(a.get('reach', 50) * 1.5)
+    a['damage'] = a.get('damage', 1) + (1 if a['name'] in ('pincer', 'stab') else 0)
+aka['attacks'].append({'name': 'flame_dash', 'type': 'dash', 'range': 420, 'min_range': 100, 'max_dy': 60,
+                       'telegraph': 0.55, 'active': 0.3, 'recovery': 0.8, 'cooldown': 4.0, 'weight': 2, 'damage': 2,
+                       'poise': 50, 'knockback': 320, 'contact': 32, 'anim_telegraph': 'ready',
+                       'anim_strike': 'dash', 'tell': '!'})
+aka['dash'] = {'speed': 600.0, 'time': 0.3, 'cooldown': 1.6, 'telegraph': 0.0}
+VILLAINS['boss_aka'] = (aka, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -496,6 +551,9 @@ BODIES = {
     'boss_kuro': ('BossKuro', 16, 46, 'res://scenes/zodiac/bosses/boss_kuro.gd'),
     'minikhan': ('Minikhan', 6, 16, 'res://scenes/zodiac/enemies/minikhan.gd'),
     'boss_mosugurin': ('BossMosugurin', 14, 44, 'res://scenes/zodiac/bosses/boss_mosugurin.gd'),
+    'mantiskhan': ('Mantiskhan', 8, 30, 'res://scenes/zodiac/enemies/mantiskhan.gd'),
+    'mantiskhan_spitter': ('MantiskhanSpitter', 8, 30, 'res://scenes/zodiac/enemies/mantiskhan.gd'),
+    'boss_aka': ('BossAka', 13, 46, 'res://scenes/zodiac/bosses/boss_aka.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

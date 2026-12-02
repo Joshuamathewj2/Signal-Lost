@@ -2108,5 +2108,281 @@
     740
    ]
   ]
+ },
+ "zk_mantiskhan": {
+  "source": "assets/zodiac/_source/zk_mantiskhan.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 46,
+  "join": 3,
+  "min_h_frac": 0.025,
+  "min_area": 200,
+  "grid_lines": true,
+  "ink_rects": [
+   [
+    1215,
+    600,
+    1280,
+    665
+   ]
+  ],
+  "ink_color": [
+   255,
+   0,
+   255
+  ],
+  "lift": 16,
+  "outline": {
+   "px": 6,
+   "color": [
+    224,
+    32,
+    26
+   ],
+   "alpha": 0.9
+  },
+  "notes": "MANTISKHAN - Google Flow sheet. idle walk1 walk2 ready leap / slash pincer stab spit whirl / hit stun defeat smoke acid",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "ready": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "leap": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "dash": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "slash": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "pincer": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "stab": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "spit": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "whirl": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stun": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     12,
+     13
+    ],
+    "fps": 3
+   },
+   "acid": {
+    "cells": [
+     14
+    ],
+    "fps": 8
+   }
+  }
+ },
+ "zb_aka": {
+  "source": "assets/zodiac/_source/zb_aka.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 100,
+  "join": 3,
+  "min_h_frac": 0.04,
+  "min_area": 300,
+  "grid_lines": false,
+  "ink_rects": [
+   [
+    1215,
+    600,
+    1285,
+    670
+   ]
+  ],
+  "ink_color": [
+   255,
+   0,
+   255
+  ],
+  "lift": 8,
+  "outline": {
+   "px": 5,
+   "color": [
+    224,
+    32,
+    26
+   ],
+   "alpha": 0.8
+  },
+  "notes": "AKA, the Mantis Queen - Google Flow sheet. idle walk1 walk2 ready summon / slash pincer stab flame_dash whirl / hit stun roar kneel fallen",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "ready": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "dash": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "slash": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "pincer": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "stab": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "whirl": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stun": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13,
+     14
+    ],
+    "fps": 3
+   },
+   "summon": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "roar": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   }
+  }
  }
 }

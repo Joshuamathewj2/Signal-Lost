@@ -1,0 +1,578 @@
+{
+ "name": "Chapter IX: The Mantis Tribe",
+ "start_room": "zd9_r1_forest",
+ "seals_required": 4,
+ "boss_name": "AKA",
+ "intro": "THE MANTIS TRIBE - Mantiskhan pairs stalk Aka's crimson forest.",
+ "chapter": 9,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd9_r1_forest": {
+   "index": 1,
+   "name": "Crimson Forest",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "CRIMSON FOREST - Mantiskhan hunt in pairs. When one shows itself, the other is behind you.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_torii": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_torii",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r2_torii",
+     "target_spawn": "from_forest",
+     "label": "Thousand Torii"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "mantiskhan",
+     "position": [
+      18,
+      17
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      23,
+      11
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      30,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "mantiskhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        13,
+        13
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        27,
+        17
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch09/zd9_r1_forest.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd9_r2_torii": {
+   "index": 2,
+   "name": "Thousand Torii",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "THOUSAND TORII - never stand between two of them. Take one down before they close.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_forest": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_forest",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r1_forest",
+     "target_spawn": "from_torii",
+     "label": "Crimson Forest"
+    },
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r3_shrine",
+     "target_spawn": "from_torii",
+     "label": "Dragon Shrine"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "mantiskhan",
+     "position": [
+      13,
+      17
+     ]
+    },
+    {
+     "type": "mantiskhan_spitter",
+     "position": [
+      24,
+      16
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      34,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      39,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      44,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "mantiskhan",
+       "position": [
+        45,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        16,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        8,
+        15
+       ]
+      }
+     ],
+     "at": 24
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "mantiskhan_spitter",
+       "position": [
+        30,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        38,
+        11
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        5,
+        17
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch09/zd9_r2_torii.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd9_r3_shrine": {
+   "index": 3,
+   "name": "Dragon Shrine",
+   "grid_size": [
+    44,
+    20
+   ],
+   "intro": "DRAGON SHRINE - the DRAGON stone sleeps on the bridge. Fire is light: so is waking it.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_torii": [
+     2,
+     17
+    ],
+    "from_hive": [
+     41,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_torii",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r2_torii",
+     "target_spawn": "from_shrine",
+     "label": "Thousand Torii"
+    },
+    {
+     "name": "to_hive",
+     "trigger_rect": [
+      42,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r4_hive",
+     "target_spawn": "from_shrine",
+     "label": "The Hive"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "mantiskhan",
+     "position": [
+      10,
+      15
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      20,
+      11
+     ]
+    },
+    {
+     "type": "mantiskhan_spitter",
+     "position": [
+      32,
+      15
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      38,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "mantiskhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        6,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        24,
+        11
+       ]
+      }
+     ],
+     "at": 30
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      22,
+      11
+     ],
+     "stone": "dragon"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch09/zd9_r3_shrine.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd9_r4_hive": {
+   "index": 4,
+   "name": "The Hive",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "THE HIVE - spitters on the galleries, blades below. The Queen is near.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     2,
+     17
+    ],
+    "from_court": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r3_shrine",
+     "target_spawn": "from_hive",
+     "label": "Dragon Shrine"
+    },
+    {
+     "name": "to_court",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd9_r5_court",
+     "target_spawn": "from_hive",
+     "label": "Queen's Court",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "mantiskhan",
+     "position": [
+      5,
+      9
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      42,
+      9
+     ]
+    },
+    {
+     "type": "mantiskhan_spitter",
+     "position": [
+      22,
+      13
+     ]
+    },
+    {
+     "type": "mantiskhan",
+     "position": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      34,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "mantiskhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        4,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        20,
+        17
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "mantiskhan_spitter",
+       "position": [
+        41,
+        9
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        6,
+        9
+       ]
+      },
+      {
+       "type": "mantiskhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch09/zd9_r4_hive.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd9_r5_court": {
+   "index": 5,
+   "name": "Queen's Court",
+   "grid_size": [
+    44,
+    16
+   ],
+   "boss": true,
+   "boss_title": "AKA, THE MANTISKHAN QUEEN",
+   "boss_id": "aka",
+   "intro": "QUEEN'S COURT - she never fights alone. Kill her blade and she calls another.",
+   "spawns": {
+    "default": [
+     3,
+     13
+    ],
+    "from_hive": [
+     3,
+     13
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    13
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_aka",
+     "position": [
+      30,
+      13
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch09/zd9_r5_court.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}
