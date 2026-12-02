@@ -1,0 +1,635 @@
+{
+ "name": "Chapter VII: The Black Mask",
+ "start_room": "zd7_r1_shore",
+ "seals_required": 4,
+ "boss_name": "KURO",
+ "intro": "THE BLACK MASK - Crabkhan guard Kuro's weeping caves.",
+ "chapter": 7,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd7_r1_shore": {
+   "index": 1,
+   "name": "Black Shore",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "BLACK SHORE - Crabkhan turn every blow from the front. Get behind the shell - you can dash right through them.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_caves": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_caves",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r2_caves",
+     "target_spawn": "from_shore",
+     "label": "Weeping Caves"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "crabkhan",
+     "position": [
+      22,
+      17
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      34,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      38,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        40,
+        7
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        13,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        42,
+        17
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [
+    {
+     "type": "tear_puddle",
+     "pos": [
+      28,
+      17
+     ],
+     "width": 3
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch07/zd7_r1_shore.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd7_r2_caves": {
+   "index": 2,
+   "name": "Weeping Caves",
+   "grid_size": [
+    44,
+    20
+   ],
+   "intro": "WEEPING CAVES - black tears pool on the floor and slow you. Fight from the ledges.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shore": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     41,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shore",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r1_shore",
+     "target_spawn": "from_caves",
+     "label": "Black Shore"
+    },
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      42,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r3_shrine",
+     "target_spawn": "from_caves",
+     "label": "Rat Shrine"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "crabkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      32,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      22,
+      8
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      16,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      36,
+      15
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        38,
+        6
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        6,
+        7
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 25
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        22,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        22,
+        5
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        8,
+        15
+       ]
+      }
+     ],
+     "at": 52
+    }
+   ],
+   "props": [
+    {
+     "type": "tear_puddle",
+     "pos": [
+      12,
+      17
+     ],
+     "width": 3
+    },
+    {
+     "type": "tear_puddle",
+     "pos": [
+      26,
+      17
+     ],
+     "width": 4
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch07/zd7_r2_caves.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd7_r3_shrine": {
+   "index": 3,
+   "name": "Rat Shrine",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "RAT SHRINE - the RAT stone sleeps on the altar ledge. Wake it with light, and every shell turns.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_caves": [
+     2,
+     17
+    ],
+    "from_tidepool": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_caves",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r2_caves",
+     "target_spawn": "from_shrine",
+     "label": "Weeping Caves"
+    },
+    {
+     "name": "to_tidepool",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r4_tidepool",
+     "target_spawn": "from_shrine",
+     "label": "Tide Pools"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "crabkhan",
+     "position": [
+      24,
+      17
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      26,
+      9
+     ]
+    },
+    {
+     "type": "samuraikhan",
+     "position": [
+      12,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      36,
+      7
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        40,
+        6
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 32
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      22,
+      9
+     ],
+     "stone": "rat"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch07/zd7_r3_shrine.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd7_r4_tidepool": {
+   "index": 4,
+   "name": "Tide Pools",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "TIDE POOLS - the Colossus is near. With the Ox, a heavy blow cracks a shell.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     2,
+     17
+    ],
+    "from_lair": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r3_shrine",
+     "target_spawn": "from_tidepool",
+     "label": "Rat Shrine"
+    },
+    {
+     "name": "to_lair",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd7_r5_lair",
+     "target_spawn": "from_tidepool",
+     "label": "Colossus Lair",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "crabkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      36,
+      17
+     ]
+    },
+    {
+     "type": "squidkhan",
+     "position": [
+      28,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      30,
+      6
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      15
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "batkhan",
+       "position": [
+        6,
+        6
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        42,
+        6
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        28,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        20,
+        5
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        36,
+        5
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [
+    {
+     "type": "tear_puddle",
+     "pos": [
+      22,
+      17
+     ],
+     "width": 4
+    },
+    {
+     "type": "tear_puddle",
+     "pos": [
+      34,
+      17
+     ],
+     "width": 3
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch07/zd7_r4_tidepool.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd7_r5_lair": {
+   "index": 5,
+   "name": "Colossus Lair",
+   "grid_size": [
+    44,
+    20
+   ],
+   "boss": true,
+   "boss_title": "KURO, THE CRABKHAN COLOSSUS",
+   "boss_id": "kuro",
+   "intro": "COLOSSUS LAIR - its shell turns everything from the front. Behind it lies the only way.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_tidepool": [
+     3,
+     17
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_kuro",
+     "position": [
+      28,
+      17
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch07/zd7_r5_lair.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

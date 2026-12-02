@@ -326,6 +326,45 @@ for a in ore['attacks']:
     a['reach'] = int(a.get('reach', 60) * 1.5)
 VILLAINS['boss_orenji'] = (ore, None)
 
+# ---------------- Chapter VII: Kuro's Crabkhan ----------------
+crab = copy.deepcopy(warden)
+crab.update({
+    '_doc': 'CRABKHAN (Zodiac Ch VII). crabkhan.gd: a shell that turns EVERY frontal blow (an Ox-heavy blow cracks it). Weeps tear puddles that slow the hero. Get behind it.',
+    'manifest': 'zk_crabkhan', 'health': 8, 'poise': 140, 'halo': False, 'weight_class': 'heavy',
+    'bar_y': -50, 'sense_y': -54, 'frontal_guard': False, 'close_sense': 70.0, 'tear_every': 7.0, 'tear_life': 9.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['scuttle'], 'run': ['scuttle'], 'attack': ['pinch'], 'telegraph': ['ready'],
+                 'hurt': ['hit'], 'stun': ['stun'], 'die': ['defeat'], 'block': ['guard']},
+    'attacks': [
+        {'name': 'pinch', 'type': 'lunge', 'range': 52, 'reach': 50, 'telegraph': 0.45, 'active': 0.14,
+         'recovery': 0.5, 'cooldown': 1.4, 'weight': 3, 'damage': 1, 'poise': 30, 'knockback': 220,
+         'lunge_speed': 120, 'anim_telegraph': 'ready', 'anim_strike': 'pinch'},
+        {'name': 'claw_smash', 'type': 'shockwave', 'range': 60, 'reach': 56, 'telegraph': 0.65, 'active': 0.2,
+         'recovery': 0.7, 'cooldown': 2.8, 'weight': 2, 'damage': 2, 'poise': 50, 'knockback': 300,
+         'radius': 96, 'shake': 0.35, 'fx': 'dust', 'fx_y': 10, 'anim_telegraph': 'ready', 'anim_strike': 'smash'},
+        {'name': 'claw_sweep', 'type': 'melee', 'range': 56, 'reach': 56, 'telegraph': 0.5, 'active': 0.16,
+         'recovery': 0.55, 'cooldown': 2.2, 'weight': 2, 'damage': 1, 'poise': 35, 'knockback': 260,
+         'anim_telegraph': 'ready', 'anim_strike': 'sweep'},
+        {'name': 'shell_charge', 'type': 'dash', 'range': 240, 'min_range': 80, 'max_dy': 40, 'telegraph': 0.7,
+         'active': 0.34, 'recovery': 0.9, 'cooldown': 3.6, 'weight': 1, 'damage': 2, 'poise': 55,
+         'knockback': 340, 'contact': 28, 'anim_telegraph': 'guard', 'anim_strike': 'charge', 'tell': '!'},
+    ],
+})
+crab['dash'] = {'speed': 380.0, 'time': 0.34, 'cooldown': 2.4, 'telegraph': 0.0}
+VILLAINS['crabkhan'] = (crab, 'warden')
+
+kuro = copy.deepcopy(crab)
+kuro.update({
+    '_doc': 'KURO, THE CRABKHAN COLOSSUS (Zodiac Ch VII boss). boss_kuro.gd: the shell turns every frontal blow; tear rain floods the floor with slowing puddles; phases call Crabkhan.',
+    'manifest': 'zb_kuro', 'health': 40, 'poise': 260, 'bar_y': -140, 'sense_y': -144, 'close_sense': 100.0,
+    'tear_every': 99.0,
+})
+for a in kuro['attacks']:
+    a['range'] = int(a['range'] * 1.6)
+    a['reach'] = int(a.get('reach', 50) * 1.6)
+    if 'radius' in a:
+        a['radius'] = int(a['radius'] * 1.6)
+VILLAINS['boss_kuro'] = (kuro, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -410,6 +449,8 @@ BODIES = {
     'boss_ikazuki': ('BossIkazuki', 13, 44, 'res://scenes/zodiac/bosses/boss_ikazuki.gd'),
     'squidkhan': ('Squidkhan', 9, 30, 'res://scenes/zodiac/enemies/squidkhan.gd'),
     'boss_orenji': ('BossOrenji', 14, 44, 'res://scenes/zodiac/bosses/boss_orenji.gd'),
+    'crabkhan': ('Crabkhan', 11, 32, 'res://scenes/zodiac/enemies/crabkhan.gd'),
+    'boss_kuro': ('BossKuro', 16, 46, 'res://scenes/zodiac/bosses/boss_kuro.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

@@ -1,0 +1,152 @@
+{
+ "manifest": "zk_crabkhan",
+ "_doc": "CRABKHAN (Zodiac Ch VII). crabkhan.gd: a shell that turns EVERY frontal blow (an Ox-heavy blow cracks it). Weeps tear puddles that slow the hero. Get behind it.",
+ "weight_class": "heavy",
+ "health": 8,
+ "poise": 140,
+ "bar_y": -50,
+ "frontal_guard": false,
+ "locomotion": {
+  "run_speed": 110.0,
+  "sneak_speed": 50.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 72.0,
+  "cooldown": 0.5,
+  "max_gap": 72.0
+ },
+ "dash": {
+  "speed": 380.0,
+  "time": 0.34,
+  "cooldown": 2.4,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.8,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "scuttle"
+  ],
+  "run": [
+   "scuttle"
+  ],
+  "attack": [
+   "pinch"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stun"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "block": [
+   "guard"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "pinch",
+   "type": "lunge",
+   "range": 52,
+   "reach": 50,
+   "telegraph": 0.45,
+   "active": 0.14,
+   "recovery": 0.5,
+   "cooldown": 1.4,
+   "weight": 3,
+   "damage": 1,
+   "poise": 30,
+   "knockback": 220,
+   "lunge_speed": 120,
+   "anim_telegraph": "ready",
+   "anim_strike": "pinch"
+  },
+  {
+   "name": "claw_smash",
+   "type": "shockwave",
+   "range": 60,
+   "reach": 56,
+   "telegraph": 0.65,
+   "active": 0.2,
+   "recovery": 0.7,
+   "cooldown": 2.8,
+   "weight": 2,
+   "damage": 2,
+   "poise": 50,
+   "knockback": 300,
+   "radius": 96,
+   "shake": 0.35,
+   "fx": "dust",
+   "fx_y": 10,
+   "anim_telegraph": "ready",
+   "anim_strike": "smash"
+  },
+  {
+   "name": "claw_sweep",
+   "type": "melee",
+   "range": 56,
+   "reach": 56,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.55,
+   "cooldown": 2.2,
+   "weight": 2,
+   "damage": 1,
+   "poise": 35,
+   "knockback": 260,
+   "anim_telegraph": "ready",
+   "anim_strike": "sweep"
+  },
+  {
+   "name": "shell_charge",
+   "type": "dash",
+   "range": 240,
+   "min_range": 80,
+   "max_dy": 40,
+   "telegraph": 0.7,
+   "active": 0.34,
+   "recovery": 0.9,
+   "cooldown": 3.6,
+   "weight": 1,
+   "damage": 2,
+   "poise": 55,
+   "knockback": 340,
+   "contact": 28,
+   "anim_telegraph": "guard",
+   "anim_strike": "charge",
+   "tell": "!"
+  }
+ ],
+ "hears": [
+  0,
+  7
+ ],
+ "halo": false,
+ "sense_y": -54,
+ "close_sense": 70.0,
+ "tear_every": 7.0,
+ "tear_life": 9.0
+}

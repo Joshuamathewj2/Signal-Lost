@@ -1557,5 +1557,288 @@
     "fps": 8
    }
   }
+ },
+ "zk_crabkhan": {
+  "source": "assets/zodiac/_source/zk_crabkhan.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 44,
+  "join": 3,
+  "min_h_frac": 0.012,
+  "min_area": 120,
+  "ink_rects": [
+   [
+    1215,
+    600,
+    1285,
+    670
+   ]
+  ],
+  "ink_color": [
+   255,
+   0,
+   255
+  ],
+  "lift": 22,
+  "outline": {
+   "px": 6,
+   "color": [
+    200,
+    40,
+    40
+   ],
+   "alpha": 0.9
+  },
+  "notes": "CRABKHAN - Google Flow sheet. idle scuttle1 scuttle2 guard ready / pinch smash sweep cry charge / hit cracked stun defeat puddle",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "scuttle": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "guard": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "ready": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "pinch": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "smash": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "sweep": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "cry": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "charge": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stun": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13
+    ],
+    "fps": 4
+   },
+   "puddle": {
+    "cells": [
+     14
+    ],
+    "fps": 8
+   }
+  }
+ },
+ "zb_kuro": {
+  "source": "assets/zodiac/_source/zb_kuro.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 100,
+  "join": 3,
+  "min_h_frac": 0.05,
+  "min_area": 300,
+  "ink_rects": [
+   [
+    1215,
+    600,
+    1285,
+    670
+   ]
+  ],
+  "ink_color": [
+   20,
+   14,
+   14
+  ],
+  "lift": 16,
+  "outline": {
+   "px": 5,
+   "color": [
+    200,
+    40,
+    40
+   ],
+   "alpha": 0.85
+  },
+  "notes": "KURO, the Weeping Colossus - Google Flow sheet. idle scuttle1 scuttle2 guard ready / pinch smash sweep weep charge / hit cracked roar collapse fallen",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "scuttle": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "guard": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "ready": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "pinch": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "smash": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "sweep": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "cry": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "charge": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stun": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13,
+     14
+    ],
+    "fps": 3
+   },
+   "roar": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   }
+  }
  }
 }
