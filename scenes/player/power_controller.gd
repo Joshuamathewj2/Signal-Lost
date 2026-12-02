@@ -157,6 +157,9 @@ func _now() -> float:
 func _unhandled_input(event: InputEvent) -> void:
 	if player == null or not bool(player.get("is_alive")):
 		return
+	# Zodiac Shadows: keys 1-4 belong to the talismans; never swallow them here.
+	if Zodiac != null and Zodiac.active and not force_unlocked:
+		return
 	for action in ACTIONS:
 		if event.is_action_pressed(action):
 			activate(String(ACTIONS[action]))

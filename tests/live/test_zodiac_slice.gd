@@ -109,6 +109,20 @@ func _run() -> void:
 	_check(not tc.activate("ox"), "Ox cannot be re-used while recharging")
 	tc.end("ox")
 
+	# 3b. Real key presses reach the stones (keys 1-4 are also the v4 power actions)
+	tc.ready_at.clear()
+	tc.chi = tc.chi_max
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_1
+	key.pressed = true
+	Input.parse_input_event(key)
+	await _frames(3)
+	var key_up := key.duplicate() as InputEventKey
+	key_up.pressed = false
+	Input.parse_input_event(key_up)
+	_check(tc.is_active("ox"), "pressing 1 fires the Ox talisman")
+	tc.end("ox")
+
 	# 4. Snake hides a lit hero
 	tc.force_owned = true
 	var sk: Node2D = _living()[0]
