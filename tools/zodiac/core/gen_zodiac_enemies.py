@@ -247,6 +247,49 @@ for a in mid['attacks']:
         a['damage'] = a.get('damage', 1) + 1
 VILLAINS['boss_midori'] = (mid, None)
 
+# ---------------- Chapter V: Ikazuki's Samuraikhan ----------------
+warden = load('warden')
+sam = copy.deepcopy(warden)
+sam.update({
+    '_doc': 'SAMURAIKHAN (Zodiac Ch V). Warden brain (frontal shield guard) in lacquered armour: samuraikhan.gd lets light crack it (Scream <= 260 px, Normal <= 170 px): stagger + no guard for 3 s.',
+    'manifest': 'zk_samuraikhan', 'health': 7, 'poise': 100, 'halo': False, 'bar_y': -52, 'sense_y': -56,
+    'frontal_guard': True, 'close_sense': 70.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['walk'], 'run': ['walk'], 'attack': ['thrust'], 'telegraph': ['ready'],
+                 'hurt': ['hit'], 'stun': ['stagger'], 'die': ['defeat'], 'block': ['block']},
+    'attacks': [
+        {'name': 'thrust', 'type': 'lunge', 'range': 54, 'reach': 52, 'telegraph': 0.45, 'active': 0.14,
+         'recovery': 0.45, 'cooldown': 1.3, 'weight': 3, 'damage': 1, 'poise': 25, 'knockback': 200,
+         'lunge_speed': 160, 'anim_telegraph': 'ready', 'anim_strike': 'thrust'},
+        {'name': 'overhead_cut', 'type': 'melee', 'range': 50, 'reach': 50, 'telegraph': 0.55, 'active': 0.16,
+         'recovery': 0.55, 'cooldown': 2.2, 'weight': 2, 'damage': 2, 'poise': 45, 'knockback': 260,
+         'anim_telegraph': 'ready', 'anim_strike': 'cut', 'tell': '!'},
+        {'name': 'skewer', 'type': 'lunge', 'range': 110, 'min_range': 50, 'reach': 56, 'telegraph': 0.6,
+         'active': 0.2, 'recovery': 0.7, 'cooldown': 3.0, 'weight': 1, 'damage': 2, 'poise': 40,
+         'knockback': 300, 'lunge_speed': 300, 'anim_telegraph': 'ready', 'anim_strike': 'skewer'},
+        {'name': 'shield_bash', 'type': 'melee', 'range': 40, 'reach': 40, 'telegraph': 0.35, 'active': 0.12,
+         'recovery': 0.4, 'cooldown': 2.5, 'weight': 2, 'damage': 1, 'poise': 40, 'knockback': 320,
+         'anim_telegraph': 'block', 'anim_strike': 'shield_bash'},
+    ],
+})
+VILLAINS['samuraikhan'] = (sam, 'warden')
+
+ika = copy.deepcopy(sam)
+ika.update({
+    '_doc': 'IKAZUKI, THE SAMURAIKHAN SHOGUN (Zodiac Ch V boss). boss_ikazuki.gd: half damage while armoured; light shatters the armour for 4 s; iaido dash-cuts; phases call Samuraikhan.',
+    'manifest': 'zb_ikazuki', 'health': 38, 'poise': 240, 'weight_class': 'heavy', 'bar_y': -140, 'sense_y': -144,
+    'close_sense': 100.0,
+    'dash': {'speed': 700.0, 'time': 0.24, 'cooldown': 1.0, 'telegraph': 0.0},
+})
+ika['attacks'] = copy.deepcopy(sam['attacks']) + [
+    {'name': 'iaido', 'type': 'dash', 'range': 520, 'min_range': 0, 'max_dy': 60, 'telegraph': 0.55,
+     'active': 0.24, 'recovery': 0.9, 'cooldown': 5.0, 'weight': 0, 'damage': 2, 'poise': 60, 'knockback': 340,
+     'contact': 34, 'anim_telegraph': 'ready', 'anim_strike': 'iaido', 'tell': '!'},
+    {'name': 'storm_sweep', 'type': 'spin', 'range': 70, 'reach': 70, 'telegraph': 0.5, 'active': 0.4,
+     'recovery': 0.6, 'cooldown': 3.0, 'weight': 2, 'hits': 2, 'damage': 1, 'poise': 35, 'knockback': 220,
+     'anim_telegraph': 'ready', 'anim_strike': 'sweep'},
+]
+VILLAINS['boss_ikazuki'] = (ika, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -327,6 +370,8 @@ BODIES = {
     'boss_kiiro': ('BossKiiro', 16, 40, 'res://scenes/zodiac/bosses/boss_kiiro.gd'),
     'sumokhan': ('Sumokhan', 13, 40, None),
     'boss_midori': ('BossMidori', 16, 48, 'res://scenes/zodiac/bosses/boss_midori.gd'),
+    'samuraikhan': ('Samuraikhan', 9, 30, 'res://scenes/zodiac/enemies/samuraikhan.gd'),
+    'boss_ikazuki': ('BossIkazuki', 13, 44, 'res://scenes/zodiac/bosses/boss_ikazuki.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

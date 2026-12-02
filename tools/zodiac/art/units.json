@@ -1015,5 +1015,273 @@
     "fps": 3
    }
   }
+ },
+ "zk_samuraikhan": {
+  "source": "assets/zodiac/_source/zk_samuraikhan.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 44,
+  "join": 3,
+  "min_h_frac": 0.05,
+  "min_area": 300,
+  "ink_rects": [
+   [
+    1210,
+    610,
+    1280,
+    680
+   ]
+  ],
+  "ink_color": [
+   28,
+   30,
+   62
+  ],
+  "lift": 18,
+  "outline": {
+   "px": 6,
+   "color": [
+    40,
+    120,
+    240
+   ],
+   "alpha": 0.9
+  },
+  "notes": "SAMURAIKHAN - Google Flow sheet. idle walk1 walk2 block ready / thrust cut sweep shield_bash skewer / hit cracked dazzled kneel smoke",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 5,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 7,
+    "loop": true
+   },
+   "block": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "ready": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "thrust": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "cut": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "sweep": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "shield_bash": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "skewer": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "iaido": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "dazzle": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13,
+     14
+    ],
+    "fps": 3
+   }
+  }
+ },
+ "zb_ikazuki": {
+  "source": "assets/zodiac/_source/zb_ikazuki.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 96,
+  "join": 3,
+  "min_h_frac": 0.05,
+  "min_area": 300,
+  "ink_rects": [
+   [
+    1215,
+    600,
+    1285,
+    670
+   ]
+  ],
+  "ink_color": [
+   255,
+   0,
+   255
+  ],
+  "lift": 12,
+  "outline": {
+   "px": 5,
+   "color": [
+    40,
+    120,
+    240
+   ],
+   "alpha": 0.85
+  },
+  "notes": "IKAZUKI, the Storm Shogun - Google Flow sheet. idle walk1 walk2 block ready / thrust cut sweep shield_bash iaido / hit shatter dazzle kneel fallen",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 5,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 7,
+    "loop": true
+   },
+   "block": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "ready": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "thrust": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "cut": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "sweep": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "shield_bash": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "skewer": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "iaido": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "dazzle": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13,
+     14
+    ],
+    "fps": 3
+   }
+  }
  }
 }

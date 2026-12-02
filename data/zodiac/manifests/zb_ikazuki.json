@@ -1,0 +1,501 @@
+{
+ "version": 1,
+ "unit": "zb_ikazuki",
+ "atlas": "res://assets/zodiac/atlases/zb_ikazuki.png",
+ "atlas_size": [
+  1952,
+  534
+ ],
+ "scale": 0.3721,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "IKAZUKI, the Storm Shogun - Google Flow sheet. idle walk1 walk2 block ready / thrust cut sweep shield_bash iaido / hit shatter dazzle kneel fallen",
+ "sources": {
+  "zb_ikazuki": "zb_ikazuki.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:0",
+     "x": 2,
+     "y": 2,
+     "w": 232,
+     "h": 264,
+     "ox": 139,
+     "oy": 258,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      14,
+      2,
+      246,
+      266
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 1
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:1",
+     "x": 236,
+     "y": 2,
+     "w": 208,
+     "h": 251,
+     "ox": 118,
+     "oy": 246,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      290,
+      11,
+      498,
+      262
+     ]
+    },
+    {
+     "id": "zb_ikazuki:2",
+     "x": 446,
+     "y": 2,
+     "w": 210,
+     "h": 262,
+     "ox": 128,
+     "oy": 256,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      574,
+      4,
+      784,
+      266
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:1",
+     "x": 236,
+     "y": 2,
+     "w": 208,
+     "h": 251,
+     "ox": 118,
+     "oy": 246,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      290,
+      11,
+      498,
+      262
+     ]
+    },
+    {
+     "id": "zb_ikazuki:2",
+     "x": 446,
+     "y": 2,
+     "w": 210,
+     "h": 262,
+     "ox": 128,
+     "oy": 256,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      574,
+      4,
+      784,
+      266
+     ]
+    }
+   ],
+   "durations": [
+    0.1429,
+    0.1429
+   ],
+   "loop": true,
+   "fps": 7,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "block": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:3",
+     "x": 658,
+     "y": 2,
+     "w": 254,
+     "h": 241,
+     "ox": 137,
+     "oy": 236,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      825,
+      22,
+      1079,
+      263
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "ready": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:4",
+     "x": 914,
+     "y": 2,
+     "w": 198,
+     "h": 235,
+     "ox": 99,
+     "oy": 230,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      1130,
+      29,
+      1328,
+      264
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "thrust": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:5",
+     "x": 1114,
+     "y": 2,
+     "w": 379,
+     "h": 245,
+     "ox": 98,
+     "oy": 240,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      10,
+      277,
+      389,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "cut": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:6",
+     "x": 1495,
+     "y": 2,
+     "w": 245,
+     "h": 279,
+     "ox": 145,
+     "oy": 273,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      285,
+      248,
+      530,
+      527
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "sweep": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:7",
+     "x": 2,
+     "y": 283,
+     "w": 337,
+     "h": 238,
+     "ox": 143,
+     "oy": 233,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      539,
+      284,
+      876,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "shield_bash": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:8",
+     "x": 341,
+     "y": 283,
+     "w": 237,
+     "h": 242,
+     "ox": 96,
+     "oy": 237,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      858,
+      280,
+      1095,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "skewer": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:5",
+     "x": 1114,
+     "y": 2,
+     "w": 379,
+     "h": 245,
+     "ox": 98,
+     "oy": 240,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      10,
+      277,
+      389,
+      522
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "iaido": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:9",
+     "x": 580,
+     "y": 283,
+     "w": 249,
+     "h": 230,
+     "ox": 85,
+     "oy": 224,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      1098,
+      291,
+      1347,
+      521
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:10",
+     "x": 831,
+     "y": 283,
+     "w": 203,
+     "h": 248,
+     "ox": 108,
+     "oy": 248,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      36,
+      520,
+      239,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:11",
+     "x": 1036,
+     "y": 283,
+     "w": 209,
+     "h": 244,
+     "ox": 95,
+     "oy": 243,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      326,
+      524,
+      535,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "dazzle": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:12",
+     "x": 1247,
+     "y": 283,
+     "w": 192,
+     "h": 249,
+     "ox": 91,
+     "oy": 249,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      602,
+      519,
+      794,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zb_ikazuki:13",
+     "x": 1441,
+     "y": 283,
+     "w": 225,
+     "h": 216,
+     "ox": 107,
+     "oy": 213,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      858,
+      552,
+      1083,
+      768
+     ]
+    },
+    {
+     "id": "zb_ikazuki:14",
+     "x": 1668,
+     "y": 283,
+     "w": 280,
+     "h": 113,
+     "ox": 124,
+     "oy": 110,
+     "override": null,
+     "sheet": "zb_ikazuki",
+     "src": [
+      1090,
+      655,
+      1370,
+      768
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": false,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}
