@@ -125,7 +125,12 @@ func _summon() -> void:
 	var bounds: Rect2i = room.call("get_room_bounds") if room != null and room.has_method("get_room_bounds") else Rect2i(0, 0, 1280, 512)
 	var row: int = int(floor((EnemyBase.feet_y(self) - 1.0) / 32.0))
 	var hero: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
-	for x_tile in [3, int(bounds.size.x / 32) - 4]:
+	# The two spots farthest from the hero: never drop a Razorkhan on top of them.
+	var cols: int = int(bounds.size.x / 32)
+	var spots: Array = [3, cols / 2, cols - 4]
+	var hero_tile: float = hero.global_position.x / 32.0 if hero != null else 0.0
+	spots.sort_custom(func(a: int, b: int) -> bool: return absf(float(a) - hero_tile) > absf(float(b) - hero_tile))
+	for x_tile in spots.slice(0, 2):
 		var r: Node2D = EntitySpawner.spawn_villain(SUMMON_KIND, Vector2i(x_tile, row), get_parent() as Node2D, graph)
 		if r == null:
 			continue

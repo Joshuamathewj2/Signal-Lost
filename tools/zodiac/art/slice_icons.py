@@ -54,9 +54,11 @@ def build(name, spec):
         sq.save(os.path.join(out_dir, fname))
         if spec.get('locked'):
             arr = np.asarray(sq).astype(np.float32)
+            # A silhouette you can still read on a dark screen: grey stone, the glyph only hinted.
             dark = arr.copy()
-            dark[..., :3] = np.array([18, 18, 22], dtype=np.float32)
-            dark[..., 3] *= 0.85
+            lum = arr[..., :3].mean(-1, keepdims=True)
+            dark[..., :3] = 28.0 + lum * 0.28 + np.array([0.0, 0.0, 6.0], dtype=np.float32)
+            dark[..., 3] *= 0.95
             Image.fromarray(dark.astype(np.uint8), 'RGBA').save(os.path.join(out_dir, fname.replace('_icon', '_locked')))
         print(os.path.join(spec['out_dir'], fname))
 

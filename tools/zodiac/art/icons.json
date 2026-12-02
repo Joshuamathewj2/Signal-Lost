@@ -1,8 +1,43 @@
 {
  "masks": {
   "source": "assets/zodiac/_source/masks.png",
-  "rows": 2, "size": 256,
-  "out_dir": "assets/zodiac/masks", "pattern": "mask_%s.png",
-  "ids": ["rairakku", "murasaki", "kiiro", "midori", "ikazuki", "orenji", "kuro", "mosugurin", "aka", "torudo"]
+  "rows": 2,
+  "size": 256,
+  "out_dir": "assets/zodiac/masks",
+  "pattern": "mask_%s.png",
+  "ids": [
+   "rairakku",
+   "murasaki",
+   "kiiro",
+   "midori",
+   "ikazuki",
+   "orenji",
+   "kuro",
+   "mosugurin",
+   "aka",
+   "torudo"
+  ]
+ },
+ "stones": {
+  "source": "assets/zodiac/_source/stones.png",
+  "rows": 3,
+  "size": 160,
+  "locked": true,
+  "out_dir": "assets/zodiac/stones",
+  "pattern": "stone_%s_icon.png",
+  "ids": [
+   "ox",
+   "rooster",
+   "snake",
+   "rabbit",
+   "sheep",
+   "rat",
+   "dragon",
+   "pig",
+   "dog",
+   "horse",
+   "monkey",
+   "tiger"
+  ]
  }
 }
