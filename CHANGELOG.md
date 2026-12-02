@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## Milestone (in progress): Zodiac Shadows — Chapter I vertical slice
+- **Mode**: new main-menu entry and campaign map (10 mask nodes, signal meter, 12-slot talisman panel); opening story, chapter intro/outro cards, all skippable. Classic modes untouched (13 existing files got one-line hooks that are no-ops outside a Zodiac run).
+- **Talismans**: `Zodiac` autoload + `[zodiac]` save section (v1); `TalismanController` with Chi, cooldowns, keys `1`–`0` + `Z`/`C`/`X`, stone bar; all 12 stones in a first pass (Ox, Rooster, Snake polished).
+- **Full Flash**: a 4th pulse tier (hold past full charge) that lights the room, unseals `talisman_seal` stones and exposes the hero.
+- **Chapter I**: 5 rooms with reinforcement waves; Shadowkhan + elite (reskins of Speedster / Blade); Rairakku (shadow splits at first sight / 66 % / 33 %, eye-glint tell) and clones.
+- **Team**: lead + 3 parallel lanes (content, story/UI/art, support) under `docs/CONTRACTS.md` and `docs/COORD/`.
+- **Verification**: `run_tests.gd` ALL PASS; live `test_zodiac_slice` 44, `test_chapter2` 21, `test_chapter3` 48, `test_v4_overdrive` 67, `test_v3_flow` 15, `test_playground` 12 PASS. Screenshots `qa/shots/zodiac/`.
+
 ## Milestone: v4 "Overdrive" — Chapter III upgrade: the Last Listener, four villains, hidden powers
 - **Design**: `docs/v4/V4_OVERDRIVE.md`. Ideas came from a ChatGPT design session; what was used, adapted or deferred is listed in §7.
 - **Art**: seven Google Flow (Nano Banana 2.1) sheets in `assets/sprites/_source/`. `tools/gen_v4_atlas.py` finds each sheet's captions, works out the grid cells from them, erases captions and ground lines, and writes `atlas_prep.json`. Atlases and manifests: `boss_listener`, `sumo`, `blade`, `speedster`, `electro`, `hero_powers`, `hero_turnaround`.

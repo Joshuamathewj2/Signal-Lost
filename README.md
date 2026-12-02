@@ -126,6 +126,43 @@ Chapter III gets harder (20 villains / 120 HP against Chapter II's 14 / 66) and 
 - **Title screen**: the hero turns 360° on a sonar pedestal; the menu sits on the right.
 - **Story**: the Great Listening, and what waits in Chapter IV. See `docs/v4/V4_OVERDRIVE.md`.
 
+## 2e. Zodiac Shadows: a new campaign (fan mode, in progress)
+
+**ZODIAC SHADOWS** on the main menu opens a separate campaign map. The Campaign, Chapter II and Chapter III
+play exactly as before.
+
+Nine Oni masks jam the world's signal; each mask calls its own kind of **Shadowkhan**, and their master
+**Torudo** waits behind them. Ten chapters (one per mask, then Torudo), five rooms each: four Shadowkhan
+gauntlets that always outnumber you, then a duel with the mask's bearer. Each fallen bearer brings back
+part of the **signal** (shown on the map). Chapter I, *The Crimson Oni* (Rairakku), is playable now.
+
+- **Full Flash**: keep holding Pulse ~0.7 s *past* a full charge (a white ring fills) and release. The light
+  crosses the whole room, breaks the seal on any hidden talisman, and shows you to every villain it touches.
+- **Talismans**: twelve zodiac stones, one shared **Chi** meter, each with its own duration and cooldown.
+  You start with the Ox; the others are sealed in the dark and only a Full Flash reveals them.
+
+| Key | Stone | Power |
+|---|---|---|
+| `1` | Ox | strength: stars pierce 3 foes, +1 blade damage |
+| `2` | Rooster | levitation: hold Jump to rise, Sneak to sink |
+| `3` | Snake | invisibility: light no longer exposes you |
+| `4` | Rabbit | super speed |
+| `5` | Sheep | astral projection: a spirit scouts and lights silently; your body stands still |
+| `6` | Rat | animation: a temple guardian fights beside you |
+| `7` | Dragon | combustion: fire burst and burning stars (fire is light: you are seen) |
+| `8` | Pig | thermal vision: villains as heat; press again for an eye-beam |
+| `9` | Dog | immortality for 4 s (longest cooldown) |
+| `0` | Horse | healing over time, twice per room |
+| `Z` / `C`, `X` | Monkey, Tiger, any stone | pick a stone, then use it. Monkey: shadow disguise. Tiger: balance (pacifies Shadowkhan, cracks a boss's shield) |
+
+- Story screens, chapter cards and the map always have **SKIP** / **BACK** (Esc, or hold for 1 s). The
+  opening story plays once and can be replayed from the map. **Settings → Reduced Flash** dims the white-outs.
+- Design and interfaces: `docs/zodiac/ZODIAC_DESIGN.md`, `docs/CONTRACTS.md`. Art pipeline (Google Flow →
+  `tools/zodiac/art/` → `assets/zodiac/`): `docs/COORD/LANE_T3.md`. Live test:
+  `godot --headless --path . res://tests/live/test_zodiac_slice.tscn`.
+- *Zodiac Shadows is a personal, non-commercial fan project inspired by* Jackie Chan Adventures. *All rights
+  to that series belong to their owners; no logos or likenesses from it are used in the game.*
+
 ---
 
 ## 3. Project Structure
