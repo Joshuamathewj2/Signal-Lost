@@ -1,12 +1,12 @@
 {
  "name": "Chapter I: The Crimson Oni",
- "chapter": 1,
- "zodiac": true,
  "start_room": "zd1_r1_torii",
- "room_count": 5,
  "seals_required": 4,
  "boss_name": "RAIRAKKU",
  "intro": "THE CRIMSON ONI - Rairakku's shadows guard the first mask.",
+ "chapter": 1,
+ "zodiac": true,
+ "room_count": 5,
  "rooms": {
   "zd1_r1_torii": {
    "index": 1,
@@ -71,7 +71,6 @@
    "waves": [
     {
      "when_alive": 1,
-     "at": 30,
      "enemies": [
       {
        "type": "shadowkhan",
@@ -83,18 +82,19 @@
       {
        "type": "shadowkhan",
        "position": [
-        36,
+        34,
         13
        ]
       },
       {
        "type": "shadowkhan",
        "position": [
-        15,
+        14,
         13
        ]
       }
-     ]
+     ],
+     "at": 30
     }
    ],
    "props": [],
@@ -165,29 +165,28 @@
     {
      "type": "shadowkhan",
      "position": [
-      22,
-      12
+      18,
+      13
      ]
     },
     {
      "type": "shadowkhan_elite",
      "position": [
-      34,
-      8
+      33,
+      9
      ]
     },
     {
      "type": "shadowkhan",
      "position": [
-      41,
-      13
+      43,
+      15
      ]
     }
    ],
    "waves": [
     {
      "when_alive": 1,
-     "at": 35,
      "enemies": [
       {
        "type": "shadowkhan",
@@ -199,26 +198,27 @@
       {
        "type": "shadowkhan",
        "position": [
-        27,
-        10
+        26,
+        11
        ]
       },
       {
        "type": "shadowkhan",
        "position": [
         10,
-        14
+        15
        ]
       }
-     ]
+     ],
+     "at": 35
     }
    ],
    "props": [
     {
      "type": "talisman_seal",
      "pos": [
-      35,
-      8
+      36,
+      9
      ],
      "stone": "rooster"
     }
@@ -284,28 +284,28 @@
      "type": "shadowkhan",
      "position": [
       14,
-      11
+      13
      ]
     },
     {
      "type": "shadowkhan",
      "position": [
       19,
-      14
+      15
      ]
     },
     {
      "type": "shadowkhan",
      "position": [
       27,
-      12
+      13
      ]
     },
     {
      "type": "shadowkhan_elite",
      "position": [
       34,
-      10
+      11
      ]
     },
     {
@@ -319,7 +319,6 @@
    "waves": [
     {
      "when_alive": 2,
-     "at": 22,
      "enemies": [
       {
        "type": "shadowkhan",
@@ -342,11 +341,11 @@
         17
        ]
       }
-     ]
+     ],
+     "at": 22
     },
     {
      "when_alive": 1,
-     "at": 50,
      "enemies": [
       {
        "type": "shadowkhan_elite",
@@ -359,17 +358,18 @@
        "type": "shadowkhan",
        "position": [
         27,
-        12
+        13
        ]
       },
       {
        "type": "shadowkhan",
        "position": [
         8,
-        13
+        15
        ]
       }
-     ]
+     ],
+     "at": 50
     }
    ],
    "props": [],
@@ -394,8 +394,8 @@
      17
     ],
     "from_sanctum": [
-     2,
-     17
+     42,
+     13
     ]
    },
    "doors": [
@@ -414,7 +414,7 @@
     {
      "name": "to_sanctum",
      "trigger_rect": [
-      42,
+      44,
       11,
       2,
       3
@@ -441,22 +441,22 @@
     {
      "type": "shadowkhan_elite",
      "position": [
-      18,
-      11
+      17,
+      13
      ]
     },
     {
      "type": "shadowkhan",
      "position": [
-      26,
-      13
+      25,
+      11
      ]
     },
     {
      "type": "shadowkhan_elite",
      "position": [
-      34,
-      11
+      32,
+      13
      ]
     },
     {
@@ -470,7 +470,6 @@
    "waves": [
     {
      "when_alive": 1,
-     "at": 40,
      "enemies": [
       {
        "type": "shadowkhan",
@@ -483,7 +482,7 @@
        "type": "shadowkhan",
        "position": [
         10,
-        13
+        15
        ]
       },
       {
@@ -496,11 +495,12 @@
       {
        "type": "shadowkhan",
        "position": [
-        36,
-        17
+        37,
+        15
        ]
       }
-     ]
+     ],
+     "at": 40
     }
    ],
    "props": [

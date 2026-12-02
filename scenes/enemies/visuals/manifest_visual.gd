@@ -98,6 +98,10 @@ func _ready() -> void:
 	var skin: String = str(_body_data().get("skin_tint", ""))
 	if not skin.is_empty():
 		sprite.modulate = Color.from_string(skin, Color.WHITE)
+	# ... and "skin_scale" (a boss on a footsoldier's art).
+	var skin_scale: float = float(_body_data().get("skin_scale", 1.0))
+	if not is_equal_approx(skin_scale, 1.0):
+		sprite.set_display_scale(float(sprite.manifest.get("scale", 1.0)) * skin_scale)
 	# Manifest frames are feet-anchored; the body origin is the capsule centre.
 	if _body != null:
 		var cs: CollisionShape2D = _body.get_node_or_null("CollisionShape2D") as CollisionShape2D

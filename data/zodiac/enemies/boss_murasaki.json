@@ -1,0 +1,231 @@
+{
+ "manifest": "phantom",
+ "_doc": "MURASAKI, RAZORKHAN PRIME (Zodiac Ch II boss). Blade storms (three chained dashes), then winded. A Scream or Full Flash within 320 px blinds him (stagger). Phase III calls Razorkhan.",
+ "weight_class": "heavy",
+ "health": 34,
+ "poise": 200,
+ "bar_y": -96,
+ "hyper_armor": false,
+ "halo": false,
+ "skin_tint": "#9b5cff",
+ "skin_scale": 1.7,
+ "close_sense": 90.0,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 150.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 2200.0,
+  "ground_friction": 2400.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 90.0,
+  "cooldown": 0.5,
+  "max_gap": 112.0
+ },
+ "dash": {
+  "speed": 620.0,
+  "time": 0.26,
+  "cooldown": 1.0,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.4,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "attack": [
+   "slash",
+   "double_slash"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "stagger"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "dash"
+  ],
+  "dash": [
+   "dash_streak",
+   "dash"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "cut",
+   "type": "lunge",
+   "range": 52,
+   "reach": 50,
+   "telegraph": 0.38,
+   "active": 0.12,
+   "recovery": 0.35,
+   "cooldown": 0.7,
+   "weight": 3,
+   "damage": 1,
+   "poise": 25,
+   "knockback": 180,
+   "lunge_speed": 180,
+   "anim_telegraph": "ready",
+   "anim_strike": "slash",
+   "chain": "cross_cut"
+  },
+  {
+   "name": "cross_cut",
+   "type": "spin",
+   "range": 56,
+   "reach": 54,
+   "telegraph": 0.3,
+   "active": 0.26,
+   "recovery": 0.5,
+   "cooldown": 1.6,
+   "weight": 1,
+   "hits": 2,
+   "damage": 1,
+   "poise": 20,
+   "knockback": 160,
+   "anim_telegraph": "ready",
+   "anim_strike": "double_slash"
+  },
+  {
+   "name": "razor_dash",
+   "type": "dash",
+   "range": 300,
+   "min_range": 80,
+   "max_dy": 48,
+   "telegraph": 0.5,
+   "active": 0.26,
+   "recovery": 0.8,
+   "cooldown": 2.2,
+   "weight": 2,
+   "damage": 2,
+   "poise": 40,
+   "knockback": 300,
+   "contact": 30,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash_streak",
+   "tell": "!"
+  },
+  {
+   "name": "fin_volley",
+   "type": "projectile",
+   "range": 360,
+   "min_range": 110,
+   "max_dy": 140,
+   "telegraph": 0.5,
+   "active": 0.15,
+   "recovery": 0.5,
+   "cooldown": 3.0,
+   "weight": 2,
+   "count": 3,
+   "spread": 14,
+   "damage": 1,
+   "poise": 15,
+   "speed": 480,
+   "projectile_anim": "blade",
+   "projectile_scale": 0.05,
+   "projectile_spin": 16.0,
+   "anim_telegraph": "ready",
+   "anim_strike": "slash"
+  },
+  {
+   "name": "storm_1",
+   "type": "dash",
+   "range": 520,
+   "min_range": 0,
+   "max_dy": 64,
+   "telegraph": 0.35,
+   "active": 0.24,
+   "recovery": 0.15,
+   "cooldown": 6.0,
+   "weight": 0,
+   "damage": 1,
+   "poise": 35,
+   "knockback": 280,
+   "contact": 30,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash_streak",
+   "tell": "!",
+   "chain": "storm_2"
+  },
+  {
+   "name": "storm_2",
+   "type": "dash",
+   "range": 520,
+   "min_range": 0,
+   "max_dy": 64,
+   "telegraph": 0.35,
+   "active": 0.24,
+   "recovery": 0.15,
+   "cooldown": 6.0,
+   "weight": 0,
+   "damage": 1,
+   "poise": 35,
+   "knockback": 280,
+   "contact": 30,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash_streak",
+   "tell": "!",
+   "chain": "storm_3"
+  },
+  {
+   "name": "storm_3",
+   "type": "dash",
+   "range": 520,
+   "min_range": 0,
+   "max_dy": 64,
+   "telegraph": 0.35,
+   "active": 0.24,
+   "recovery": 1.4,
+   "cooldown": 6.0,
+   "weight": 0,
+   "damage": 1,
+   "poise": 35,
+   "knockback": 280,
+   "contact": 30,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash_streak",
+   "tell": "!"
+  },
+  {
+   "name": "blur_dash",
+   "type": "dash",
+   "range": 460,
+   "min_range": 0,
+   "max_dy": 64,
+   "telegraph": 0.3,
+   "active": 0.3,
+   "recovery": 0.6,
+   "cooldown": 2.4,
+   "weight": 0,
+   "damage": 1,
+   "poise": 40,
+   "knockback": 300,
+   "contact": 30,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash_streak",
+   "tell": "»"
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "manifest": "blade",
+ "_doc": "RAZORKHAN ELITE (Zodiac Ch II). Keeps the Blade rhythm parry: vary your timing.",
+ "weight_class": "light",
+ "health": 6,
+ "poise": 60,
+ "bar_y": -46,
+ "rhythm_parry": true,
+ "halo": true,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 178.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 92.0,
+  "cooldown": 0.3,
+  "max_gap": 112.0
+ },
+ "dash": {
+  "speed": 560.0,
+  "time": 0.26,
+  "cooldown": 0.8,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.4,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "attack": [
+   "l_slash"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "hit"
+  ],
+  "evade": [
+   "roll"
+  ],
+  "block": [
+   "parry"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "l_slash",
+   "type": "lunge",
+   "range": 42,
+   "reach": 40,
+   "telegraph": 0.36,
+   "active": 0.12,
+   "recovery": 0.3,
+   "cooldown": 0.5,
+   "weight": 3,
+   "damage": 1,
+   "poise": 18,
+   "knockback": 150,
+   "lunge_speed": 170,
+   "anim_telegraph": "ready",
+   "anim_strike": "l_slash",
+   "chain": "r_slash"
+  },
+  {
+   "name": "r_slash",
+   "type": "lunge",
+   "range": 42,
+   "reach": 40,
+   "telegraph": 0.34,
+   "active": 0.12,
+   "recovery": 0.36,
+   "cooldown": 0.9,
+   "weight": 1,
+   "damage": 1,
+   "poise": 18,
+   "knockback": 170,
+   "lunge_speed": 170,
+   "anim_telegraph": "ready",
+   "anim_strike": "r_slash"
+  },
+  {
+   "name": "knife_throw",
+   "type": "projectile",
+   "range": 300,
+   "min_range": 90,
+   "max_dy": 140,
+   "telegraph": 0.45,
+   "active": 0.15,
+   "recovery": 0.4,
+   "cooldown": 3.0,
+   "weight": 2,
+   "count": 2,
+   "spread": 10,
+   "damage": 1,
+   "poise": 15,
+   "speed": 520,
+   "projectile_anim": "x_slash",
+   "projectile_scale": 0.035,
+   "projectile_spin": 14.0,
+   "anim_telegraph": "ready",
+   "anim_strike": "throw"
+  },
+  {
+   "name": "razor_dash",
+   "type": "dash",
+   "range": 260,
+   "min_range": 60,
+   "max_dy": 40,
+   "telegraph": 0.45,
+   "active": 0.26,
+   "recovery": 0.85,
+   "cooldown": 1.8,
+   "weight": 3,
+   "damage": 1,
+   "poise": 30,
+   "knockback": 260,
+   "contact": 26,
+   "anim_telegraph": "ready",
+   "anim_strike": "lunge",
+   "tell": "!"
+  },
+  {
+   "name": "whirlwind",
+   "type": "spin",
+   "range": 46,
+   "reach": 46,
+   "telegraph": 0.5,
+   "active": 0.5,
+   "recovery": 0.45,
+   "cooldown": 2.4,
+   "weight": 2,
+   "hits": 3,
+   "damage": 1,
+   "poise": 15,
+   "knockback": 140,
+   "anim_telegraph": "ready",
+   "anim_strike": "spin",
+   "tell": "!"
+  },
+  {
+   "name": "x_cut",
+   "type": "melee",
+   "range": 46,
+   "reach": 46,
+   "telegraph": 0.4,
+   "active": 0.14,
+   "recovery": 0.5,
+   "cooldown": 2.0,
+   "weight": 1,
+   "damage": 2,
+   "poise": 45,
+   "knockback": 260,
+   "anim_telegraph": "parry",
+   "anim_strike": "x_cut",
+   "fx": "x_slash"
+  }
+ ],
+ "skin_tint": "#a77cf0",
+ "close_sense": 70.0
+}

@@ -111,6 +111,82 @@ for a in clone['attacks']:
     a['cooldown'] = a['cooldown'] + 0.8
 VILLAINS['rairakku_clone'] = (clone, None)
 
+# ---------------- Chapter II: Murasaki's Razorkhan ----------------
+phantom = load('phantom')
+
+# Razorkhan: blade-dashers. Every razor dash ends in a long recovery: that is the window.
+rz = copy.deepcopy(blade)
+rz.update({
+    '_doc': 'RAZORKHAN (Zodiac Ch II). Blade brain, razor shoulder-fins. Flanking razor dashes, each followed by a long recovery: dodge, then punish.',
+    'health': 4, 'poise': 45, 'halo': False, 'rhythm_parry': False, 'skin_tint': '#8a6ad0', 'close_sense': 70.0,
+})
+rz['dash'] = {'speed': 560.0, 'time': 0.26, 'cooldown': 0.8, 'telegraph': 0.0}
+rz['attacks'] = pick(blade['attacks'], ['l_slash', 'r_slash', 'knife_throw'],
+                     knife_throw={'cooldown': 3.0}) + [
+    {'name': 'razor_dash', 'type': 'dash', 'range': 260, 'min_range': 60, 'max_dy': 40, 'telegraph': 0.45,
+     'active': 0.26, 'recovery': 0.85, 'cooldown': 1.8, 'weight': 3, 'damage': 1, 'poise': 30,
+     'knockback': 260, 'contact': 26, 'anim_telegraph': 'ready', 'anim_strike': 'lunge', 'tell': '!'},
+]
+VILLAINS['razorkhan'] = (rz, 'blade')
+
+rze = copy.deepcopy(rz)
+rze.update({
+    '_doc': 'RAZORKHAN ELITE (Zodiac Ch II). Keeps the Blade rhythm parry: vary your timing.',
+    'health': 6, 'poise': 60, 'halo': True, 'rhythm_parry': True, 'skin_tint': '#a77cf0',
+})
+rze['attacks'] = rz['attacks'] + pick(blade['attacks'], ['whirlwind', 'x_cut'])
+VILLAINS['razorkhan_elite'] = (rze, 'blade')
+
+# Murasaki, "Razorkhan Prime": the violet bearer on the Phantom's sword-dash art, scaled up.
+# boss_murasaki.gd adds the BLADE STORM (a forced chain of 3 dashes), phase summons and the
+# light-stun weakness. Storm dashes are weight 0 (forced only).
+mur_loco = copy.deepcopy(speed['locomotion'])
+mur_loco.update({'run_speed': 150.0})
+
+
+def storm(n, nxt):
+    a = {'name': n, 'type': 'dash', 'range': 520, 'min_range': 0, 'max_dy': 64, 'telegraph': 0.35,
+         'active': 0.24, 'recovery': 0.15 if nxt else 1.4, 'cooldown': 6.0, 'weight': 0, 'damage': 1,
+         'poise': 35, 'knockback': 280, 'contact': 30, 'anim_telegraph': 'ready',
+         'anim_strike': 'dash_streak', 'tell': '!'}
+    if nxt:
+        a['chain'] = nxt
+    return a
+
+
+mur = {
+    'manifest': 'phantom',
+    '_doc': 'MURASAKI, RAZORKHAN PRIME (Zodiac Ch II boss). Blade storms (three chained dashes), then winded. A Scream or Full Flash within 320 px blinds him (stagger). Phase III calls Razorkhan.',
+    'weight_class': 'heavy', 'health': 34, 'poise': 200, 'bar_y': -96, 'hyper_armor': False, 'halo': False,
+    'skin_tint': '#9b5cff', 'skin_scale': 1.7, 'close_sense': 90.0, 'hears': [0, 2, 3, 7],
+    'locomotion': mur_loco,
+    'jump': {'can_jump': True, 'jump_height': 90.0, 'cooldown': 0.5, 'max_gap': 112.0},
+    'dash': {'speed': 620.0, 'time': 0.26, 'cooldown': 1.0, 'telegraph': 0.0},
+    'nav': {'stuck_time': 1.4, 'launch_distance': 40.0, 'home_teleport': True},
+    'anim_map': {'attack': ['slash', 'double_slash'], 'telegraph': ['ready'], 'hurt': ['hit'], 'stun': ['stagger'],
+                 'die': ['defeat'], 'evade': ['dash'], 'dash': ['dash_streak', 'dash']},
+    'attacks': [
+        {'name': 'cut', 'type': 'lunge', 'range': 52, 'reach': 50, 'telegraph': 0.38, 'active': 0.12,
+         'recovery': 0.35, 'cooldown': 0.7, 'weight': 3, 'damage': 1, 'poise': 25, 'knockback': 180,
+         'lunge_speed': 180, 'anim_telegraph': 'ready', 'anim_strike': 'slash', 'chain': 'cross_cut'},
+        {'name': 'cross_cut', 'type': 'spin', 'range': 56, 'reach': 54, 'telegraph': 0.3, 'active': 0.26,
+         'recovery': 0.5, 'cooldown': 1.6, 'weight': 1, 'hits': 2, 'damage': 1, 'poise': 20,
+         'knockback': 160, 'anim_telegraph': 'ready', 'anim_strike': 'double_slash'},
+        {'name': 'razor_dash', 'type': 'dash', 'range': 300, 'min_range': 80, 'max_dy': 48, 'telegraph': 0.5,
+         'active': 0.26, 'recovery': 0.8, 'cooldown': 2.2, 'weight': 2, 'damage': 2, 'poise': 40,
+         'knockback': 300, 'contact': 30, 'anim_telegraph': 'ready', 'anim_strike': 'dash_streak', 'tell': '!'},
+        {'name': 'fin_volley', 'type': 'projectile', 'range': 360, 'min_range': 110, 'max_dy': 140,
+         'telegraph': 0.5, 'active': 0.15, 'recovery': 0.5, 'cooldown': 3.0, 'weight': 2, 'count': 3,
+         'spread': 14, 'damage': 1, 'poise': 15, 'speed': 480, 'projectile_anim': 'blade',
+         'projectile_scale': 0.05, 'projectile_spin': 16.0, 'anim_telegraph': 'ready', 'anim_strike': 'slash'},
+        storm('storm_1', 'storm_2'), storm('storm_2', 'storm_3'), storm('storm_3', None),
+        {'name': 'blur_dash', 'type': 'dash', 'range': 460, 'min_range': 0, 'max_dy': 64, 'telegraph': 0.3,
+         'active': 0.3, 'recovery': 0.6, 'cooldown': 2.4, 'weight': 0, 'damage': 1, 'poise': 40,
+         'knockback': 300, 'contact': 30, 'anim_telegraph': 'ready', 'anim_strike': 'dash_streak', 'tell': '»'},
+    ],
+}
+VILLAINS['boss_murasaki'] = (mur, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -184,6 +260,9 @@ BODIES = {
     'shadowkhan_elite': ('ShadowkhanElite', 8, 28, None),
     'rairakku_clone': ('RairakkuClone', 12, 40, 'res://scenes/zodiac/enemies/rairakku_clone.gd'),
     'boss_rairakku': ('BossRairakku', 12, 40, 'res://scenes/zodiac/bosses/boss_rairakku.gd'),
+    'razorkhan': ('Razorkhan', 8, 28, None),
+    'razorkhan_elite': ('RazorkhanElite', 8, 28, None),
+    'boss_murasaki': ('BossMurasaki', 11, 36, 'res://scenes/zodiac/bosses/boss_murasaki.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

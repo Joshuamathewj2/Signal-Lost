@@ -1,0 +1,578 @@
+{
+ "name": "Chapter II: The Violet Mask",
+ "start_room": "zd2_r1_bamboo",
+ "seals_required": 4,
+ "boss_name": "MURASAKI",
+ "intro": "THE VIOLET MASK - Razorkhan guard Murasaki's dojo.",
+ "chapter": 2,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd2_r1_bamboo": {
+   "index": 1,
+   "name": "Bamboo Gate",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "BAMBOO GATE - Razorkhan cut in straight lines. Step aside, then strike while they recover.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_dojo": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_dojo",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r2_dojo",
+     "target_spawn": "from_bamboo",
+     "label": "Violet Dojo"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "razorkhan",
+     "position": [
+      18,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      23,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      30,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "razorkhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        13,
+        13
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        27,
+        17
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch02/zd2_r1_bamboo.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd2_r2_dojo": {
+   "index": 2,
+   "name": "Violet Dojo",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "VIOLET DOJO - the elite turns aside blows struck on the same beat. Vary your rhythm.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_bamboo": [
+     2,
+     17
+    ],
+    "from_garden": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_bamboo",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r1_bamboo",
+     "target_spawn": "from_dojo",
+     "label": "Bamboo Gate"
+    },
+    {
+     "name": "to_garden",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r3_garden",
+     "target_spawn": "from_dojo",
+     "label": "Rabbit Garden"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "razorkhan",
+     "position": [
+      13,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      24,
+      15
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      32,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      39,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      44,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "razorkhan",
+       "position": [
+        45,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        16,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        8,
+        15
+       ]
+      }
+     ],
+     "at": 24
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        30,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        38,
+        11
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        5,
+        17
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch02/zd2_r2_dojo.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd2_r3_garden": {
+   "index": 3,
+   "name": "Rabbit Garden",
+   "grid_size": [
+    44,
+    20
+   ],
+   "intro": "RABBIT GARDEN - a stone sleeps on the moon bridge. Full Flash to wake it - every Razorkhan will see you.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_dojo": [
+     2,
+     17
+    ],
+    "from_hall": [
+     41,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_dojo",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r2_dojo",
+     "target_spawn": "from_garden",
+     "label": "Violet Dojo"
+    },
+    {
+     "name": "to_hall",
+     "trigger_rect": [
+      42,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r4_hall",
+     "target_spawn": "from_garden",
+     "label": "Hall of Fins"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "razorkhan",
+     "position": [
+      10,
+      15
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      20,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      34,
+      15
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      38,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "razorkhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        6,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        24,
+        11
+       ]
+      }
+     ],
+     "at": 30
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      22,
+      11
+     ],
+     "stone": "rabbit"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch02/zd2_r3_garden.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd2_r4_hall": {
+   "index": 4,
+   "name": "Hall of Fins",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "HALL OF FINS - blades fly from the galleries. Keep moving; the violet mask waits beyond.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_garden": [
+     2,
+     17
+    ],
+    "from_throne": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_garden",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r3_garden",
+     "target_spawn": "from_hall",
+     "label": "Rabbit Garden"
+    },
+    {
+     "name": "to_throne",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd2_r5_throne",
+     "target_spawn": "from_hall",
+     "label": "Violet Throne",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "razorkhan",
+     "position": [
+      5,
+      10
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      42,
+      10
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      23,
+      13
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      33,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "razorkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        4,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        20,
+        17
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "razorkhan_elite",
+       "position": [
+        41,
+        10
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        6,
+        10
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        30,
+        17
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch02/zd2_r4_hall.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd2_r5_throne": {
+   "index": 5,
+   "name": "Violet Throne",
+   "grid_size": [
+    44,
+    16
+   ],
+   "boss": true,
+   "boss_title": "MURASAKI, RAZORKHAN PRIME",
+   "boss_id": "murasaki",
+   "intro": "VIOLET THRONE - his storms end in a stumble. And light blinds him.",
+   "spawns": {
+    "default": [
+     3,
+     13
+    ],
+    "from_hall": [
+     3,
+     13
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    13
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_murasaki",
+     "position": [
+      30,
+      13
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch02/zd2_r5_throne.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

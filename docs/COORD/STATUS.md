@@ -24,6 +24,11 @@ Contracts: `docs/CONTRACTS.md`. Design notes: `docs/zodiac/ZODIAC_DESIGN.md`. Au
 - Chapter I balance has not been playtested by a human yet. Difficulty multiplier is in `campaign.json`.
 - Title/menu background refresh: not started (T3 builds `TitleBackdrop`; T1 hooks it into the menu).
 
+## Since the checkpoint
+- Chapter II "The Violet Mask": Razorkhan + elite (blade brain), Murasaki boss (blade storm, light-blind weakness, phase III summons), 5 rooms, Rabbit seal; `tests/live/test_zodiac_ch02.tscn` (19).
+- Reachability: `tools/zodiac/core/check_rooms.py` (rise <= 2, gap <= 3) runs in every generator; Chapter I rooms re-laid in 2-tile steps (several ledges, both seal shelves and the altar door were unreachable).
+- Google Flow: blocked on Google sign-in in the Playwright browser (no Claude-in-Chrome connection). Waiting for the owner to sign in.
+
 ## Remaining (master plan)
 - Phase 6: Flow art for Chapter I, then replace placeholders and refresh the background (T3).
 - Phase 7: Chapters II–IX + Torudo finale (T2), tuning pass (T1 + T2).
