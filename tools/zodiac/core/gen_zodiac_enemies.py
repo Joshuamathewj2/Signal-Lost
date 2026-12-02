@@ -121,11 +121,12 @@ phantom = load('phantom')
 rz = copy.deepcopy(blade)
 rz.update({
     '_doc': 'RAZORKHAN (Zodiac Ch II). Blade brain, razor shoulder-fins. Flanking razor dashes, each followed by a long recovery: dodge, then punish.',
-    'health': 4, 'poise': 45, 'halo': False, 'rhythm_parry': False, 'skin_tint': '#8a6ad0', 'close_sense': 70.0,
+    'health': 4, 'poise': 45, 'halo': False, 'rhythm_parry': False, 'close_sense': 70.0,
+    'manifest': 'zk_razorkhan',  # Google Flow sheet
 })
 rz['dash'] = {'speed': 560.0, 'time': 0.26, 'cooldown': 0.8, 'telegraph': 0.0}
 rz['attacks'] = pick(blade['attacks'], ['l_slash', 'r_slash', 'knife_throw'],
-                     knife_throw={'cooldown': 3.0}) + [
+                     knife_throw={'cooldown': 3.0, 'projectile_anim': 'fin', 'projectile_scale': 0.12}) + [
     {'name': 'razor_dash', 'type': 'dash', 'range': 260, 'min_range': 60, 'max_dy': 40, 'telegraph': 0.45,
      'active': 0.26, 'recovery': 0.85, 'cooldown': 1.8, 'weight': 3, 'damage': 1, 'poise': 30,
      'knockback': 260, 'contact': 26, 'anim_telegraph': 'ready', 'anim_strike': 'lunge', 'tell': '!'},
@@ -135,7 +136,7 @@ VILLAINS['razorkhan'] = (rz, 'blade')
 rze = copy.deepcopy(rz)
 rze.update({
     '_doc': 'RAZORKHAN ELITE (Zodiac Ch II). Keeps the Blade rhythm parry: vary your timing.',
-    'health': 6, 'poise': 60, 'halo': True, 'rhythm_parry': True, 'skin_tint': '#a77cf0',
+    'health': 6, 'poise': 60, 'halo': True, 'rhythm_parry': True, 'skin_scale': 1.15,
 })
 rze['attacks'] = rz['attacks'] + pick(blade['attacks'], ['whirlwind', 'x_cut'])
 VILLAINS['razorkhan_elite'] = (rze, 'blade')
@@ -158,10 +159,10 @@ def storm(n, nxt):
 
 
 mur = {
-    'manifest': 'phantom',
+    'manifest': 'zb_murasaki',  # Google Flow sheet
     '_doc': 'MURASAKI, RAZORKHAN PRIME (Zodiac Ch II boss). Blade storms (three chained dashes), then winded. A Scream or Full Flash within 320 px blinds him (stagger). Phase III calls Razorkhan.',
-    'weight_class': 'heavy', 'health': 34, 'poise': 200, 'bar_y': -96, 'hyper_armor': False, 'halo': False,
-    'skin_tint': '#9b5cff', 'skin_scale': 1.7, 'close_sense': 90.0, 'hears': [0, 2, 3, 7],
+    'weight_class': 'heavy', 'health': 34, 'poise': 200, 'bar_y': -160, 'sense_y': -165, 'hyper_armor': False,
+    'halo': False, 'close_sense': 90.0, 'hears': [0, 2, 3, 7],
     'locomotion': mur_loco,
     'jump': {'can_jump': True, 'jump_height': 90.0, 'cooldown': 0.5, 'max_gap': 112.0},
     'dash': {'speed': 620.0, 'time': 0.26, 'cooldown': 1.0, 'telegraph': 0.0},

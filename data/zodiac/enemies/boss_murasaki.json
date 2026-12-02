@@ -1,14 +1,13 @@
 {
- "manifest": "phantom",
+ "manifest": "zb_murasaki",
  "_doc": "MURASAKI, RAZORKHAN PRIME (Zodiac Ch II boss). Blade storms (three chained dashes), then winded. A Scream or Full Flash within 320 px blinds him (stagger). Phase III calls Razorkhan.",
  "weight_class": "heavy",
  "health": 34,
  "poise": 200,
- "bar_y": -96,
+ "bar_y": -160,
+ "sense_y": -165,
  "hyper_armor": false,
  "halo": false,
- "skin_tint": "#9b5cff",
- "skin_scale": 1.7,
  "close_sense": 90.0,
  "hears": [
   0,

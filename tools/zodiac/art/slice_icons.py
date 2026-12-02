@@ -41,7 +41,7 @@ def build(name, spec):
     out_dir = os.path.join(ROOT, spec['out_dir'])
     os.makedirs(out_dir, exist_ok=True)
     size = int(spec.get('size', 256))
-    for item_id, (x0, y0, x1, y1) in zip(ids, boxes):
+    for item_id, (x0, y0, x1, y1, _ids) in zip(ids, boxes):
         a = keep_main(alpha[y0:y1, x0:x1])
         rgba = np.dstack([col[y0:y1, x0:x1], a * 255.0]).clip(0, 255).astype(np.uint8)
         rgba[a <= 0.0, :3] = 0

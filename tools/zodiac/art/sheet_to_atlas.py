@@ -42,17 +42,56 @@ def key_magenta(rgb):
     return out, a
 
 
-def find_poses(alpha, H, join, min_h_frac, min_area):
+def find_poses(alpha, H, join, min_h_frac, min_area, with_labels=False):
+    """Pose boxes [x0, y0, x1, y1, {label ids}] (+ the label map when with_labels):
+    crops are later masked to their own labels, so overlapping boxes never bleed."""
     solid = alpha > 0.5
     lab, n = ap.label(ap.dilate(solid, join))
     boxes = ap.component_boxes(lab, n)
     poses = []
-    for (x0, y0, x1, y1, _area) in boxes.values():
+    for lid, (x0, y0, x1, y1, _area) in boxes.items():
         h = y1 - y0
         area = int(solid[y0:y1, x0:x1].sum())
         if h < H * min_h_frac or area < min_area:
             continue  # caption text, watermark sparkle, specks
-        poses.append([x0, y0, x1, y1])
+        poses.append([x0, y0, x1, y1, {lid}])
+    return (poses, lab) if with_labels else poses
+
+
+def erase_grid_lines(alpha, cover=0.55, reach=3):
+    """Flow sometimes draws thin cell borders. A row / column that is solid across most
+    of the sheet is a border: clear its pixels, except where a pose crosses it (solid
+    `reach` px on both sides)."""
+    a = alpha.copy()
+    solid = alpha > 0.5
+    H, W = a.shape
+    for y in np.flatnonzero(solid.mean(1) > cover):
+        up = solid[max(0, y - reach)]
+        dn = solid[min(H - 1, y + reach)]
+        a[y, ~(up & dn)] = 0.0
+    for x in np.flatnonzero(solid.mean(0) > cover):
+        lf = solid[:, max(0, x - reach)]
+        rt = solid[:, min(W - 1, x + reach)]
+        a[~(lf & rt), x] = 0.0
+    return a
+
+
+def merge_extras(poses, want):
+    """More pieces than cells (a thrown fin, a smoke wisp drifting off a pose): fold the
+    smallest piece into the nearest box until the count is right."""
+    poses = [list(p) for p in poses]
+    while len(poses) > want:
+        i = min(range(len(poses)), key=lambda k: (poses[k][2] - poses[k][0]) * (poses[k][3] - poses[k][1]))
+        a = poses.pop(i)
+
+        def gap(b):
+            dx = max(0, max(a[0], b[0]) - min(a[2], b[2]))
+            dy = max(0, max(a[1], b[1]) - min(a[3], b[3]))
+            return dx + dy * 2
+
+        j = min(range(len(poses)), key=lambda k: gap(poses[k]))
+        b = poses[j]
+        poses[j] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]), set(b[4]) | set(a[4])]
     return poses
 
 
@@ -105,19 +144,23 @@ def build(unit, spec):
         grey = (reg.max(-1) - reg.min(-1) < 30) & (reg.max(-1) > 60)
         reg[grey] = tuple(float(c) for c in spec.get('ink_color', [12, 10, 12]))
     out_rgb, alpha = key_magenta(rgb)
+    if spec.get('grid_lines'):
+        alpha = erase_grid_lines(alpha)
     # Captions Flow adds under the last row despite "no text": a band below every pose's feet.
     if spec.get('erase_below_frac'):
         alpha[int(H * float(spec['erase_below_frac'])):, :] = 0.0
-    poses = find_poses(alpha, H, spec.get('join', 6), spec.get('min_h_frac', 0.09), spec.get('min_area', 600))
-    poses = sort_rows(poses, spec['rows'])
+    poses, labels = find_poses(alpha, H, spec.get('join', 6), spec.get('min_h_frac', 0.09), spec.get('min_area', 600), True)
     want = spec['rows'] * spec['cols']
+    poses = merge_extras(poses, want)
+    poses = sort_rows(poses, spec['rows'])
     if len(poses) != want:
         raise SystemExit('%s: found %d poses, expected %d (see _build debug)' % (unit, len(poses), want))
     crops = []
-    for (x0, y0, x1, y1) in poses:
+    for (x0, y0, x1, y1, ids) in poses:
         pad = int(spec.get('outline', {}).get('px', 0)) + 2
         x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(W, x1 + pad), min(H, y1 + pad)
-        a = keep_main(alpha[y0:y1, x0:x1])
+        own = np.isin(labels[y0:y1, x0:x1], list(ids))
+        a = keep_main(np.where(own, alpha[y0:y1, x0:x1], 0.0))
         col = out_rgb[y0:y1, x0:x1].copy()
         if spec.get('lift'):
             col = col + float(spec['lift']) * (a[..., None] > 0)

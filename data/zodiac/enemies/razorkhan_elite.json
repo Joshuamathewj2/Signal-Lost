@@ -1,5 +1,5 @@
 {
- "manifest": "blade",
+ "manifest": "zk_razorkhan",
  "_doc": "RAZORKHAN ELITE (Zodiac Ch II). Keeps the Blade rhythm parry: vary your timing.",
  "weight_class": "light",
  "health": 6,
@@ -116,8 +116,8 @@
    "damage": 1,
    "poise": 15,
    "speed": 520,
-   "projectile_anim": "x_slash",
-   "projectile_scale": 0.035,
+   "projectile_anim": "fin",
+   "projectile_scale": 0.12,
    "projectile_spin": 14.0,
    "anim_telegraph": "ready",
    "anim_strike": "throw"
@@ -177,6 +177,6 @@
    "fx": "x_slash"
   }
  ],
- "skin_tint": "#a77cf0",
- "close_sense": 70.0
+ "close_sense": 70.0,
+ "skin_scale": 1.15
 }
