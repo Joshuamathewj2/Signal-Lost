@@ -36,6 +36,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bd := ZodiacBackdrop.new()
 	bd.moon = true
+	bd.show_behind_parent = true  # our own _draw goes on top
 	add_child(bd)
 	var chapters: Array = Zodiac.chapters() if Zodiac != null else []
 	for i in range(chapters.size()):

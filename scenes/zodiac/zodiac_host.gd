@@ -100,18 +100,23 @@ func do_full_flash(origin: Vector2) -> void:
 	for s in get_tree().get_nodes_in_group(&"talisman_seals"):
 		var seal: Node2D = s as Node2D
 		if seal != null and seal.has_method("unseal"):
+			# Weak refs: the room (and these nodes) may be gone before the light arrives.
+			var seal_ref: WeakRef = weakref(seal)
 			get_tree().create_timer(origin.distance_to(seal.global_position) / LIGHT_SPEED).timeout.connect(func() -> void:
-				if is_instance_valid(seal):
-					seal.call("unseal"))
+				var s2: Object = seal_ref.get_ref()
+				if s2 != null:
+					s2.call("unseal"))
 	var hidden: bool = Zodiac != null and Zodiac.hero_hidden()
 	if not hidden:
 		for e in get_tree().get_nodes_in_group(&"enemies"):
 			var n: Node2D = e as Node2D
 			if n == null or bool(n.get("is_dead")) or not n.has_method("_on_player_spotted"):
 				continue
+			var n_ref: WeakRef = weakref(n)
 			get_tree().create_timer(origin.distance_to(n.global_position) / LIGHT_SPEED).timeout.connect(func() -> void:
-				if is_instance_valid(n) and not bool(n.get("is_dead")):
-					n.call("_on_player_spotted", origin))
+				var n2: Object = n_ref.get_ref()
+				if n2 != null and not bool(n2.get("is_dead")):
+					n2.call("_on_player_spotted", origin))
 	_screen_flash()
 	get_tree().call_group(&"camera_rig", &"add_trauma", 0.5)
 	_prompt("FULL FLASH - the whole room is lit" + ("" if hidden else ". Every shadow saw you."))

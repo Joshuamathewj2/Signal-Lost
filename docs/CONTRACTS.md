@@ -92,6 +92,11 @@ Same format as `data/chapter3.json` (run by `PlaygroundHost`), plus Zodiac keys.
 }
 ```
 
+**Custom props (one file each, no registry edit):** a prop `type` not known to `PropSpawner` resolves to
+`res://scenes/zodiac/props/<type>.gd` (a script extending `Node2D` / `Area2D`, no class_name clash). It is placed on
+the floor of `"pos"` and receives `var room_id: String` and `var data: Dictionary` (the whole JSON entry) before
+`_ready`. Use for fish lures, tear puddles, breakable barricades, etc.
+
 Rules: room ids `zdN_rK_<name>`; rooms 1–4 Shadowkhan gauntlets, room 5 the duel; the chapter's stones from
 `campaign.json` each appear once as a `talisman_seal`; **outnumbered always** (≥ 3 on screen, ≥ 1 wave per
 gauntlet room, reinforcements faster than comfort); hero limits: rise ≤ 2 tiles, gap ≤ 3 tiles.
@@ -143,7 +148,7 @@ Router: `SceneRouter.load_zodiac(id)`, `SceneRouter.show_zodiac_map()`.
 | Lane | May create/edit | Must not touch |
 |---|---|---|
 | **T1** lead | every pre-existing file; `autoload/zodiac.gd`; `scenes/zodiac/*.gd|tscn` (root); `data/zodiac/{stones,campaign}.json`; Chapter I (`data/zodiac/chapters/ch01.json`, `levels/zodiac/ch01/`); `scenes/zodiac/enemies/{shadowkhan*,rairakku_clone*}`, `scenes/zodiac/bosses/boss_rairakku*`, `data/zodiac/enemies/{shadowkhan*,rairakku_clone,boss_rairakku}.json`; `tools/zodiac/core/`; `tests/live/test_zodiac_*`; `docs/CONTRACTS.md`, `docs/COORD/{STATUS,T1,requests}.md`, `docs/COORD/LANE_*.md`, `docs/zodiac/` | — |
-| **T2** content | NEW files only: `scenes/zodiac/enemies/`, `scenes/zodiac/bosses/`, `data/zodiac/enemies/`, `data/zodiac/chapters/ch02..ch10.json`, `levels/zodiac/ch02..ch10/`, `tools/zodiac/content/`, `tests/live/zodiac_content/`, `docs/COORD/T2.md`, `docs/COORD/requests/t2-*.md` | everything else, incl. T1's Chapter I files above |
+| **T2** content | NEW files only: `scenes/zodiac/enemies/`, `scenes/zodiac/bosses/`, `scenes/zodiac/props/`, `data/zodiac/enemies/`, `data/zodiac/chapters/ch02..ch10.json`, `levels/zodiac/ch02..ch10/`, `tools/zodiac/content/`, `tests/live/zodiac_content/`, `docs/COORD/T2.md`, `docs/COORD/requests/t2-*.md` | everything else, incl. T1's Chapter I files above |
 | **T3** story/UI/art | `scenes/zodiac/ui/`, `scenes/zodiac/story/`, `assets/zodiac/`, `data/zodiac/manifests/`, `tools/zodiac/art/`, `tests/live/zodiac_ui/`, `docs/COORD/T3.md`, `docs/COORD/requests/t3-*.md`; **only lane allowed to drive Chrome / Google Flow** | everything else |
 | **agy** support | `agy/`, `tools/agy/`, `docs/COORD/AGY.md`, `docs/COORD/requests/agy-*.md` | everything else |
 

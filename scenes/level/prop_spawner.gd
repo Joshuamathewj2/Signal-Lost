@@ -48,7 +48,7 @@ static func spawn_props(props: Array, parent: Node, room_id: String) -> Array[No
 static func make_prop(info: Dictionary, room_id: String) -> Node2D:
 	var kind: String = str(info.get("type", ""))
 	if not SCRIPTS.has(kind):
-		return null
+		return _make_zodiac_prop(kind, info, room_id)
 	var inst: Node2D = (SCRIPTS[kind] as GDScript).new() as Node2D
 	match kind:
 		"dead_zone":
@@ -95,4 +95,22 @@ static func make_prop(info: Dictionary, room_id: String) -> Node2D:
 			inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
 			inst.set("room_id", room_id)
 			inst.set("stone_id", str(info.get("stone", "rooster")))
+	return inst
+
+
+## Zodiac Shadows props register by file (docs/CONTRACTS.md §4): an unknown type
+## resolves to scenes/zodiac/props/<type>.gd. It is placed on the floor of "pos" and
+## gets room_id + the whole JSON entry as `data` before entering the tree.
+static func _make_zodiac_prop(kind: String, info: Dictionary, room_id: String) -> Node2D:
+	var path: String = "res://scenes/zodiac/props/%s.gd" % kind
+	if kind.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var inst: Node2D = (load(path) as GDScript).new() as Node2D
+	if inst == null:
+		return null
+	inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
+	if "room_id" in inst:
+		inst.set("room_id", room_id)
+	if "data" in inst:
+		inst.set("data", info)
 	return inst

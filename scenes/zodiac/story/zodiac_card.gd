@@ -33,6 +33,7 @@ func _ready() -> void:
 	var bd := ZodiacBackdrop.new()
 	bd.tint = Color.from_string(str(_info.get("color", "#c4142b")), Color(0.78, 0.08, 0.1))
 	bd.moon = mode == "intro"
+	bd.show_behind_parent = true  # our own _draw goes on top
 	add_child(bd)
 	_btn = Button.new()
 	_btn.text = "BEGIN  ▸" if mode == "intro" else "CONTINUE  ▸"
