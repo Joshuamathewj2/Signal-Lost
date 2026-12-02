@@ -1,0 +1,708 @@
+{
+ "name": "Chapter VIII: The Hundred Legs",
+ "start_room": "zd8_r1_marsh",
+ "seals_required": 4,
+ "boss_name": "MOSUGURIN",
+ "intro": "THE HUNDRED LEGS - Minikhan swarm Mosugurin's swamp temple.",
+ "chapter": 8,
+ "zodiac": true,
+ "room_count": 5,
+ "rooms": {
+  "zd8_r1_marsh": {
+   "index": 1,
+   "name": "Lantern Marsh",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "LANTERN MARSH - Minikhan eat light: if they latch on, your battery drains. A fish lure pulls them all away.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_lanterns": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_lanterns",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r2_lanterns",
+     "target_spawn": "from_marsh",
+     "label": "Drowned Lanterns"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "minikhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      23,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      26,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      15,
+      13
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      36,
+      15
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        13
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        10,
+        17
+       ]
+      }
+     ],
+     "at": 28
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      6,
+      17
+     ]
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch08/zd8_r1_marsh.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd8_r2_lanterns": {
+   "index": 2,
+   "name": "Drowned Lanterns",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "DROWNED LANTERNS - swarms in the reeds. Strike them off one by one, or use the fish.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_marsh": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_marsh",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r1_marsh",
+     "target_spawn": "from_lanterns",
+     "label": "Lantern Marsh"
+    },
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r3_shrine",
+     "target_spawn": "from_lanterns",
+     "label": "Sheep Shrine"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "minikhan",
+     "position": [
+      16,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      19,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      32,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      35,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      17,
+      11
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      30,
+      11
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      24,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        7,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        40,
+        6
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "minikhan",
+       "position": [
+        24,
+        17
+       ]
+      },
+      {
+       "type": "minikhan",
+       "position": [
+        28,
+        17
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        12,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        39,
+        15
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      24,
+      17
+     ]
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch08/zd8_r2_lanterns.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd8_r3_shrine": {
+   "index": 3,
+   "name": "Sheep Shrine",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "SHEEP SHRINE - the SHEEP stone sleeps on the terrace. A Full Flash wakes it - and every hungry mouth.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_lanterns": [
+     2,
+     17
+    ],
+    "from_nest": [
+     43,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_lanterns",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r2_lanterns",
+     "target_spawn": "from_shrine",
+     "label": "Drowned Lanterns"
+    },
+    {
+     "name": "to_nest",
+     "trigger_rect": [
+      44,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r4_nest",
+     "target_spawn": "from_shrine",
+     "label": "The Nest"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "minikhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      24,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      28,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      26,
+      9
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "razorkhan",
+     "position": [
+      35,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      34,
+      6
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "minikhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "minikhan",
+       "position": [
+        42,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        8,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        10,
+        6
+       ]
+      }
+     ],
+     "at": 32
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      4,
+      17
+     ]
+    },
+    {
+     "type": "talisman_seal",
+     "pos": [
+      24,
+      9
+     ],
+     "stone": "sheep"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch08/zd8_r3_shrine.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd8_r4_nest": {
+   "index": 4,
+   "name": "The Nest",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "THE NEST - the brood is thickest here. Keep your light for the stone.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_shrine": [
+     2,
+     17
+    ],
+    "from_pit": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_shrine",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r3_shrine",
+     "target_spawn": "from_nest",
+     "label": "Sheep Shrine"
+    },
+    {
+     "name": "to_pit",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd8_r5_pit",
+     "target_spawn": "from_nest",
+     "label": "Hundred-Legs Pit",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "minikhan",
+     "position": [
+      18,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      21,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      36,
+      17
+     ]
+    },
+    {
+     "type": "minikhan",
+     "position": [
+      39,
+      17
+     ]
+    },
+    {
+     "type": "razorkhan_elite",
+     "position": [
+      24,
+      11
+     ]
+    },
+    {
+     "type": "squidkhan",
+     "position": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "batkhan",
+     "position": [
+      30,
+      6
+     ]
+    },
+    {
+     "type": "crabkhan",
+     "position": [
+      35,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        8,
+        6
+       ]
+      },
+      {
+       "type": "razorkhan",
+       "position": [
+        18,
+        11
+       ]
+      }
+     ],
+     "at": 26
+    },
+    {
+     "when_alive": 1,
+     "enemies": [
+      {
+       "type": "minikhan",
+       "position": [
+        26,
+        17
+       ]
+      },
+      {
+       "type": "minikhan",
+       "position": [
+        30,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        40,
+        15
+       ]
+      },
+      {
+       "type": "batkhan",
+       "position": [
+        22,
+        5
+       ]
+      }
+     ],
+     "at": 55
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      26,
+      17
+     ]
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch08/zd8_r4_nest.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd8_r5_pit": {
+   "index": 5,
+   "name": "Hundred-Legs Pit",
+   "grid_size": [
+    46,
+    20
+   ],
+   "boss": true,
+   "boss_title": "MOSUGURIN, THE HUNDRED-LEGS",
+   "boss_id": "mosugurin",
+   "intro": "HUNDRED-LEGS PIT - it breeds without end and eats your light. It cannot resist a fish.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_nest": [
+     3,
+     17
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_mosugurin",
+     "position": [
+      28,
+      17
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "fish_lure",
+     "pos": [
+      6,
+      17
+     ]
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch08/zd8_r5_pit.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

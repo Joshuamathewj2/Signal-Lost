@@ -1,0 +1,116 @@
+{
+ "manifest": "zk_minikhan",
+ "_doc": "MINIKHAN (Zodiac Ch VIII). Tiny light-eaters (minikhan.gd): latch onto the hero and drain the pulse battery; one blow knocks them off. A fish lure pulls them all away.",
+ "weight_class": "light",
+ "health": 1,
+ "poise": 10,
+ "bar_y": -24,
+ "echo_sprint": false,
+ "counter_dash": false,
+ "halo": false,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 150.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 2200.0,
+  "ground_friction": 2400.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 96.0,
+  "cooldown": 0.25,
+  "max_gap": 128.0
+ },
+ "dash": {
+  "speed": 420.0,
+  "time": 0.24,
+  "cooldown": 1.6,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.2,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "run"
+  ],
+  "run": [
+   "run"
+  ],
+  "attack": [
+   "scratch"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "dazed"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "pounce"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "scratch",
+   "type": "lunge",
+   "range": 30,
+   "reach": 28,
+   "telegraph": 0.3,
+   "active": 0.1,
+   "recovery": 0.3,
+   "cooldown": 1.0,
+   "weight": 3,
+   "damage": 1,
+   "poise": 8,
+   "knockback": 80,
+   "lunge_speed": 120,
+   "anim_telegraph": "ready",
+   "anim_strike": "scratch"
+  },
+  {
+   "name": "pounce",
+   "type": "dash",
+   "range": 140,
+   "min_range": 40,
+   "max_dy": 40,
+   "telegraph": 0.35,
+   "active": 0.24,
+   "recovery": 0.4,
+   "cooldown": 2.0,
+   "weight": 2,
+   "damage": 1,
+   "poise": 10,
+   "knockback": 100,
+   "contact": 20,
+   "anim_telegraph": "ready",
+   "anim_strike": "pounce"
+  }
+ ],
+ "sense_y": -28,
+ "close_sense": 60.0
+}

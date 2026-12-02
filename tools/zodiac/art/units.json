@@ -1840,5 +1840,273 @@
     "fps": 8
    }
   }
+ },
+ "zk_minikhan": {
+  "source": "assets/zodiac/_source/zk_minikhan.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 22,
+  "join": 6,
+  "min_h_frac": 0.04,
+  "min_area": 300,
+  "lift": 10,
+  "outline": {
+   "px": 6,
+   "color": [
+    143,
+    154,
+    42
+   ],
+   "alpha": 0.9
+  },
+  "notes": "MINIKHAN - Google Flow sheet. idle run1 run2 ready pounce / latch gulp full scratch chase / hit dazed defeat fish light",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 6,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 10,
+    "loop": true
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "ready": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "pounce": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "latch": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "gulp": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "full": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "scratch": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "chase": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "dazed": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     12
+    ],
+    "fps": 4
+   },
+   "fish": {
+    "cells": [
+     13
+    ],
+    "fps": 8
+   },
+   "light_ball": {
+    "cells": [
+     14
+    ],
+    "fps": 8
+   }
+  }
+ },
+ "zb_mosugurin": {
+  "source": "assets/zodiac/_source/zb_mosugurin.png",
+  "rows": 3,
+  "cols": 5,
+  "height_px": 96,
+  "join": 3,
+  "min_h_frac": 0.04,
+  "min_area": 300,
+  "ink_rects": [
+   [
+    1290,
+    690,
+    1350,
+    745
+   ]
+  ],
+  "ink_color": [
+   255,
+   0,
+   255
+  ],
+  "lift": 8,
+  "outline": {
+   "px": 5,
+   "color": [
+    143,
+    154,
+    42
+   ],
+   "alpha": 0.85
+  },
+  "notes": "MOSUGURIN, the Hundred-Legs - Google Flow sheet. idle walk1 walk2 rear ready / lash storm gulp spawn inhale / hit eat stun collapse heap",
+  "anims": {
+   "idle": {
+    "cells": [
+     0
+    ],
+    "fps": 4,
+    "loop": true,
+    "procedural": {
+     "bob": 1
+    }
+   },
+   "walk": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "cells": [
+     1,
+     2
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "rear": {
+    "cells": [
+     3
+    ],
+    "fps": 8
+   },
+   "ready": {
+    "cells": [
+     4
+    ],
+    "fps": 8
+   },
+   "lash": {
+    "cells": [
+     5
+    ],
+    "fps": 8
+   },
+   "spin": {
+    "cells": [
+     6
+    ],
+    "fps": 8
+   },
+   "gulp": {
+    "cells": [
+     7
+    ],
+    "fps": 8
+   },
+   "spawn": {
+    "cells": [
+     8
+    ],
+    "fps": 8
+   },
+   "inhale": {
+    "cells": [
+     9
+    ],
+    "fps": 8
+   },
+   "hit": {
+    "cells": [
+     10
+    ],
+    "fps": 8
+   },
+   "eat": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stagger": {
+    "cells": [
+     11
+    ],
+    "fps": 8
+   },
+   "stun": {
+    "cells": [
+     12
+    ],
+    "fps": 8
+   },
+   "defeat": {
+    "cells": [
+     13,
+     14
+    ],
+    "fps": 3
+   }
+  },
+  "erase_rects": [
+   [
+    1298,
+    694,
+    1345,
+    740
+   ]
+  ]
  }
 }

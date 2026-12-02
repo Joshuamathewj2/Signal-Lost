@@ -365,6 +365,49 @@ for a in kuro['attacks']:
         a['radius'] = int(a['radius'] * 1.6)
 VILLAINS['boss_kuro'] = (kuro, None)
 
+# ---------------- Chapter VIII: Mosugurin's Minikhan ----------------
+mk = copy.deepcopy(speed)
+mk.update({
+    '_doc': 'MINIKHAN (Zodiac Ch VIII). Tiny light-eaters (minikhan.gd): latch onto the hero and drain the pulse battery; one blow knocks them off. A fish lure pulls them all away.',
+    'manifest': 'zk_minikhan', 'health': 1, 'poise': 10, 'halo': False, 'echo_sprint': False, 'counter_dash': False,
+    'weight_class': 'light', 'bar_y': -24, 'sense_y': -28, 'close_sense': 60.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['run'], 'run': ['run'], 'attack': ['scratch'], 'telegraph': ['ready'],
+                 'hurt': ['hit'], 'stun': ['dazed'], 'die': ['defeat'], 'evade': ['pounce']},
+    'attacks': [
+        {'name': 'scratch', 'type': 'lunge', 'range': 30, 'reach': 28, 'telegraph': 0.3, 'active': 0.1,
+         'recovery': 0.3, 'cooldown': 1.0, 'weight': 3, 'damage': 1, 'poise': 8, 'knockback': 80,
+         'lunge_speed': 120, 'anim_telegraph': 'ready', 'anim_strike': 'scratch'},
+        {'name': 'pounce', 'type': 'dash', 'range': 140, 'min_range': 40, 'max_dy': 40, 'telegraph': 0.35,
+         'active': 0.24, 'recovery': 0.4, 'cooldown': 2.0, 'weight': 2, 'damage': 1, 'poise': 10,
+         'knockback': 100, 'contact': 20, 'anim_telegraph': 'ready', 'anim_strike': 'pounce'},
+    ],
+})
+mk['locomotion'] = copy.deepcopy(speed['locomotion'])
+mk['locomotion']['run_speed'] = 150.0
+mk['dash'] = {'speed': 420.0, 'time': 0.24, 'cooldown': 1.6, 'telegraph': 0.0}
+VILLAINS['minikhan'] = (mk, 'speedster')
+
+mos = copy.deepcopy(monk)
+mos.update({
+    '_doc': 'MOSUGURIN, THE HUNDRED-LEGS (Zodiac Ch VIII boss). boss_mosugurin.gd: breeds Minikhan, drains light in an aura; a fish lure makes it stop and eat (stagger).',
+    'manifest': 'zb_mosugurin', 'health': 36, 'poise': 220, 'weight_class': 'heavy', 'halo': False,
+    'bar_y': -130, 'sense_y': -134, 'close_sense': 110.0,
+    'anim_map': {'idle': ['idle'], 'walk': ['walk'], 'run': ['walk'], 'attack': ['lash'], 'telegraph': ['ready'],
+                 'hurt': ['hit'], 'stun': ['eat'], 'die': ['defeat']},
+    'attacks': [
+        {'name': 'leg_lash', 'type': 'lunge', 'range': 80, 'reach': 78, 'telegraph': 0.5, 'active': 0.16,
+         'recovery': 0.5, 'cooldown': 1.4, 'weight': 3, 'damage': 1, 'poise': 30, 'knockback': 240,
+         'lunge_speed': 140, 'anim_telegraph': 'ready', 'anim_strike': 'lash'},
+        {'name': 'hundred_legs', 'type': 'spin', 'range': 84, 'reach': 86, 'telegraph': 0.6, 'active': 0.8,
+         'recovery': 0.6, 'cooldown': 3.0, 'weight': 2, 'hits': 4, 'damage': 1, 'poise': 20, 'knockback': 220,
+         'anim_telegraph': 'ready', 'anim_strike': 'spin', 'tell': '!'},
+        {'name': 'gulp', 'type': 'shockwave', 'range': 90, 'reach': 80, 'telegraph': 0.7, 'active': 0.2,
+         'recovery': 0.8, 'cooldown': 4.0, 'weight': 1, 'damage': 2, 'poise': 50, 'knockback': 300,
+         'radius': 110, 'shake': 0.4, 'fx': 'dust', 'fx_y': 10, 'anim_telegraph': 'ready', 'anim_strike': 'gulp'},
+    ],
+})
+VILLAINS['boss_mosugurin'] = (mos, None)
+
 SCENE = '''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
@@ -451,6 +494,8 @@ BODIES = {
     'boss_orenji': ('BossOrenji', 14, 44, 'res://scenes/zodiac/bosses/boss_orenji.gd'),
     'crabkhan': ('Crabkhan', 11, 32, 'res://scenes/zodiac/enemies/crabkhan.gd'),
     'boss_kuro': ('BossKuro', 16, 46, 'res://scenes/zodiac/bosses/boss_kuro.gd'),
+    'minikhan': ('Minikhan', 6, 16, 'res://scenes/zodiac/enemies/minikhan.gd'),
+    'boss_mosugurin': ('BossMosugurin', 14, 44, 'res://scenes/zodiac/bosses/boss_mosugurin.gd'),
 }
 
 for kind, (data, _base) in VILLAINS.items():

@@ -144,6 +144,9 @@ def build(unit, spec):
         grey = (reg.max(-1) - reg.min(-1) < 30) & (reg.max(-1) > 60)
         reg[grey] = tuple(float(c) for c in spec.get('ink_color', [12, 10, 12]))
     out_rgb, alpha = key_magenta(rgb)
+    # Generator badges / marks that are not grey: cleared outright.
+    for (ex0, ey0, ex1, ey1) in spec.get('erase_rects', []):
+        alpha[ey0:ey1, ex0:ex1] = 0.0
     if spec.get('grid_lines'):
         alpha = erase_grid_lines(alpha)
     # Captions Flow adds under the last row despite "no text": a band below every pose's feet.

@@ -1,0 +1,129 @@
+{
+ "manifest": "zb_mosugurin",
+ "_doc": "MOSUGURIN, THE HUNDRED-LEGS (Zodiac Ch VIII boss). boss_mosugurin.gd: breeds Minikhan, drains light in an aura; a fish lure makes it stop and eat (stagger).",
+ "weight_class": "heavy",
+ "health": 36,
+ "poise": 220,
+ "bar_y": -130,
+ "locomotion": {
+  "run_speed": 100.0,
+  "sneak_speed": 45.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 70.0,
+  "cooldown": 0.6,
+  "max_gap": 72.0
+ },
+ "dash": {
+  "speed": 280.0,
+  "time": 0.2,
+  "cooldown": 2.0,
+  "telegraph": 0.45
+ },
+ "nav": {
+  "stuck_time": 1.8,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk"
+  ],
+  "attack": [
+   "lash"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "stun": [
+   "eat"
+  ],
+  "die": [
+   "defeat"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "leg_lash",
+   "type": "lunge",
+   "range": 80,
+   "reach": 78,
+   "telegraph": 0.5,
+   "active": 0.16,
+   "recovery": 0.5,
+   "cooldown": 1.4,
+   "weight": 3,
+   "damage": 1,
+   "poise": 30,
+   "knockback": 240,
+   "lunge_speed": 140,
+   "anim_telegraph": "ready",
+   "anim_strike": "lash"
+  },
+  {
+   "name": "hundred_legs",
+   "type": "spin",
+   "range": 84,
+   "reach": 86,
+   "telegraph": 0.6,
+   "active": 0.8,
+   "recovery": 0.6,
+   "cooldown": 3.0,
+   "weight": 2,
+   "hits": 4,
+   "damage": 1,
+   "poise": 20,
+   "knockback": 220,
+   "anim_telegraph": "ready",
+   "anim_strike": "spin",
+   "tell": "!"
+  },
+  {
+   "name": "gulp",
+   "type": "shockwave",
+   "range": 90,
+   "reach": 80,
+   "telegraph": 0.7,
+   "active": 0.2,
+   "recovery": 0.8,
+   "cooldown": 4.0,
+   "weight": 1,
+   "damage": 2,
+   "poise": 50,
+   "knockback": 300,
+   "radius": 110,
+   "shake": 0.4,
+   "fx": "dust",
+   "fx_y": 10,
+   "anim_telegraph": "ready",
+   "anim_strike": "gulp"
+  }
+ ],
+ "hears": [
+  0,
+  7
+ ],
+ "halo": false,
+ "sense_y": -134,
+ "close_sense": 110.0
+}
