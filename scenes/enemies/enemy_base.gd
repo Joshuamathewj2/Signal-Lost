@@ -412,6 +412,18 @@ func _on_player_spotted(pos: Vector2) -> void:
 	if awareness != null: awareness.on_spotted()
 
 
+## Alerted to `pos` without seeing the hero (Zodiac: reinforcements, shadow clones,
+## Full Flash, Dragon fire): fully aware, and a calm villain hurries to look there.
+func alert_to(pos: Vector2) -> void:
+	if is_dead:
+		return
+	_on_player_spotted(pos)
+	if state_machine == null or state_machine.current == null:
+		return
+	if String(state_machine.current.name) in ["Patrol", "Return", "Search", "Investigate"]:
+		state_machine.transition_to(&"Investigate", {"pos": pos, "speed_mult": 1.4, "force": true})
+
+
 func _on_player_lost() -> void:
 	pass
 

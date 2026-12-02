@@ -40,6 +40,7 @@ var chapter: int = 0
 var effects: Dictionary = {}
 
 var save_path: String = SAVE_PATH
+var _run_id: int = 0
 
 
 func _ready() -> void:
@@ -81,21 +82,36 @@ func load_state() -> void:
 	var f := ConfigFile.new()
 	f.load(save_path)
 	stones.clear()
-	for id in f.get_value("zodiac", "stones", campaign.get("start_stones", ["ox"])):
-		if not stones.has(str(id)):
-			stones.append(str(id))
+	for id in _array(f.get_value("zodiac", "stones", campaign.get("start_stones", ["ox"]))):
+		if stone_defs.is_empty() or stone_defs.has(str(id)):
+			if not stones.has(str(id)):
+				stones.append(str(id))
+	if stones.is_empty():
+		for id in campaign.get("start_stones", ["ox"]):
+			stones.append(str(id))  # corrupt or empty list: never lose the starting stone
 	cleared.clear()
-	for c in f.get_value("zodiac", "cleared", []):
-		cleared.append(int(c))
+	for c in _array(f.get_value("zodiac", "cleared", [])):
+		if not cleared.has(int(c)):
+			cleared.append(int(c))
 	story_seen = bool(f.get_value("zodiac", "story_seen", false))
 	intros_seen.clear()
-	for c in f.get_value("zodiac", "intros_seen", []):
-		intros_seen.append(int(c))
+	for c in _array(f.get_value("zodiac", "intros_seen", [])):
+		if not intros_seen.has(int(c)):
+			intros_seen.append(int(c))
+
+
+## A save value that should be an Array, or [] when it is corrupt.
+static func _array(v: Variant) -> Array:
+	return v if v is Array else []
 
 
 func save_state() -> void:
 	var f := ConfigFile.new()
-	f.load(save_path)
+	var err: Error = f.load(save_path)
+	if err != OK and err != ERR_FILE_NOT_FOUND:
+		# Never overwrite a save we could not read: that would wipe the Classic sections.
+		push_error("Zodiac: %s unreadable (%d); progress not saved" % [save_path, err])
+		return
 	f.set_value("zodiac", "version", SAVE_VERSION)
 	f.set_value("zodiac", "stones", stones)
 	f.set_value("zodiac", "cleared", cleared)
@@ -220,13 +236,19 @@ func difficulty() -> float:
 
 # --- Runtime -------------------------------------------------------------------
 
-func begin_run(chapter_id: int) -> void:
+## Returns a run token; only that token's end_run() ends the run, so a host replaced
+## mid-frame (reload, chapter switch) cannot switch the new run off.
+func begin_run(chapter_id: int) -> int:
+	_run_id += 1
 	active = true
 	chapter = chapter_id
 	effects.clear()
+	return _run_id
 
 
-func end_run() -> void:
+func end_run(token: int = -1) -> void:
+	if token >= 0 and token != _run_id:
+		return
 	active = false
 	chapter = 0
 	effects.clear()
@@ -265,6 +287,11 @@ func on_shuriken(star: Node) -> void:
 		star.set("damage", maxi(int(star.get("damage")), int(stone("dragon").get("star_damage", 2))))
 		star.set_meta(&"burning", true)
 		(star as CanvasItem).modulate = Color(1.0, 0.45, 0.15)
+
+
+## CombatController dash: Rabbit dashes faster.
+func dash_mult() -> float:
+	return float(stone("rabbit").get("dash_mult", 1.5)) if effect("rabbit") else 1.0
 
 
 ## CombatController (via PowerController.bonus_damage): Ox adds blade damage.

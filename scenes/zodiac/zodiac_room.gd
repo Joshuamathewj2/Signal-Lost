@@ -14,6 +14,7 @@ signal wave_spawned(index: int, count: int)
 var waves: Array = []
 var next_wave: int = 0
 var _room_t: float = 0.0
+var _wave_queued: bool = false
 
 
 ## One generic scene serves every Zodiac room: the chapter JSON comes from the host
@@ -32,6 +33,8 @@ func _spawn_room_enemies() -> void:
 		if e is Dictionary:
 			_spawn_one(e as Dictionary)
 	waves = room_data.get("waves", [])
+	# Wave timers stop while the game is paused.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 
 func _spawn_one(info: Dictionary) -> Node2D:
@@ -83,20 +86,40 @@ func _process(delta: float) -> void:
 
 
 func _on_enemy_down(inst: Node) -> void:
-	if _downed.has(inst):
+	if _downed.has(inst) or _tearing_down():
 		return
 	_downed[inst] = true
 	_alive -= 1
 	if next_wave < waves.size() and _alive <= int((waves[next_wave] as Dictionary).get("when_alive", 0)):
-		spawn_next_wave.call_deferred()
+		# One wave per trigger, even when several villains fall in the same frame.
+		if not _wave_queued:
+			_wave_queued = true
+			spawn_next_wave.call_deferred()
 		return
 	if _alive <= 0 and next_wave >= waves.size():
 		room_cleared.emit(room_id)
 
 
+## True while this room or an ancestor (the host, on quit / reload) is being freed:
+## villains leaving with it must not count as kills or clear the room.
+func _tearing_down() -> bool:
+	var n: Node = self
+	while n != null:
+		if n.is_queued_for_deletion():
+			return true
+		n = n.get_parent()
+	return not is_inside_tree()
+
+
+## Zodiac kills pay nothing into the Classic Echo economy (CONTRACTS §5).
+func _reward_kill(_inst: Node) -> void:
+	pass
+
+
 ## Public for tests.
 func spawn_next_wave() -> void:
-	if next_wave >= waves.size() or not is_inside_tree():
+	_wave_queued = false
+	if next_wave >= waves.size() or not is_inside_tree() or _tearing_down():
 		return
 	var w: Dictionary = waves[next_wave]
 	next_wave += 1
@@ -107,10 +130,10 @@ func spawn_next_wave() -> void:
 			if inst != null:
 				n += 1
 				ParticlesFactory.spawn_landing_dust(enemies, inst.global_position)
-				# Reinforcements arrive hunting.
-				var aw: Node = inst.get("awareness") as Node
-				if aw != null and aw.has_method("on_spotted"):
-					aw.call_deferred("on_spotted")
+				# Reinforcements arrive hunting where the hero is (unless a talisman hides them).
+				var hero: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
+				if hero != null and inst.has_method("alert_to") and not (Zodiac != null and Zodiac.hero_hidden()):
+					inst.call_deferred("alert_to", hero.global_position)
 	wave_spawned.emit(next_wave, n)
 	var host: Node = get_parent()
 	if host != null and host.has_method("_prompt") and n > 0:

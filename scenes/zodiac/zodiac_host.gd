@@ -24,23 +24,35 @@ const OUTRO_SCRIPT: Script = preload("res://scenes/zodiac/story/zodiac_card.gd")
 
 var flashes: int = 0
 var _hooked_charger: Node = null
+var _run_token: int = -1
+var _status_key: String = ""
+var _status_text: String = ""
 
 
 func _ready() -> void:
 	if Zodiac != null:
-		Zodiac.begin_run(chapter_id)
+		_run_token = Zodiac.begin_run(chapter_id)
 	TalismanController.carried_chi = -1.0
 	super._ready()
 
 
 func _exit_tree() -> void:
 	if Zodiac != null:
-		Zodiac.end_run()
+		Zodiac.end_run(_run_token)
 	super._exit_tree()
 
 
 func load_room(room_id: String, spawn_id: String = "default") -> void:
+	# The old room is only queued for deletion: retire its talismans now, so the new
+	# hero starts with the real Chi and its bar owns the "StoneBar" name.
+	var old_p: Node = _room_player(current_room) if current_room != null and is_instance_valid(current_room) else null
+	var old_tc: TalismanController = TalismanController.of(old_p)
+	if old_tc != null:
+		old_tc.retire()
 	super.load_room(room_id, spawn_id)
+	if current_room != null:
+		# Rooms pause with the tree; the host keeps running for fades and the outro.
+		current_room.process_mode = Node.PROCESS_MODE_PAUSABLE
 	if current_room == null:
 		return
 	var p: Node2D = _room_player(current_room)
@@ -66,10 +78,14 @@ func load_room(room_id: String, spawn_id: String = "default") -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	if _status_label != null:
-		var total: int = int(level_data.get("room_count", (level_data.get("rooms", {}) as Dictionary).size()))
-		var idx: int = int(((level_data.get("rooms", {}) as Dictionary).get(current_room_id, {}) as Dictionary).get("index", 1))
-		var sig: int = Zodiac.signal_percent() if Zodiac != null else 0
-		_status_label.text = "SIGNAL %d%%    ROOM %d / %d    %s" % [sig, idx, total, format_time(elapsed)]
+		var key: String = "%s|%d" % [current_room_id, int(elapsed)]
+		if key != _status_key:
+			_status_key = key
+			var total: int = int(level_data.get("room_count", (level_data.get("rooms", {}) as Dictionary).size()))
+			var idx: int = int(((level_data.get("rooms", {}) as Dictionary).get(current_room_id, {}) as Dictionary).get("index", 1))
+			var sig: int = Zodiac.signal_percent() if Zodiac != null else 0
+			_status_text = "SIGNAL %d%%    ROOM %d / %d    %s" % [sig, idx, total, format_time(elapsed)]
+		_status_label.text = _status_text
 
 
 static func flash_threshold() -> float:
@@ -102,21 +118,21 @@ func do_full_flash(origin: Vector2) -> void:
 		if seal != null and seal.has_method("unseal"):
 			# Weak refs: the room (and these nodes) may be gone before the light arrives.
 			var seal_ref: WeakRef = weakref(seal)
-			get_tree().create_timer(origin.distance_to(seal.global_position) / LIGHT_SPEED).timeout.connect(func() -> void:
+			get_tree().create_timer(origin.distance_to(seal.global_position) / LIGHT_SPEED, false).timeout.connect(func() -> void:
 				var s2: Object = seal_ref.get_ref()
 				if s2 != null:
 					s2.call("unseal"))
 	var hidden: bool = Zodiac != null and Zodiac.hero_hidden()
-	if not hidden:
-		for e in get_tree().get_nodes_in_group(&"enemies"):
-			var n: Node2D = e as Node2D
-			if n == null or bool(n.get("is_dead")) or not n.has_method("_on_player_spotted"):
-				continue
-			var n_ref: WeakRef = weakref(n)
-			get_tree().create_timer(origin.distance_to(n.global_position) / LIGHT_SPEED).timeout.connect(func() -> void:
-				var n2: Object = n_ref.get_ref()
-				if n2 != null and not bool(n2.get("is_dead")):
-					n2.call("_on_player_spotted", origin))
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		var n: Node2D = e as Node2D
+		if n == null or bool(n.get("is_dead")) or not n.has_method("alert_to"):
+			continue
+		var n_ref: WeakRef = weakref(n)
+		get_tree().create_timer(origin.distance_to(n.global_position) / LIGHT_SPEED, false).timeout.connect(func() -> void:
+			var n2: Object = n_ref.get_ref()
+			# Checked when the light arrives: a Snake raised in time still hides you.
+			if n2 != null and not bool(n2.get("is_dead")) and not (Zodiac != null and Zodiac.hero_hidden()):
+				n2.call("alert_to", origin))
 	_screen_flash()
 	get_tree().call_group(&"camera_rig", &"add_trauma", 0.5)
 	_prompt("FULL FLASH - the whole room is lit" + ("" if hidden else ". Every shadow saw you."))
@@ -144,8 +160,7 @@ func _on_boss_defeated(_room_id: String) -> void:
 	completed = true
 	var info: Dictionary = Zodiac.chapter_info(chapter_id) if Zodiac != null else {}
 	_prompt(str(info.get("bearer", boss_title())) + " FALLS - THE MASK SHATTERS")
-	if Progression != null:
-		Progression.on_boss_defeated(boss_id(), boss_damage_taken)
+	_freeze_hero()
 	if Zodiac != null:
 		Zodiac.complete_chapter(chapter_id)
 	var stats: Dictionary = {
@@ -153,7 +168,7 @@ func _on_boss_defeated(_room_id: String) -> void:
 		"flashes": flashes, "zodiac": true,
 	}
 	chapter_completed.emit(stats)
-	get_tree().create_timer(3.0).timeout.connect(func() -> void:
+	get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
 		if not is_inside_tree():
 			return
 		var layer := CanvasLayer.new()
@@ -170,10 +185,48 @@ func _on_boss_defeated(_room_id: String) -> void:
 	)
 
 
+## Victory: the hero stops taking input, so nothing leaks to them behind the outro card.
+func _freeze_hero() -> void:
+	var p: Node = _room_player(current_room) if current_room != null else null
+	if p == null:
+		return
+	var motor: Node = p.get("motor") as Node
+	if motor != null:
+		motor.set("input_enabled", false)
+	for n in ["CombatController", "PulseCharger", "TalismanController", "PowerController"]:
+		var c: Node = p.get_node_or_null(n)
+		if c != null:
+			c.set_process_unhandled_input(false)
+			if n == "PulseCharger":
+				c.set_process(false)
+
+
+## Zodiac rooms break their seal (door count, +1 HP) but pay nothing into the Classic
+## meta layer (Echoes, awards): CONTRACTS §5.
+func _on_room_cleared(room_id: String) -> void:
+	if cleared_rooms.has(room_id):
+		return
+	cleared_rooms[room_id] = true
+	var r_info: Dictionary = (level_data.get("rooms", {}) as Dictionary).get(room_id, {})
+	if not bool(r_info.get("seal", false)):
+		return
+	var n: int = seal_count()
+	seal_broken.emit(room_id, n)
+	_prompt("ROOM CLEARED - %d / %d" % [n, seals_required()] if n < seals_required() else "THE WAY TO THE MASK IS OPEN")
+	get_tree().call_group(&"camera_rig", &"add_trauma", 0.3)
+	if AudioManager != null:
+		AudioManager.play_sfx(&"terminal_restore")
+	var p: Node = _room_player(current_room) if current_room != null else null
+	var hc: HealthComponent = p.get_node_or_null("HealthComponent") as HealthComponent if p != null else null
+	if hc != null:
+		hc.heal(1)
+
+
 ## A white ring that fills while Pulse is held past a full charge: the Full Flash tier.
 class _FlashCharge extends Node2D:
 	var _charger: Node = null
 	var _t: float = 0.0
+	var _was_drawn: bool = false
 
 	func _ready() -> void:
 		var mat := CanvasItemMaterial.new()
@@ -185,14 +238,26 @@ class _FlashCharge extends Node2D:
 
 	func _process(delta: float) -> void:
 		_t += delta
-		queue_redraw()
+		var charging: bool = _charger != null and bool(_charger.get("is_charging"))
+		if charging or _was_drawn:
+			queue_redraw()
+		_was_drawn = charging
+
+	## The Full Flash rides on a Scream: no ring if the battery or cooldown can't pay for one.
+	func _scream_ready() -> bool:
+		var battery: Node = get_parent().get_node_or_null("Battery")
+		var energy: float = float(battery.get("energy")) if battery != null else 100.0
+		var cds: Dictionary = _charger.get("cooldowns") as Dictionary
+		return PulseCharger.get_affordable_tier(2, energy) == 2 and float(cds.get(2, 0.0)) <= 0.0
 
 	func _draw() -> void:
 		if _charger == null or not bool(_charger.get("is_charging")):
 			return
+		if GameConfig == null or GameConfig.data == null:
+			return
 		var full: float = GameConfig.data.charge_full_time
 		var ct: float = float(_charger.get("charge_time"))
-		if ct < full:
+		if ct < full or not _scream_ready():
 			return
 		var k: float = clampf((ct - full) / ZodiacHost.FLASH_EXTRA, 0.0, 1.0)
 		var r: float = 30.0

@@ -29,8 +29,12 @@ signals connected twice or never disconnected, state that leaks between rooms or
 `godot --headless --path . res://tests/live/test_zodiac_slice.tscn`, say so.
 Commit only that file + `docs/COORD/AGY.md` (status), push, and stop. T1 judges the trial before unlocking more.
 
-### Unlocked later by T1 (listed so you can see what's coming; don't start them yet)
-1. `tools/agy/sprite_post/`: Python/Pillow CLI: magenta `#FF00FF` chroma-key with edge despill, auto-crop, split a
+### TRIAL RESULT (T1, 2026-12-02): passed. Your review was excellent and is merged; T1 fixed the findings.
+**Task 1 is now unlocked.** Rebase first: `git fetch && git rebase origin/feature/zodiac-shadows`.
+Tasks 2 and 3 stay locked until T1 reviews task 1.
+
+### Task list
+1. **(UNLOCKED)** `tools/agy/sprite_post/`: Python/Pillow CLI: magenta `#FF00FF` chroma-key with edge despill, auto-crop, split a
    single-row sheet into frames, normalise frame size + feet baseline, pack an atlas PNG + a manifest JSON in the schema of
    `data/manifests/speedster.json`. Include README + a self-test on a synthetic image (`python tools/agy/sprite_post/selftest.py`).
 2. `agy/docs/TESTING_draft.md`: manual regression checklist covering Classic Campaign, Chapter II, Chapter III, controls,

@@ -34,7 +34,7 @@ var chi_max: float = 100.0
 var selected: String = ""
 ## stone id -> seconds of power left
 var active_left: Dictionary = {}
-## stone id -> engine time (s) when usable again
+## stone id -> game time (s, _clock) when usable again
 var ready_at: Dictionary = {}
 ## Horse uses left in this room (a room change spawns a new hero = new controller).
 var horse_charges: int = 2
@@ -42,7 +42,16 @@ var horse_charges: int = 2
 var force_owned: bool = false
 
 var _regen_wait: float = 0.0
-var _saved_stats: Dictionary = {}
+## Game-time clock for cooldowns: stops while the tree is paused.
+var _clock: float = 0.0
+## FighterStats as they were before any stone touched them (see _apply_stat_mods).
+var _base_stats: Dictionary = {}
+var _base_sprite_scale: Variant = null
+var _beam_ready_at: float = 0.0
+var _retired: bool = false
+const STAT_KEYS: PackedStringArray = ["gravity", "max_fall_speed", "run_speed", "dash_speed", "jump_velocity"]
+const BEAM_COOLDOWN: float = 0.35
+const OFFENSIVE: PackedStringArray = ["dragon", "pig", "ox"]
 var _aura: TalismanFx.Aura = null
 var _thermal: TalismanFx.Thermal = null
 var _spirit: TalismanFx.Spirit = null
@@ -87,12 +96,27 @@ func _attach_bar() -> void:
 
 
 func _exit_tree() -> void:
+	retire()
+
+
+## Ends every running stone, hands Chi to the next hero and frees the stone bar NOW.
+## ZodiacHost calls it before swapping rooms (the old room is only queued for deletion).
+func retire() -> void:
+	if _retired:
+		return
+	_retired = true
 	carried_chi = chi
 	for id in active_left.keys():
 		_stop(String(id))
 	active_left.clear()
 	if _bar != null and is_instance_valid(_bar):
+		if _bar.get_parent() != null:
+			_bar.get_parent().remove_child(_bar)
 		_bar.queue_free()
+	_bar = null
+	set_process(false)
+	set_physics_process(false)
+	set_process_unhandled_input(false)
 
 
 func owned() -> Array[String]:
@@ -118,7 +142,7 @@ func cooldown_left(id: String) -> float:
 
 
 func _now() -> float:
-	return float(Time.get_ticks_msec()) / 1000.0
+	return _clock
 
 
 func _alive() -> bool:
@@ -128,8 +152,12 @@ func _alive() -> bool:
 # --- Input ---------------------------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _alive():
+	if not _alive() or _retired:
 		return
+	# Monkey: any strike (blade, star, offensive stone) breaks the disguise.
+	if is_active("monkey") and (event.is_action_pressed(&"attack") or event.is_action_pressed(&"attack_heavy") or event.is_action_pressed(&"ability_secondary")):
+		end("monkey")
+		_prompt("THE DISGUISE BREAKS")
 	for action in KEY_ACTIONS:
 		if event.is_action_pressed(action):
 			var id: String = stone_for_key(String(KEY_ACTIONS[action]))
@@ -149,10 +177,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## The stone on a number key, owned or not (an unowned one is denied with feedback).
 func stone_for_key(key: String) -> String:
-	for id in owned():
-		if str(spec(id).get("key", "")) == key:
-			return id
+	var order: Array = Zodiac.stone_order if Zodiac != null else []
+	for id in order:
+		if str(spec(String(id)).get("key", "")) == key:
+			return String(id)
 	return ""
 
 
@@ -198,6 +228,8 @@ func activate(id: String) -> bool:
 		if AudioManager != null:
 			AudioManager.play_sfx(&"pulse_fail")
 		return false
+	if OFFENSIVE.has(id) and is_active("monkey"):
+		end("monkey")
 	chi -= float(s.get("chi", 30))
 	_regen_wait = float(Zodiac.stone_cfg.get("chi_regen_delay", 2.0)) if Zodiac != null else 2.0
 	chi_changed.emit(chi, chi_max)
@@ -220,6 +252,12 @@ func end(id: String) -> void:
 
 
 func _process(delta: float) -> void:
+	_clock += delta
+	# A fallen hero keeps no powers (Sheep must never hand the corpse its input back).
+	if not _alive() and not active_left.is_empty():
+		for dead_id in active_left.keys():
+			end(String(dead_id))
+		return
 	for id in active_left.keys():
 		var left: float = float(active_left[id]) - delta
 		if left <= 0.0:
@@ -240,14 +278,11 @@ func _process(delta: float) -> void:
 			var hc: HealthComponent = player.get_node_or_null("HealthComponent") as HealthComponent
 			if hc != null:
 				hc.heal(int(spec("horse").get("heal_per_tick", 1)))
-	# Monkey: striking breaks the disguise.
-	if is_active("monkey") and (Input.is_action_just_pressed(&"attack") or Input.is_action_just_pressed(&"attack_heavy")):
-		end("monkey")
-		_prompt("THE DISGUISE BREAKS")
 
 
 func _physics_process(_delta: float) -> void:
-	if not is_active("rooster") or player == null:
+	# Rooster lifts the hero, never a body left behind by Sheep.
+	if not is_active("rooster") or player == null or is_active("sheep") or not _alive():
 		return
 	# Levitation: Jump rises, Sneak sinks, otherwise drift to a hover.
 	var r: Dictionary = spec("rooster")
@@ -270,42 +305,47 @@ func _stats() -> FighterStats:
 	return f.stats if f != null else null
 
 
-func _save_stat(key: String) -> void:
+## Recomputes every movement stat from the untouched base and the stones running now,
+## so overlapping stones (Rabbit + Monkey, Rooster + Rabbit) never clobber each other.
+func _apply_stat_mods() -> void:
 	var st: FighterStats = _stats()
-	if st != null and not _saved_stats.has(key):
-		_saved_stats[key] = st.get(key)
-
-
-func _restore_stats(keys: Array) -> void:
-	var st: FighterStats = _stats()
-	for k in keys:
-		if _saved_stats.has(k):
-			if st != null:
-				st.set(k, _saved_stats[k])
-			_saved_stats.erase(k)
+	if st == null:
+		return
+	if _base_stats.is_empty():
+		for k in STAT_KEYS:
+			_base_stats[k] = st.get(k)
+	var v: Dictionary = _base_stats.duplicate()
+	if is_active("rooster"):
+		var r: Dictionary = spec("rooster")
+		v["gravity"] = float(v["gravity"]) * float(r.get("gravity_mult", 0.06))
+		v["max_fall_speed"] = float(r.get("max_fall", 60.0))
+	if is_active("rabbit"):
+		v["run_speed"] = float(v["run_speed"]) * float(spec("rabbit").get("speed_mult", 1.8))
+	if is_active("monkey"):
+		var m: Dictionary = spec("monkey")
+		v["run_speed"] = float(v["run_speed"]) * float(m.get("speed_mult", 1.4))
+		v["jump_velocity"] = float(v["jump_velocity"]) * float(m.get("jump_mult", 1.35))
+	for k in STAT_KEYS:
+		st.set(k, v[k])
+	var spr: Node2D = TalismanFx.hero_sprite(player)
+	if spr != null:
+		if _base_sprite_scale == null:
+			_base_sprite_scale = spr.scale
+		spr.scale = (_base_sprite_scale as Vector2) * (0.65 if is_active("monkey") else 1.0)
 
 
 func _start(id: String) -> void:
 	var s: Dictionary = spec(id)
-	var st: FighterStats = _stats()
 	match id:
 		"ox":
 			_prompt("OX - STRENGTH: stars pierce, blades bite deeper")
 		"rooster":
-			if st != null:
-				_save_stat("gravity")
-				_save_stat("max_fall_speed")
-				st.gravity *= float(s.get("gravity_mult", 0.06))
-				st.max_fall_speed = float(s.get("max_fall", 60.0))
+			_apply_stat_mods()
 			player.velocity.y = minf(player.velocity.y, -120.0)
 		"snake":
 			_prompt("SNAKE - INVISIBLE: light shows the world, never you")
 		"rabbit":
-			if st != null:
-				_save_stat("run_speed")
-				_save_stat("dash_speed")
-				st.run_speed *= float(s.get("speed_mult", 1.8))
-				st.dash_speed *= 1.5
+			_apply_stat_mods()  # dash: CombatController reads Zodiac.dash_mult()
 		"sheep":
 			_spirit = TalismanFx.Spirit.new()
 			_spirit.controller = self
@@ -316,7 +356,6 @@ func _start(id: String) -> void:
 			_prompt("SHEEP - YOUR SPIRIT WALKS. Pulse to light the way silently. Your body is defenceless.")
 		"rat":
 			_guardian = TalismanFx.Guardian.new()
-			_guardian.set("hp", int(s.get("ally_hp", 6)))
 			_guardian.set("damage", int(s.get("ally_damage", 1)))
 			_guardian.global_position = player.global_position + Vector2(float(_facing()) * 28.0, -20.0)
 			player.get_parent().add_child(_guardian)
@@ -328,22 +367,12 @@ func _start(id: String) -> void:
 			player.get_parent().add_child(_thermal)
 			_prompt("PIG - THERMAL: press again for the eye-beam")
 		"dog":
-			var hc: HealthComponent = player.get_node_or_null("HealthComponent") as HealthComponent
-			if hc != null:
-				hc.start_invulnerability(float(s.get("duration", 4.0)))
+			pass  # Player.intercept_hit turns every blow aside while Zodiac.effect("dog")
 		"horse":
 			horse_charges -= 1
 			_heal_tick = 0.0
 		"monkey":
-			if st != null:
-				_save_stat("run_speed")
-				_save_stat("jump_velocity")
-				st.run_speed *= float(s.get("speed_mult", 1.4))
-				st.jump_velocity *= float(s.get("jump_mult", 1.35))
-			var spr: Node2D = TalismanFx.hero_sprite(player)
-			if spr != null:
-				_saved_stats["_sprite_scale"] = spr.scale
-				spr.scale *= 0.65
+			_apply_stat_mods()
 			_prompt("MONKEY - A SHADOW AMONG SHADOWS. Strike and they will know you.")
 		"tiger":
 			_tiger_pacify()
@@ -353,16 +382,8 @@ func _stop(id: String) -> void:
 	if Zodiac != null:
 		Zodiac.set_effect(id, false)
 	match id:
-		"rooster":
-			_restore_stats(["gravity", "max_fall_speed"])
-		"rabbit":
-			_restore_stats(["run_speed", "dash_speed"])
-		"monkey":
-			_restore_stats(["run_speed", "jump_velocity"])
-			var spr: Node2D = TalismanFx.hero_sprite(player)
-			if spr != null and _saved_stats.has("_sprite_scale"):
-				spr.scale = _saved_stats["_sprite_scale"]
-			_saved_stats.erase("_sprite_scale")
+		"rooster", "rabbit", "monkey":
+			_apply_stat_mods()
 		"sheep":
 			if _spirit != null and is_instance_valid(_spirit):
 				_spirit.queue_free()
@@ -396,11 +417,19 @@ func _prompt(text: String) -> void:
 func _set_hero_frozen(frozen: bool) -> void:
 	if player == null:
 		return
+	if not frozen and not _alive():
+		return  # the dead keep their stillness; respawn builds a fresh hero
 	var motor: Node = player.get("motor") as Node
 	if motor != null:
 		motor.set("input_enabled", not frozen)
+	var combat: Node = player.get_node_or_null("CombatController")
+	if combat != null:
+		combat.set_process_unhandled_input(not frozen)
 	var charger: Node = player.get_node_or_null("PulseCharger")
 	if charger != null:
+		if frozen:
+			charger.set("is_charging", false)
+			charger.set("charge_time", 0.0)
 		charger.set_process(not frozen)
 	var rig: Node = get_tree().get_first_node_in_group(&"camera_rig") if is_inside_tree() else null
 	if rig != null:
@@ -427,21 +456,37 @@ func _dragon_burst() -> void:
 	fx.global_position = origin
 	player.get_parent().add_child(fx)
 	TalismanFx.light_burst(self, origin, 2)
+	# Fire is light: every villain in its reach comes for you (unless hidden).
+	if not (Zodiac != null and Zodiac.hero_hidden()):
+		var reach: float = GameConfig.pulse_for_tier(2).reveal_radius if GameConfig.pulse_for_tier(2) != null else 700.0
+		for e in get_tree().get_nodes_in_group(&"enemies"):
+			var n2: Node2D = e as Node2D
+			if n2 != null and not bool(n2.get("is_dead")) and n2.has_method("alert_to") and n2.global_position.distance_to(origin) <= reach:
+				n2.call("alert_to", origin)
 	get_tree().call_group(&"camera_rig", &"add_trauma", 0.4)
 	_prompt("DRAGON - FIRE IS LIGHT: they all saw that")
 
 
 ## Pig: a short heat beam from the eyes along the facing line.
 func _pig_beam() -> bool:
+	if player == null or _now() < _beam_ready_at:
+		return false
 	if chi < PIG_BEAM_CHI:
 		_prompt("PIG - NOT ENOUGH CHI FOR THE BEAM")
 		return false
 	chi -= PIG_BEAM_CHI
+	_beam_ready_at = _now() + BEAM_COOLDOWN
+	_regen_wait = float(Zodiac.stone_cfg.get("chi_regen_delay", 2.0)) if Zodiac != null else 2.0
 	chi_changed.emit(chi, chi_max)
 	var s: Dictionary = spec("pig")
 	var dir: float = float(_facing())
 	var from: Vector2 = player.global_position + Vector2(dir * 8.0, -18.0)
 	var length: float = float(s.get("beam_range", 260.0))
+	# Walls stop the heat.
+	var q := PhysicsRayQueryParameters2D.create(from, from + Vector2(dir * length, 0.0), 1)
+	var hit: Dictionary = player.get_world_2d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		length = absf((hit["position"] as Vector2).x - from.x)
 	for e in get_tree().get_nodes_in_group(&"enemies"):
 		var n: Node2D = e as Node2D
 		if n == null or bool(n.get("is_dead")):

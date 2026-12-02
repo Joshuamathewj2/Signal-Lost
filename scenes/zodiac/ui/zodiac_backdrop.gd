@@ -20,6 +20,17 @@ var _glitch_y: float = -1.0
 var _glitch_left: float = 0.0
 var _reduced: bool = false
 
+static var _scan_tex: ImageTexture = null
+
+
+static func _scanlines() -> ImageTexture:
+	if _scan_tex == null:
+		var img := Image.create(1, 4, false, Image.FORMAT_RGBA8)
+		img.fill(Color(0, 0, 0, 0))
+		img.set_pixel(0, 0, Color(0, 0, 0, 0.12))
+		_scan_tex = ImageTexture.create_from_image(img)
+	return _scan_tex
+
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -64,15 +75,8 @@ func _draw() -> void:
 			var off: float = randf_range(-30.0, 30.0)
 			draw_rect(Rect2(off, gy + float(i) * 3.0, s.x, 1.5), Color(1, 1, 1, a))
 		draw_rect(Rect2(0, gy - 2.0, s.x, 2.0), Color(tint, a * 2.0))
-	# Fine scanlines + vignette.
-	var y2: float = 0.0
-	while y2 < s.y:
-		draw_rect(Rect2(0, y2, s.x, 1.0), Color(0, 0, 0, 0.12))
-		y2 += 4.0
-	for i in range(8):
-		var k: float = float(i) / 8.0
-		draw_rect(Rect2(0, 0, s.x, s.y), Color(0, 0, 0, 0.0), false, 1.0)
-		draw_rect(Rect2(-k * 10.0, -k * 10.0, s.x + k * 20.0, s.y + k * 20.0), Color(0, 0, 0, 0.0))
+	# Fine scanlines: one tiled 1x4 texture instead of hundreds of rects.
+	draw_texture_rect(_scanlines(), Rect2(Vector2.ZERO, s), true)
 	draw_rect(Rect2(0, 0, s.x, 70.0), Color(0, 0, 0, 0.35))
 	draw_rect(Rect2(0, s.y - 70.0, s.x, 70.0), Color(0, 0, 0, 0.35))
 

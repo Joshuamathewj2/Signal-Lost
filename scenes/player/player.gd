@@ -145,6 +145,9 @@ func die(cause: StringName) -> void:
 	)
 
 func intercept_hit(hostile_hitbox: Area2D) -> bool:
+	# Zodiac Shadows: the Dog talisman (immortality) turns every blow aside.
+	if Zodiac != null and Zodiac.effect("dog"):
+		return true
 	if powers != null and powers.intercept_hit(hostile_hitbox):
 		return true
 	if combat != null:

@@ -39,6 +39,7 @@ class Aura extends Node2D:
 	var controller: Node = null
 	var _t: float = 0.0
 	var _ghosted: bool = false
+	var _drawn: bool = false
 
 	func _ready() -> void:
 		material = TalismanFx.unshaded()
@@ -47,16 +48,21 @@ class Aura extends Node2D:
 
 	func _process(delta: float) -> void:
 		_t += delta
-		var hidden_now: bool = controller != null and (controller.is_active("snake") or controller.is_active("monkey"))
-		# The inner sprite's self_modulate: the Visual's own modulate is reset by hurt flashes.
+		var ok: bool = controller != null and is_instance_valid(controller)
+		var hidden_now: bool = ok and (controller.is_active("snake") or controller.is_active("monkey"))
+		# The inner sprite's self_modulate: the Visual's own modulate is reset by hurt flashes
+		# and faded by the death animation (which we leave alone).
 		var spr: CanvasItem = TalismanFx.hero_sprite(get_parent())
 		if spr != null and (hidden_now or _ghosted):
 			spr.self_modulate.a = 0.3 + 0.08 * sin(_t * 5.0) if hidden_now else 1.0
 		_ghosted = hidden_now
-		queue_redraw()
+		var any: bool = ok and not (controller.active_left as Dictionary).is_empty()
+		if any or _drawn:
+			queue_redraw()
+		_drawn = any
 
 	func _draw() -> void:
-		if controller == null:
+		if controller == null or not is_instance_valid(controller):
 			return
 		var i: int = 0
 		for id in controller.active_left.keys():
@@ -71,6 +77,7 @@ class Aura extends Node2D:
 
 ## Pig: heat silhouettes of every villain nearby, through any darkness.
 class Thermal extends Node2D:
+	const HEAT: Array[Color] = [Color(0.9, 0.1, 0.05, 0.25), Color(1.0, 0.45, 0.05, 0.35), Color(1.0, 0.9, 0.3, 0.55)]
 	var _t: float = 0.0
 
 	func _ready() -> void:
@@ -94,7 +101,7 @@ class Thermal extends Node2D:
 			var flick: float = 0.8 + 0.2 * sin(_t * 9.0 + p.x)
 			for k in range(3):
 				var w: float = (10.0 + tall * 0.18) * (1.0 - 0.28 * float(k))
-				var col: Color = [Color(0.9, 0.1, 0.05, 0.25), Color(1.0, 0.45, 0.05, 0.35), Color(1.0, 0.9, 0.3, 0.55)][k]
+				var col: Color = HEAT[k]
 				col.a *= flick
 				draw_circle(p + Vector2(0, -tall * 0.25), w, col)
 				draw_circle(p + Vector2(0, tall * 0.2), w * 0.85, col)
@@ -122,7 +129,7 @@ class Spirit extends Node2D:
 		if Input.is_action_pressed(&"sneak"):
 			v.y += 1.0
 		global_position += v.normalized() * speed * delta if v != Vector2.ZERO else Vector2.ZERO
-		var hero: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
+		var hero: Node2D = controller.get("player") as Node2D if controller != null and is_instance_valid(controller) else null
 		if hero != null and global_position.distance_to(hero.global_position) > LEASH:
 			global_position = hero.global_position + (global_position - hero.global_position).limit_length(LEASH)
 		if Input.is_action_just_pressed(&"pulse") and _pulse_cd <= 0.0 and controller != null:
@@ -138,10 +145,12 @@ class Spirit extends Node2D:
 		draw_arc(Vector2(0, bob), 18.0 + sin(_t * 5.0) * 2.0, 0.0, TAU, 24, Color(col, 0.3), 1.0)
 
 
-## Rat: a temple guardian brought to life. Walks to the nearest villain and strikes.
+## Rat: a temple guardian brought to life for the stone's duration. Walks to the nearest
+## villain and strikes; villains ignore it (it is stone: it cannot be hurt).
 class Guardian extends CharacterBody2D:
-	var hp: int = 6
 	var damage: int = 1
+	var _scan: float = 0.0
+	var _target: Node2D = null
 	var _cd: float = 0.0
 	var _t: float = 0.0
 	var _dying: float = -1.0
@@ -172,16 +181,22 @@ class Guardian extends CharacterBody2D:
 			queue_redraw()
 			return
 		velocity.y = minf(velocity.y + 1800.0 * delta, 900.0)
-		var target: Node2D = null
-		var best: float = 420.0
-		for e in get_tree().get_nodes_in_group(&"enemies"):
-			var n: Node2D = e as Node2D
-			if n == null or bool(n.get("is_dead")):
-				continue
-			var d: float = n.global_position.distance_to(global_position)
-			if d < best:
-				best = d
-				target = n
+		# Re-pick a target 5 times a second, not every physics tick.
+		_scan -= delta
+		if _scan <= 0.0 or _target == null or not is_instance_valid(_target) or bool(_target.get("is_dead")):
+			_scan = 0.2
+			_target = null
+			var near: float = 420.0
+			for e in get_tree().get_nodes_in_group(&"enemies"):
+				var n: Node2D = e as Node2D
+				if n == null or bool(n.get("is_dead")):
+					continue
+				var d0: float = n.global_position.distance_to(global_position)
+				if d0 < near:
+					near = d0
+					_target = n
+		var target: Node2D = _target if _target != null and is_instance_valid(_target) else null
+		var best: float = target.global_position.distance_to(global_position) if target != null else 9999.0
 		_cd = maxf(0.0, _cd - delta)
 		velocity.x = 0.0
 		if target != null:

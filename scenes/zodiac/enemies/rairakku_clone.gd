@@ -9,5 +9,10 @@ extends EnemyBase
 func _ready() -> void:
 	super._ready()
 	add_to_group(&"rairakku_clones")
-	if awareness != null and awareness.has_method("on_spotted"):
-		awareness.call_deferred("on_spotted")
+	_hunt.call_deferred()
+
+
+func _hunt() -> void:
+	var hero: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D if is_inside_tree() else null
+	if hero != null and not (Zodiac != null and Zodiac.hero_hidden()):
+		alert_to(hero.global_position)

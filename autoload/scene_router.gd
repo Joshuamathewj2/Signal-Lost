@@ -109,9 +109,9 @@ func load_playground(room_id: String = "room_01_hub", level_json_path: String = 
 
 ## Zodiac Shadows: runs chapter `chapter_id` (data/zodiac/chapters/chNN.json) in a
 ## ZodiacHost, the PlaygroundHost subclass that adds talismans and the Full Flash.
-func load_zodiac(chapter_id: int) -> void:
+func load_zodiac(chapter_id: int) -> bool:
 	if is_transitioning or Zodiac == null or not Zodiac.is_chapter_built(chapter_id):
-		return
+		return false
 	var props: Dictionary = {"chapter_id": chapter_id, "level_json_path": Zodiac.chapter_json(chapter_id), "initial_room": ""}
 	var f_rect: ColorRect = _ensure_fade_rect()
 	if f_rect != null:
@@ -127,10 +127,15 @@ func load_zodiac(chapter_id: int) -> void:
 		)
 	else:
 		_spawn_scene_instant(ZODIAC_HOST_SCENE, props)
+	return true
 
 
 ## Back to the main menu with the Zodiac campaign map open (after a chapter's outro).
 func show_zodiac_map() -> void:
+	var pm: Node = get_tree().root.get_node_or_null("Main/Menus/PauseMenu")
+	if pm != null and pm.has_method("resume"):
+		pm.call("resume")
+	get_tree().paused = false
 	return_to_main_menu()
 	await get_tree().process_frame
 	var menu: Node = get_tree().get_first_node_in_group(&"main_menu")

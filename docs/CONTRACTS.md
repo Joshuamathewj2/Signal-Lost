@@ -38,6 +38,11 @@ a Godot project with no `src/`, so the lane folders map onto the real layout (§
   `talisman_next` (C), `talisman_use` (X). Q / E / mouse wheel are taken (weapon swap / interact).
 * Hooks into existing code (T1 only): `VisionComponent` ignores a hidden hero; `Shuriken.pierce` + `Zodiac.on_shuriken`;
   `PowerController.bonus_damage` adds `Zodiac.melee_bonus()`; v4 powers are inert while `Zodiac.active`.
+* **Alerting villains:** `EnemyBase.alert_to(pos)` makes a villain fully aware and sends a calm one
+  (Patrol / Return / Search / Investigate) hurrying to `pos`. Reinforcement waves, shadow clones, the Full Flash
+  and Dragon fire use it. Use it for any "they know where you are" effect (Batkhan screech, etc.),
+  and skip it when `Zodiac.hero_hidden()`.
+* Cooldowns and talisman timers run on game time (they stop while paused). Zodiac rooms are `PROCESS_MODE_PAUSABLE`.
 * **Villain-side reactions to stones** (content lanes may read these, never write them):
   `Zodiac.effect("tiger")` → bosses take double damage (implement in your boss script, see `BossRairakku._on_boss_damaged`);
   `Zodiac.hero_hidden()` → your custom senses must ignore the hero too; Dragon / Full Flash call `_on_player_spotted(pos)`.
@@ -106,7 +111,9 @@ gauntlet room, reinforcements faster than comfort); hero limits: rise ≤ 2 tile
 `user://save.cfg` (tests: `user://save_tests.cfg`), section **`[zodiac]`**: `version` (1), `stones` (Array[String]),
 `cleared` (Array[int]), `story_seen` (bool), `intros_seen` (Array[int]). Written only by `Zodiac.save_state()`.
 Classic sections (`settings`, `progress`, `level_N`, `chapter_N`, `progression`, `awards`) are never written by
-Zodiac code (`ZodiacHost` never calls `SaveData.save_chapter_result`). Setting `reduced_flash` (bool) dims flashes/glitches.
+Zodiac code: `ZodiacHost` never calls `SaveData.save_chapter_result`, and Zodiac kills, rooms and bosses pay no
+Classic Echoes or awards (`ZodiacRoom._reward_kill`, `ZodiacHost._on_room_cleared` override the Classic payouts).
+A save that fails to parse is never overwritten. Setting `reduced_flash` (bool) dims flashes/glitches.
 
 ## 6. Assets and naming (T3 owns `assets/zodiac/`)
 
@@ -141,7 +148,8 @@ Groups: `zodiac_boss`, `rairakku_clones`, `talisman_seals`, `zodiac_map`, `zodia
 `boss`, `enemies`, `player`, `hud`, `camera_rig`, `sonar_system`, `chapter_host`, `main_menu`.
 Signals: `ZodiacHost.full_flash(origin)`, `ZodiacRoom.wave_spawned(index, count)`,
 `TalismanSeal.unsealed(id)/collected(id)`, `PlaygroundHost.chapter_completed(stats)` (stats has `"zodiac": true`).
-Router: `SceneRouter.load_zodiac(id)`, `SceneRouter.show_zodiac_map()`.
+Router: `SceneRouter.load_zodiac(id) -> bool` (false = refused: transitioning / not built), `SceneRouter.show_zodiac_map()`
+(resumes the pause menu if open). `Zodiac.begin_run(id) -> token`, `Zodiac.end_run(token)`.
 
 ## 9. Folder ownership
 

@@ -139,6 +139,25 @@
    "tell": "!"
   },
   {
+   "name": "blur_dash",
+   "type": "dash",
+   "range": 460,
+   "min_range": 0,
+   "max_dy": 64,
+   "telegraph": 0.3,
+   "active": 0.3,
+   "recovery": 0.6,
+   "cooldown": 2.4,
+   "weight": 0,
+   "damage": 1,
+   "poise": 40,
+   "knockback": 300,
+   "contact": 30,
+   "anim_telegraph": "windup",
+   "anim_strike": "dash",
+   "tell": "»"
+  },
+  {
    "name": "shadow_wave",
    "type": "ground_wave",
    "range": 380,

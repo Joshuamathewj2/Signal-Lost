@@ -106,29 +106,29 @@ ROOMS['zd1_r2_lanterns'] = {
 }
 
 # R3 BELL COURTYARD - the widest room, reinforcements on a timer: keep moving.
-r = Room(54, H)
+r = Room(48, H)                          # LevelRoot validator: width <= 48
 r.door_gap(-1)
 r.door_gap(1)
-r.fill(18, 15, 23, 17)                  # bell plinth
-r.plat(6, 11, 14)
-r.plat(13, 17, 12)
-r.plat(26, 31, 13)
-r.plat(34, 40, 11)
-r.plat(44, 49, 14)
+r.fill(17, 15, 21, 17)                  # bell plinth
+r.plat(5, 10, 14)
+r.plat(12, 16, 12)
+r.plat(24, 29, 13)
+r.plat(31, 36, 11)
+r.plat(39, 44, 14)
 r.write('zd1_r3_court.txt', 'Bell Courtyard', (2, 17))
 ROOMS['zd1_r3_court'] = {
-    "index": 3, "name": "Bell Courtyard", "grid_size": [54, H],
+    "index": 3, "name": "Bell Courtyard", "grid_size": [48, H],
     "intro": "BELL COURTYARD - more keep coming. Do not stand in your own light.",
-    "spawns": {"default": [2, 17], "from_hall": [2, 17], "from_mirrors": [51, 17]},
+    "spawns": {"default": [2, 17], "from_hall": [2, 17], "from_mirrors": [45, 17]},
     "doors": [door("to_hall", None, 0, FLOOR, "zd1_r2_lanterns", "from_court", "Lantern Hall"),
-              door("to_mirrors", None, 52, FLOOR, "zd1_r4_mirrors", "from_court", "Shrine of Mirrors")],
+              door("to_mirrors", None, 46, FLOOR, "zd1_r4_mirrors", "from_court", "Shrine of Mirrors")],
     "checkpoint": [2, 17], "seal": True,
-    "enemies": [e("shadowkhan", 15, 11), e("shadowkhan", 21, 14), e("shadowkhan", 29, 12),
-                e("shadowkhan_elite", 37, 10), e("shadowkhan", 46, 17)],
+    "enemies": [e("shadowkhan", 14, 11), e("shadowkhan", 19, 14), e("shadowkhan", 27, 12),
+                e("shadowkhan_elite", 34, 10), e("shadowkhan", 41, 17)],
     "waves": [{"when_alive": 2, "at": 22,
-               "enemies": [e("shadowkhan", 50, 17), e("shadowkhan", 47, 13), e("shadowkhan", 4, 17)]},
+               "enemies": [e("shadowkhan", 44, 17), e("shadowkhan", 42, 13), e("shadowkhan", 4, 17)]},
               {"when_alive": 1, "at": 50,
-               "enemies": [e("shadowkhan_elite", 25, 17), e("shadowkhan", 30, 12), e("shadowkhan", 9, 13)]}],
+               "enemies": [e("shadowkhan_elite", 23, 17), e("shadowkhan", 27, 12), e("shadowkhan", 8, 13)]}],
     "props": [],
 }
 

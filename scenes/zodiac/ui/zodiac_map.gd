@@ -138,14 +138,16 @@ func start_chapter(id: int) -> void:
 	if _busy:
 		return
 	var st: String = status(id)
-	if st == "locked" or st == "sealed":
+	if st == "locked" or st == "sealed" or (Zodiac != null and not Zodiac.is_chapter_built(id)):
 		if AudioManager != null:
 			AudioManager.play_sfx(&"pulse_fail")
 		return
 	_busy = true
 	var go: Callable = func() -> void:
-		if SceneRouter != null and SceneRouter.has_method("load_zodiac"):
-			SceneRouter.call("load_zodiac", id)
+		var started: bool = SceneRouter != null and SceneRouter.has_method("load_zodiac") and bool(SceneRouter.call("load_zodiac", id))
+		if not started:
+			_busy = false
+			_focus_selected.call_deferred()
 	if Zodiac != null and not Zodiac.intros_seen.has(id):
 		var card := ZodiacCard.new()
 		card.mode = "intro"

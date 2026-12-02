@@ -587,7 +587,7 @@ func _process_attack(delta: float) -> void:
 func _process_dash(delta: float) -> void:
 	dash_timer -= delta
 	if player != null and motor != null:
-		player.velocity.x = float(motor.facing) * DASH_SPEED
+		player.velocity.x = float(motor.facing) * DASH_SPEED * (Zodiac.dash_mult() if Zodiac != null else 1.0)
 	if dash_timer <= 0.0:
 		current_state = CombatState.IDLE
 		if motor != null:
@@ -830,7 +830,7 @@ func start_dash_slash() -> void:
 func _process_dash_slash(delta: float) -> void:
 	dash_timer -= delta
 	if player != null and motor != null:
-		player.velocity.x = float(motor.facing) * DASH_SPEED
+		player.velocity.x = float(motor.facing) * DASH_SPEED * (Zodiac.dash_mult() if Zodiac != null else 1.0)
 		player.move_and_slide()
 	if dash_timer <= 0.0:
 		if hitbox != null:

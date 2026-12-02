@@ -88,6 +88,10 @@ boss = {
         {'name': 'shadow_rush', 'type': 'dash', 'range': 300, 'min_range': 90, 'max_dy': 48, 'telegraph': 0.6,
          'active': 0.34, 'recovery': 0.7, 'cooldown': 3.0, 'weight': 2, 'damage': 2, 'poise': 55,
          'knockback': 380, 'contact': 34, 'anim_telegraph': 'windup', 'anim_strike': 'dash', 'tell': '!'},
+        # Forced-only (weight 0): EnemyBase's echo_sprint fires "blur_dash" at a loud pulse.
+        {'name': 'blur_dash', 'type': 'dash', 'range': 460, 'min_range': 0, 'max_dy': 64, 'telegraph': 0.3,
+         'active': 0.3, 'recovery': 0.6, 'cooldown': 2.4, 'weight': 0, 'damage': 1, 'poise': 40,
+         'knockback': 300, 'contact': 30, 'anim_telegraph': 'windup', 'anim_strike': 'dash', 'tell': '»'},
         {'name': 'shadow_wave', 'type': 'ground_wave', 'range': 380, 'min_range': 100, 'max_dy': 40,
          'telegraph': 0.8, 'active': 0.2, 'recovery': 0.8, 'cooldown': 3.6, 'weight': 2, 'damage': 1,
          'poise': 40, 'knockback': 280, 'wave_speed': 320, 'wave_range': 520, 'shake': 0.35,
@@ -101,7 +105,7 @@ clone.update({
     '_doc': 'RAIRAKKU SHADOW CLONE. Same look, 2 HP, no echo-sprint. Its eyes never catch the light.',
     'health': 2, 'poise': 30, 'echo_sprint': False, 'bar_y': -150,
 })
-clone['attacks'] = [a for a in copy.deepcopy(boss['attacks']) if a['name'] in ('claw_slam', 'rake')]
+clone['attacks'] = [a for a in copy.deepcopy(boss['attacks']) if a['name'] in ('claw_slam', 'rake')]  # no blur_dash
 for a in clone['attacks']:
     a.pop('chain', None)
     a['cooldown'] = a['cooldown'] + 0.8

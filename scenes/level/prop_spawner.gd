@@ -105,9 +105,15 @@ static func _make_zodiac_prop(kind: String, info: Dictionary, room_id: String) -
 	var path: String = "res://scenes/zodiac/props/%s.gd" % kind
 	if kind.is_empty() or not ResourceLoader.exists(path):
 		return null
-	var inst: Node2D = (load(path) as GDScript).new() as Node2D
-	if inst == null:
+	var scr: GDScript = load(path) as GDScript
+	if scr == null:
 		return null
+	var obj: Variant = scr.new()
+	if not (obj is Node2D):
+		if obj is Object and not (obj is RefCounted):
+			(obj as Object).free()
+		return null
+	var inst: Node2D = obj as Node2D
 	inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
 	if "room_id" in inst:
 		inst.set("room_id", room_id)

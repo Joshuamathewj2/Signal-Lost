@@ -30,6 +30,8 @@ var phase: int = 0
 var clones: Array[Node2D] = []
 var _eyes: Node2D = null
 var _echo_hit: bool = false
+## A split that had nowhere to land (airborne, cramped ledge) waits for solid floor.
+var _split_pending: bool = false
 
 
 func _ready() -> void:
@@ -60,17 +62,17 @@ func _on_boss_damaged(amount: int, _kb: Vector2) -> void:
 	if is_dead or health_component == null:
 		return
 	# Tiger (spiritual balance): the mask's shield cracks, every hit lands twice.
+	# (take_damage emits `died` itself right after this returns if health hit 0.)
 	if Zodiac != null and Zodiac.effect("tiger") and not _echo_hit and amount > 0:
 		_echo_hit = true
 		health_component.current_health = maxi(0, health_component.current_health - amount)
 		health_component.health_changed.emit(health_component.current_health, health_component.max_health)
-		if health_component.current_health <= 0:
-			health_component.died.emit(&"hit")
 		_echo_hit = false
 	if is_dead or not health_component.is_alive():
 		return
+	# Struck before he ever saw you (phase 0): the showpiece split happens now.
 	var frac: float = float(health_component.current_health) / float(maxi(health_component.max_health, 1))
-	if phase < SPLITS.size() and phase >= 1 and frac <= float(SPLITS[phase]["at"]):
+	if phase < SPLITS.size() and frac <= float(SPLITS[phase]["at"]):
 		_shadow_split()
 
 
@@ -78,6 +80,10 @@ func _on_boss_damaged(amount: int, _kb: Vector2) -> void:
 func _shadow_split() -> void:
 	if phase >= SPLITS.size() or not is_inside_tree():
 		return
+	if not is_on_floor():
+		_split_pending = true
+		return
+	_split_pending = false
 	var n: int = int(SPLITS[phase]["clones"])
 	phase += 1
 	phase_changed.emit(phase)
@@ -117,6 +123,12 @@ func _shadow_split() -> void:
 
 
 ## True when an x on our floor row is open air above solid ground.
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if _split_pending and not is_dead and is_on_floor():
+		_shadow_split()
+
+
 func _standable(x: float, feet: float) -> bool:
 	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var q := PhysicsPointQueryParameters2D.new()
@@ -125,6 +137,7 @@ func _standable(x: float, feet: float) -> bool:
 	if not space.intersect_point(q, 1).is_empty():
 		return false
 	q.position = Vector2(x, feet + 8.0)
+	q.collision_mask = 1 | 2  # one-way platforms count as floor
 	return not space.intersect_point(q, 1).is_empty()
 
 
@@ -152,6 +165,7 @@ func _on_died(cause: StringName) -> void:
 	for c in clones:
 		var hc: HealthComponent = c.get_node_or_null("HealthComponent") as HealthComponent
 		if hc != null and hc.is_alive():
+			hc.is_invulnerable = false
 			hc.take_damage(hc.current_health, Vector2.ZERO, &"master_fell")
 	clones.clear()
 	if _eyes != null:
