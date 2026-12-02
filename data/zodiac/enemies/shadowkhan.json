@@ -1,5 +1,5 @@
 {
- "manifest": "speedster",
+ "manifest": "zk_shadowkhan",
  "_doc": "SHADOWKHAN (Zodiac Ch I). Rairakku's shadow clones: speedster brain, 3 HP, no echo-sprint. Dangerous in packs.",
  "weight_class": "light",
  "health": 3,
@@ -55,8 +55,17 @@
   "hurt": [
    "hit"
   ],
+  "stun": [
+   "stagger"
+  ],
   "evade": [
    "slide"
+  ],
+  "dash": [
+   "dash"
+  ],
+  "die": [
+   "defeat"
   ]
  },
  "attacks": [
@@ -96,6 +105,5 @@
    "tell": "!"
   }
  ],
- "skin_tint": "#5b4a6e",
  "close_sense": 64.0
 }

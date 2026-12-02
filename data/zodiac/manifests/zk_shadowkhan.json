@@ -1,0 +1,461 @@
+{
+ "version": 1,
+ "unit": "zk_shadowkhan",
+ "atlas": "res://assets/zodiac/atlases/zk_shadowkhan.png",
+ "atlas_size": [
+  1811,
+  526
+ ],
+ "scale": 0.1521,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "SHADOWKHAN - Google Flow (Nano Banana 2.1) sheet, magenta key. Poses: idle idle2 run1 run2 run3 / ready knee flurry1 flurry2 slide / dash hit stagger kneel dissolve",
+ "sources": {
+  "zk_shadowkhan": "zk_shadowkhan.png"
+ },
+ "erased_regions": [],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:0",
+     "x": 2,
+     "y": 2,
+     "w": 175,
+     "h": 272,
+     "ox": 87,
+     "oy": 263,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      33,
+      3,
+      208,
+      275
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:1",
+     "x": 179,
+     "y": 2,
+     "w": 174,
+     "h": 272,
+     "ox": 86,
+     "oy": 263,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      327,
+      3,
+      501,
+      275
+     ]
+    }
+   ],
+   "durations": [
+    0.3333,
+    0.3333
+   ],
+   "loop": true,
+   "fps": 3,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 1
+   }
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:2",
+     "x": 355,
+     "y": 2,
+     "w": 231,
+     "h": 241,
+     "ox": 98,
+     "oy": 232,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      581,
+      27,
+      812,
+      268
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:3",
+     "x": 588,
+     "y": 2,
+     "w": 243,
+     "h": 238,
+     "ox": 23,
+     "oy": 228,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      838,
+      29,
+      1081,
+      267
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:4",
+     "x": 833,
+     "y": 2,
+     "w": 225,
+     "h": 241,
+     "ox": 109,
+     "oy": 231,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      1111,
+      28,
+      1336,
+      269
+     ]
+    }
+   ],
+   "durations": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "loop": true,
+   "fps": 10,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:2",
+     "x": 355,
+     "y": 2,
+     "w": 231,
+     "h": 241,
+     "ox": 98,
+     "oy": 232,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      581,
+      27,
+      812,
+      268
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:3",
+     "x": 588,
+     "y": 2,
+     "w": 243,
+     "h": 238,
+     "ox": 23,
+     "oy": 228,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      838,
+      29,
+      1081,
+      267
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:4",
+     "x": 833,
+     "y": 2,
+     "w": 225,
+     "h": 241,
+     "ox": 109,
+     "oy": 231,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      1111,
+      28,
+      1336,
+      269
+     ]
+    }
+   ],
+   "durations": [
+    0.1429,
+    0.1429,
+    0.1429
+   ],
+   "loop": true,
+   "fps": 7,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "ready": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:5",
+     "x": 1060,
+     "y": 2,
+     "w": 260,
+     "h": 215,
+     "ox": 129,
+     "oy": 203,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      24,
+      302,
+      284,
+      517
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "knee": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:6",
+     "x": 1322,
+     "y": 2,
+     "w": 193,
+     "h": 264,
+     "ox": 24,
+     "oy": 253,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      323,
+      252,
+      516,
+      516
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "flurry": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:7",
+     "x": 1517,
+     "y": 2,
+     "w": 290,
+     "h": 241,
+     "ox": 111,
+     "oy": 232,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      541,
+      276,
+      831,
+      517
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:8",
+     "x": 2,
+     "y": 276,
+     "w": 263,
+     "h": 224,
+     "ox": 114,
+     "oy": 215,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      798,
+      291,
+      1061,
+      515
+     ]
+    }
+   ],
+   "durations": [
+    0.1,
+    0.1
+   ],
+   "loop": false,
+   "fps": 10,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slide": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:9",
+     "x": 267,
+     "y": 276,
+     "w": 295,
+     "h": 189,
+     "ox": 145,
+     "oy": 180,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      1059,
+      319,
+      1354,
+      508
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "dash": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:10",
+     "x": 564,
+     "y": 276,
+     "w": 308,
+     "h": 222,
+     "ox": 85,
+     "oy": 213,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      6,
+      532,
+      314,
+      754
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:11",
+     "x": 874,
+     "y": 276,
+     "w": 213,
+     "h": 248,
+     "ox": 125,
+     "oy": 239,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      327,
+      509,
+      540,
+      757
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:12",
+     "x": 1089,
+     "y": 276,
+     "w": 168,
+     "h": 244,
+     "ox": 74,
+     "oy": 235,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      613,
+      514,
+      781,
+      758
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "zk_shadowkhan:13",
+     "x": 1259,
+     "y": 276,
+     "w": 212,
+     "h": 188,
+     "ox": 106,
+     "oy": 179,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      831,
+      566,
+      1043,
+      754
+     ]
+    },
+    {
+     "id": "zk_shadowkhan:14",
+     "x": 1473,
+     "y": 276,
+     "w": 241,
+     "h": 235,
+     "ox": 109,
+     "oy": 225,
+     "override": null,
+     "sheet": "zk_shadowkhan",
+     "src": [
+      1107,
+      520,
+      1348,
+      755
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

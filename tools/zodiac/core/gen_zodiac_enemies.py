@@ -43,8 +43,11 @@ sk = copy.deepcopy(speed)
 sk.update({
     '_doc': 'SHADOWKHAN (Zodiac Ch I). Rairakku\'s shadow clones: speedster brain, 3 HP, no echo-sprint. Dangerous in packs.',
     'health': 3, 'poise': 30, 'halo': False, 'echo_sprint': False, 'counter_dash': False,
-    'skin_tint': '#5b4a6e', 'close_sense': 64.0,
+    'close_sense': 64.0,
+    'manifest': 'zk_shadowkhan',  # Google Flow sheet (tools/zodiac/art/units.json)
 })
+sk['anim_map'] = {'attack': ['knee'], 'telegraph': ['ready'], 'hurt': ['hit'], 'stun': ['stagger'],
+                  'evade': ['slide'], 'dash': ['dash'], 'die': ['defeat']}
 sk['attacks'] = pick(speed['attacks'], ['knee', 'flurry'],
                      knee={'cooldown': 1.4}, flurry={'cooldown': 2.6, 'telegraph': 0.45})
 VILLAINS['shadowkhan'] = (sk, 'speedster')
