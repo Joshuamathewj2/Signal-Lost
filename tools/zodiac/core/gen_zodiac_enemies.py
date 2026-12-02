@@ -1,0 +1,196 @@
+"""Zodiac Shadows villains: data/enemies/<kind>.json derived from existing archetypes
+(reskin + retune, no duplicated behaviour code) and their 60-line scenes in
+scenes/zodiac/enemies/. Re-run after editing the tables below:
+    python tools/zodiac/core/gen_zodiac_enemies.py
+Mapping (docs/zodiac/ZODIAC_DESIGN.md §4): Shadowkhan <- speedster, elite <- blade,
+Rairakku + clones <- boss_listener art on the EnemyBase brain."""
+import copy
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ENEMIES = os.path.join(ROOT, 'data', 'enemies')
+ZODIAC_DATA = os.path.join(ROOT, 'data', 'zodiac', 'enemies')
+os.makedirs(ZODIAC_DATA, exist_ok=True)
+SCENES = os.path.join(ROOT, 'scenes', 'zodiac', 'enemies')
+os.makedirs(SCENES, exist_ok=True)
+
+
+def load(kind):
+    with open(os.path.join(ENEMIES, kind + '.json'), encoding='utf8') as f:
+        return json.load(f)
+
+
+def pick(attacks, names, **over):
+    out = []
+    for a in attacks:
+        if a['name'] in names:
+            a = copy.deepcopy(a)
+            a.update(over.get(a['name'], {}))
+            out.append(a)
+    return out
+
+
+speed = load('speedster')
+blade = load('blade')
+sumo = load('sumo')
+
+VILLAINS = {}
+
+# Plain Shadowkhan: fast, fragile, always in numbers. No echo-sprint or counter-dash:
+# Chapter I teaches stones and the Full Flash, the crowd is the threat.
+sk = copy.deepcopy(speed)
+sk.update({
+    '_doc': 'SHADOWKHAN (Zodiac Ch I). Rairakku\'s shadow clones: speedster brain, 3 HP, no echo-sprint. Dangerous in packs.',
+    'health': 3, 'poise': 30, 'halo': False, 'echo_sprint': False, 'counter_dash': False,
+    'skin_tint': '#5b4a6e', 'close_sense': 64.0,
+})
+sk['attacks'] = pick(speed['attacks'], ['knee', 'flurry'],
+                     knee={'cooldown': 1.4}, flurry={'cooldown': 2.6, 'telegraph': 0.45})
+VILLAINS['shadowkhan'] = (sk, 'speedster')
+
+# Shadowkhan blade-master: the pack leader. Blade brain, red halo (worth more echoes).
+el = copy.deepcopy(blade)
+el.update({
+    '_doc': 'SHADOWKHAN ELITE (Zodiac Ch I). Blade brain, 5 HP. Leads the packs; parries.',
+    'health': 5, 'halo': True, 'skin_tint': '#6c4c86',
+})
+el['attacks'] = pick(blade['attacks'], ['l_slash', 'r_slash', 'x_cut', 'knife_throw'])
+VILLAINS['shadowkhan_elite'] = (el, 'blade')
+
+# Rairakku: the crimson Oni, on the EnemyBase brain with the Last Listener's art
+# tinted crimson-violet until the Flow sheet exists. boss_rairakku.gd adds phases,
+# clones and the eye-glint tell.
+LISTENER_ANIMS = {
+    'idle': ['idle'], 'walk': ['walk'], 'run': ['walk', 'dash'], 'attack': ['slam'],
+    'telegraph': ['windup'], 'hurt': ['stagger'], 'stun': ['stagger'], 'die': ['defeat'],
+    'evade': ['dash'], 'dash': ['dash'],
+}
+loco = copy.deepcopy(sumo['locomotion'])
+loco.update({'run_speed': 128.0, 'sneak_speed': 60.0, 'ground_accel': 1100.0})
+boss = {
+    'manifest': 'boss_listener',
+    '_doc': 'RAIRAKKU (Zodiac Ch I boss). EnemyBase brain + boss_rairakku.gd (phases, shadow clones, eye glint). Echo-sprints to loud pulses: careless light is punished.',
+    'weight_class': 'heavy', 'health': 30, 'poise': 180, 'bar_y': -150, 'hyper_armor': False,
+    'echo_sprint': True, 'halo': False, 'skin_tint': '#d0506e', 'close_sense': 90.0,
+    'hears': [0, 2, 3, 7], 'locomotion': loco,
+    'jump': {'can_jump': True, 'jump_height': 80.0, 'cooldown': 0.8, 'max_gap': 96.0},
+    'dash': {'speed': 620.0, 'time': 0.32, 'cooldown': 1.6, 'telegraph': 0.0},
+    'nav': {'stuck_time': 1.6, 'launch_distance': 40.0, 'home_teleport': True},
+    'anim_map': LISTENER_ANIMS,
+    'attacks': [
+        {'name': 'claw_slam', 'type': 'shockwave', 'range': 70, 'reach': 66, 'telegraph': 0.6, 'active': 0.2,
+         'recovery': 0.7, 'cooldown': 1.8, 'weight': 3, 'damage': 1, 'poise': 50, 'knockback': 320, 'radius': 96,
+         'shake': 0.45, 'fx': 'dust', 'fx_y': 12, 'anim_telegraph': 'windup', 'anim_strike': 'slam'},
+        {'name': 'rake', 'type': 'lunge', 'range': 64, 'reach': 62, 'telegraph': 0.45, 'active': 0.14,
+         'recovery': 0.45, 'cooldown': 1.1, 'weight': 3, 'damage': 1, 'poise': 30, 'knockback': 220,
+         'lunge_speed': 220, 'anim_telegraph': 'windup', 'anim_strike': 'sweep', 'chain': 'claw_slam'},
+        {'name': 'shadow_rush', 'type': 'dash', 'range': 300, 'min_range': 90, 'max_dy': 48, 'telegraph': 0.6,
+         'active': 0.34, 'recovery': 0.7, 'cooldown': 3.0, 'weight': 2, 'damage': 2, 'poise': 55,
+         'knockback': 380, 'contact': 34, 'anim_telegraph': 'windup', 'anim_strike': 'dash', 'tell': '!'},
+        {'name': 'shadow_wave', 'type': 'ground_wave', 'range': 380, 'min_range': 100, 'max_dy': 40,
+         'telegraph': 0.8, 'active': 0.2, 'recovery': 0.8, 'cooldown': 3.6, 'weight': 2, 'damage': 1,
+         'poise': 40, 'knockback': 280, 'wave_speed': 320, 'wave_range': 520, 'shake': 0.35,
+         'anim_telegraph': 'windup', 'anim_strike': 'slam', 'tell': '≋'},
+    ],
+}
+VILLAINS['boss_rairakku'] = (boss, None)
+
+clone = copy.deepcopy(boss)
+clone.update({
+    '_doc': 'RAIRAKKU SHADOW CLONE. Same look, 2 HP, no echo-sprint. Its eyes never catch the light.',
+    'health': 2, 'poise': 30, 'echo_sprint': False, 'bar_y': -150,
+})
+clone['attacks'] = [a for a in copy.deepcopy(boss['attacks']) if a['name'] in ('claw_slam', 'rake')]
+for a in clone['attacks']:
+    a.pop('chain', None)
+    a['cooldown'] = a['cooldown'] + 0.8
+VILLAINS['rairakku_clone'] = (clone, None)
+
+SCENE = '''[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_eb"]
+[ext_resource type="Resource" path="res://resources/enemies/enemy_kenshi.tres" id="2_prof"]
+[ext_resource type="Script" path="res://scenes/enemies/visuals/manifest_visual.gd" id="3_mv"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_patrol.gd" id="4_pat"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_investigate.gd" id="5_inv"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_search.gd" id="6_src"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_chase.gd" id="7_chs"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_villain_attack.gd" id="8_atk"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_return.gd" id="9_ret"]
+[ext_resource type="Script" path="res://scenes/enemies/states/st_stunned.gd" id="10_stn"]
+[ext_resource type="Script" path="res://scripts/fighter/fighter.gd" id="11_ftr"]
+[ext_resource type="Script" path="res://scenes/enemies/villain_hitbox.gd" id="12_vhb"]
+{extra_ext}
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = {r}
+height = {h}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurt"]
+radius = {hr}
+height = {hh}
+
+[node name="{node}" instance=ExtResource("1_eb")]
+{script_line}profile = ExtResource("2_prof")
+kind = &"{kind}"
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="." index="2"]
+script = ExtResource("3_mv")
+
+[node name="Hitbox" parent="." index="6"]
+script = ExtResource("12_vhb")
+
+[node name="StateMachine" parent="." index="7" node_paths=PackedStringArray("initial")]
+initial = NodePath("Patrol")
+
+[node name="Patrol" type="Node" parent="StateMachine" index="0"]
+script = ExtResource("4_pat")
+
+[node name="Investigate" type="Node" parent="StateMachine" index="1"]
+script = ExtResource("5_inv")
+
+[node name="Search" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("6_src")
+
+[node name="Chase" type="Node" parent="StateMachine" index="3"]
+script = ExtResource("7_chs")
+
+[node name="Attack" type="Node" parent="StateMachine" index="4"]
+script = ExtResource("8_atk")
+
+[node name="Return" type="Node" parent="StateMachine" index="5"]
+script = ExtResource("9_ret")
+
+[node name="Stagger" type="Node" parent="StateMachine" index="6"]
+script = ExtResource("10_stn")
+
+[node name="CollisionShape2D" parent="HurtboxComponent" index="0"]
+shape = SubResource("CapsuleShape2D_hurt")
+
+[node name="Fighter" type="Node" parent="."]
+script = ExtResource("11_ftr")
+'''
+
+# kind -> (node name, capsule r, h, script)
+BODIES = {
+    'shadowkhan': ('Shadowkhan', 8, 26, None),
+    'shadowkhan_elite': ('ShadowkhanElite', 8, 28, None),
+    'rairakku_clone': ('RairakkuClone', 12, 40, 'res://scenes/zodiac/enemies/rairakku_clone.gd'),
+    'boss_rairakku': ('BossRairakku', 12, 40, 'res://scenes/zodiac/bosses/boss_rairakku.gd'),
+}
+
+for kind, (data, _base) in VILLAINS.items():
+    with open(os.path.join(ZODIAC_DATA, kind + '.json'), 'w', encoding='utf8', newline='\n') as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    node, r, h, script = BODIES[kind]
+    extra = '[ext_resource type="Script" path="%s" id="13_zd"]\n' % script if script else ''
+    text = SCENE.format(extra_ext=extra, r=float(r), h=float(h), hr=float(r + 1), hh=float(h + 2), node=node,
+                        script_line='script = ExtResource("13_zd")\n' if script else '', kind=kind)
+    out_dir = os.path.join(ROOT, 'scenes', 'zodiac', 'bosses') if kind.startswith('boss_') else SCENES
+    with open(os.path.join(out_dir, kind + '.tscn'), 'w', encoding='utf8', newline='\n') as f:
+        f.write(text)
+    print(kind)

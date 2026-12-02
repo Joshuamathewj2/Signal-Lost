@@ -76,7 +76,8 @@ static func of(body: Node) -> PowerController:
 ## +1 weapon damage while Colossus is up (CombatController._configure_hitbox).
 static func bonus_damage(body: Node) -> int:
 	var pc: PowerController = of(body)
-	return 1 if pc != null and pc.is_active("colossus") else 0
+	var zodiac_bonus: int = Zodiac.melee_bonus() if Zodiac != null else 0
+	return (1 if pc != null and pc.is_active("colossus") else 0) + zodiac_bonus
 
 
 ## Iron Veil / Colossus are far too loud for a silent takedown.
@@ -128,6 +129,9 @@ func _exit_tree() -> void:
 
 
 func has_power(id: String) -> bool:
+	# Zodiac Shadows runs use the talismans instead (same number keys).
+	if Zodiac != null and Zodiac.active and not force_unlocked:
+		return false
 	return force_unlocked or (Progression != null and Progression.has_power(id))
 
 

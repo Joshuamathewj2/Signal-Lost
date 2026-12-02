@@ -6,6 +6,7 @@ const LEVEL_ROOT_SCENE: PackedScene = preload("res://scenes/level/level_root.tsc
 const PLAYGROUND_HOST_SCENE: PackedScene = preload("res://scenes/level/playground_host.tscn")
 const ATLAS_PREVIEW_SCENE: PackedScene = preload("res://tools/AtlasPreview.tscn")
 const COMBAT_ARENA_SCENE: PackedScene = preload("res://scenes/test/combat_test_arena.tscn")
+const ZODIAC_HOST_SCENE: PackedScene = preload("res://scenes/zodiac/zodiac_host.tscn")
 
 var current_level_index: int = 1
 var current_level_root: Node = null
@@ -105,6 +106,37 @@ func load_playground(room_id: String = "room_01_hub", level_json_path: String = 
 		)
 	else:
 		_spawn_scene_instant(PLAYGROUND_HOST_SCENE, props)
+
+## Zodiac Shadows: runs chapter `chapter_id` (data/zodiac/chapters/chNN.json) in a
+## ZodiacHost, the PlaygroundHost subclass that adds talismans and the Full Flash.
+func load_zodiac(chapter_id: int) -> void:
+	if is_transitioning or Zodiac == null or not Zodiac.is_chapter_built(chapter_id):
+		return
+	var props: Dictionary = {"chapter_id": chapter_id, "level_json_path": Zodiac.chapter_json(chapter_id), "initial_room": ""}
+	var f_rect: ColorRect = _ensure_fade_rect()
+	if f_rect != null:
+		is_transitioning = true
+		var tween := create_tween()
+		tween.tween_property(f_rect, "color:a", 1.0, 0.12)
+		tween.tween_callback(func() -> void:
+			_spawn_scene_instant(ZODIAC_HOST_SCENE, props)
+		)
+		tween.tween_property(f_rect, "color:a", 0.0, 0.13)
+		tween.tween_callback(func() -> void:
+			is_transitioning = false
+		)
+	else:
+		_spawn_scene_instant(ZODIAC_HOST_SCENE, props)
+
+
+## Back to the main menu with the Zodiac campaign map open (after a chapter's outro).
+func show_zodiac_map() -> void:
+	return_to_main_menu()
+	await get_tree().process_frame
+	var menu: Node = get_tree().get_first_node_in_group(&"main_menu")
+	if menu != null and menu.has_method("open_zodiac_map"):
+		menu.call("open_zodiac_map")
+
 
 func load_atlas_preview() -> void:
 	_spawn_scene_instant(ATLAS_PREVIEW_SCENE)

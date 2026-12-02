@@ -46,16 +46,29 @@ const VILLAIN_SCENES: Dictionary = {
 	"electro": "res://scenes/enemies/electro.tscn",
 	"boss_listener": "res://scenes/enemies/boss_listener.tscn",
 }
+## Zodiac Shadows villains register by file (docs/CONTRACTS.md §3): any kind not
+## listed above resolves to scenes/zodiac/enemies/<kind>.tscn or scenes/zodiac/bosses/<kind>.tscn.
+const ZODIAC_SCENE_DIRS: PackedStringArray = ["res://scenes/zodiac/enemies/", "res://scenes/zodiac/bosses/"]
+
+
+static func villain_scene_path(kind: String) -> String:
+	if VILLAIN_SCENES.has(kind):
+		return VILLAIN_SCENES[kind]
+	for dir in ZODIAC_SCENE_DIRS:
+		if ResourceLoader.exists(dir + kind + ".tscn"):
+			return dir + kind + ".tscn"
+	return ""
 
 static var _warned_stubs: Dictionary = {}
 
 
 ## Spawns one named villain standing on tile `cell` (feet on the tile's floor).
 static func spawn_villain(kind: String, cell: Vector2i, parent: Node2D, graph: PlatformGraph) -> Node2D:
-	if not VILLAIN_SCENES.has(kind):
+	var scene_path: String = villain_scene_path(kind)
+	if scene_path.is_empty():
 		push_warning("EntitySpawner: unknown villain '%s'" % kind)
 		return null
-	var scene: PackedScene = load(VILLAIN_SCENES[kind]) as PackedScene
+	var scene: PackedScene = load(scene_path) as PackedScene
 	if scene == null:
 		return null
 	var pos := Vector2((float(cell.x) + 0.5) * 32.0, (float(cell.y) + 1.0) * 32.0)

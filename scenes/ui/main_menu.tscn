@@ -129,6 +129,13 @@ theme_type_variation = &"MenuButton"
 text = "CHAPTER III: CATHEDRAL OF SILENCE"
 script = ExtResource("4_btn01")
 
+[node name="ZodiacButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonGroup"]
+custom_minimum_size = Vector2(380, 46)
+layout_mode = 2
+theme_type_variation = &"MenuButton"
+text = "ZODIAC SHADOWS"
+script = ExtResource("4_btn01")
+
 [node name="ArmoryButton" type="Button" parent="CenterContainer/VBoxContainer/ButtonGroup"]
 custom_minimum_size = Vector2(380, 46)
 layout_mode = 2

@@ -187,8 +187,16 @@ func _ready() -> void:
 	call_deferred(&"_setup_sense_ui")
 
 
+## data/enemies/<kind>.json, or data/zodiac/enemies/<kind>.json for Zodiac Shadows villains.
+static func data_path(k: StringName) -> String:
+	var zodiac: String = "res://data/zodiac/enemies/%s.json" % String(k)
+	if not FileAccess.file_exists("res://data/enemies/%s.json" % String(k)) and FileAccess.file_exists(zodiac):
+		return zodiac
+	return "res://data/enemies/%s.json" % String(k)
+
+
 func _setup_fighter() -> void:
-	var path: String = "res://data/enemies/%s.json" % String(kind)
+	var path: String = EnemyBase.data_path(kind)
 	if FileAccess.file_exists(path):
 		enemy_data = DataLoader.load_json(path, PackedStringArray(["locomotion"]))
 		fighter.stats = FighterStats.new().apply_dict(enemy_data, path)

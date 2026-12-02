@@ -5,6 +5,7 @@ extends Control
 @onready var play_btn: UiButton = $CenterContainer/VBoxContainer/ButtonGroup/PlayButton
 @onready var playground_btn: UiButton = get_node_or_null("CenterContainer/VBoxContainer/ButtonGroup/PlaygroundButton") as UiButton
 @onready var chapter3_btn: UiButton = get_node_or_null("CenterContainer/VBoxContainer/ButtonGroup/Chapter3Button") as UiButton
+@onready var zodiac_btn: UiButton = get_node_or_null("CenterContainer/VBoxContainer/ButtonGroup/ZodiacButton") as UiButton
 @onready var armory_btn: UiButton = get_node_or_null("CenterContainer/VBoxContainer/ButtonGroup/ArmoryButton") as UiButton
 @onready var awards_btn: UiButton = get_node_or_null("CenterContainer/VBoxContainer/ButtonGroup/AwardsButton") as UiButton
 @onready var settings_btn: UiButton = $CenterContainer/VBoxContainer/ButtonGroup/SettingsButton
@@ -31,6 +32,10 @@ func _ready() -> void:
 		chapter3_btn.pressed.connect(_on_chapter3_pressed)
 		if SaveData != null and bool(SaveData.get_chapter_data(3).get("completed", false)):
 			chapter3_btn.text = "CHAPTER III: CATHEDRAL  [CLEARED]"
+	if zodiac_btn != null:
+		zodiac_btn.pressed.connect(open_zodiac_map)
+		if Zodiac != null and Zodiac.signal_percent() > 0:
+			zodiac_btn.text = "ZODIAC SHADOWS  ·  SIGNAL %d%%" % Zodiac.signal_percent()
 	if armory_btn != null:
 		armory_btn.pressed.connect(_on_armory_pressed)
 		if Progression != null:
@@ -63,6 +68,8 @@ func _setup_focus_wrap() -> void:
 		buttons.append(playground_btn)
 	if chapter3_btn != null:
 		buttons.append(chapter3_btn)
+	if zodiac_btn != null:
+		buttons.append(zodiac_btn)
 	if armory_btn != null:
 		buttons.append(armory_btn)
 	if awards_btn != null:
@@ -107,6 +114,11 @@ func _open_overlay(overlay: Control, return_btn: UiButton) -> void:
 		if return_btn != null and return_btn.is_visible_in_tree():
 			return_btn.grab_focus()
 	)
+
+## Zodiac Shadows campaign map (also reopened by SceneRouter.show_zodiac_map).
+func open_zodiac_map() -> void:
+	_open_overlay(ZodiacMap.new(), zodiac_btn)
+
 
 func _on_armory_pressed() -> void:
 	_open_overlay(ArmoryMenu.new(), armory_btn)

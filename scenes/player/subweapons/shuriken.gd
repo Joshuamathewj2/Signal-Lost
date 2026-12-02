@@ -17,11 +17,14 @@ signal impacted(at_position: Vector2, hit_entity: Node)
 @export var hitstop_duration: float = 0.03
 @export var noise_radius: float = 120.0
 @export var max_lifetime: float = 2.0
+## Foes this star passes through before it sticks (Zodiac Ox talisman).
+@export var pierce: int = 0
 
 var direction: Vector2 = Vector2.RIGHT
 var is_stuck: bool = false
 var _lifetime: float = 0.0
 var spin_angle: float = 0.0
+var _pierced: Dictionary = {}
 
 
 func _ready() -> void:
@@ -41,6 +44,8 @@ func _ready() -> void:
 	monitorable = true
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
+	if Zodiac != null:
+		Zodiac.on_shuriken(self)
 
 
 func _process(delta: float) -> void:
@@ -91,6 +96,15 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _handle_impact(entity: Node) -> void:
 	if entity != null and entity.is_in_group(&"player"):
+		return
+	if entity != null and _pierced.has(entity):
+		return
+	if pierce > 0 and entity != null and entity.get_node_or_null("HurtboxComponent") != null:
+		# Ox: punch through this foe and keep flying.
+		pierce -= 1
+		_pierced[entity] = true
+		(entity.get_node("HurtboxComponent") as HurtboxComponent).receive_hit(self)
+		impacted.emit(global_position, entity)
 		return
 	is_stuck = true
 

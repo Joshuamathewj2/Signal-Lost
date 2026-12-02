@@ -20,6 +20,8 @@ const SCRIPTS: Dictionary = {
 	"echo_cache": preload("res://scenes/props/ch3/echo_cache.gd"),
 	"weapon_cache": preload("res://scenes/props/ch3/weapon_cache.gd"),
 	"power_cache": preload("res://scenes/props/ch3/power_cache.gd"),
+	# Zodiac Shadows: a talisman sealed in the dark (Full Flash unseals it)
+	"talisman_seal": preload("res://scenes/zodiac/talisman_seal.gd"),
 }
 
 
@@ -89,4 +91,8 @@ static func make_prop(info: Dictionary, room_id: String) -> Node2D:
 			inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
 			inst.set("room_id", room_id)
 			inst.set("power_id", str(info.get("power", "shield")))
+		"talisman_seal":
+			inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
+			inst.set("room_id", room_id)
+			inst.set("stone_id", str(info.get("stone", "rooster")))
 	return inst

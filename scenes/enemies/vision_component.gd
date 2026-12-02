@@ -33,6 +33,11 @@ func _check_vision() -> void:
 	var p2d: Node2D = player as Node2D
 	var p_pos: Vector2 = p2d.global_position
 
+	# Zodiac Shadows talismans (Snake / Monkey / Tiger): nothing gives the hero away.
+	if Zodiac != null and Zodiac.hero_hidden():
+		_handle_lost()
+		return
+
 	var dist: float = global_position.distance_to(p_pos)
 	var sensed: bool = close_sense > 0.0 and dist <= close_sense
 

@@ -1,0 +1,122 @@
+{
+ "manifest": "boss_listener",
+ "_doc": "RAIRAKKU SHADOW CLONE. Same look, 2 HP, no echo-sprint. Its eyes never catch the light.",
+ "weight_class": "heavy",
+ "health": 2,
+ "poise": 30,
+ "bar_y": -150,
+ "hyper_armor": false,
+ "echo_sprint": false,
+ "halo": false,
+ "skin_tint": "#d0506e",
+ "close_sense": 90.0,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 128.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 1100.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 80.0,
+  "cooldown": 0.8,
+  "max_gap": 96.0
+ },
+ "dash": {
+  "speed": 620.0,
+  "time": 0.32,
+  "cooldown": 1.6,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.6,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk",
+   "dash"
+  ],
+  "attack": [
+   "slam"
+  ],
+  "telegraph": [
+   "windup"
+  ],
+  "hurt": [
+   "stagger"
+  ],
+  "stun": [
+   "stagger"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "dash"
+  ],
+  "dash": [
+   "dash"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "claw_slam",
+   "type": "shockwave",
+   "range": 70,
+   "reach": 66,
+   "telegraph": 0.6,
+   "active": 0.2,
+   "recovery": 0.7,
+   "cooldown": 2.6,
+   "weight": 3,
+   "damage": 1,
+   "poise": 50,
+   "knockback": 320,
+   "radius": 96,
+   "shake": 0.45,
+   "fx": "dust",
+   "fx_y": 12,
+   "anim_telegraph": "windup",
+   "anim_strike": "slam"
+  },
+  {
+   "name": "rake",
+   "type": "lunge",
+   "range": 64,
+   "reach": 62,
+   "telegraph": 0.45,
+   "active": 0.14,
+   "recovery": 0.45,
+   "cooldown": 1.9000000000000001,
+   "weight": 3,
+   "damage": 1,
+   "poise": 30,
+   "knockback": 220,
+   "lunge_speed": 220,
+   "anim_telegraph": "windup",
+   "anim_strike": "sweep"
+  }
+ ]
+}

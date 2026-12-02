@@ -1,0 +1,560 @@
+{
+ "name": "Chapter I: The Crimson Oni",
+ "chapter": 1,
+ "zodiac": true,
+ "start_room": "zd1_r1_torii",
+ "room_count": 5,
+ "seals_required": 4,
+ "boss_name": "RAIRAKKU",
+ "intro": "THE CRIMSON ONI - Rairakku's shadows guard the first mask.",
+ "rooms": {
+  "zd1_r1_torii": {
+   "index": 1,
+   "name": "Torii Gate",
+   "grid_size": [
+    44,
+    20
+   ],
+   "intro": "TORII GATE - the shadows move in packs. [1] OX makes your stars pierce. Hold Pulse PAST full charge for a FULL FLASH.",
+   "spawns": {
+    "default": [
+     3,
+     17
+    ],
+    "from_hall": [
+     41,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_hall",
+     "trigger_rect": [
+      42,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd1_r2_lanterns",
+     "target_spawn": "from_torii",
+     "label": "Lantern Hall"
+    }
+   ],
+   "checkpoint": [
+    3,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "shadowkhan",
+     "position": [
+      20,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      26,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      33,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "at": 30,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        40,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        36,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        15,
+        13
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch01/zd1_r1_torii.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd1_r2_lanterns": {
+   "index": 2,
+   "name": "Lantern Hall",
+   "grid_size": [
+    48,
+    20
+   ],
+   "intro": "LANTERN HALL - something glimmers on the high shelf. Only a Full Flash can break a talisman's seal.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_torii": [
+     2,
+     17
+    ],
+    "from_court": [
+     45,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_torii",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd1_r1_torii",
+     "target_spawn": "from_hall",
+     "label": "Torii Gate"
+    },
+    {
+     "name": "to_court",
+     "trigger_rect": [
+      46,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd1_r3_court",
+     "target_spawn": "from_hall",
+     "label": "Bell Courtyard"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "shadowkhan",
+     "position": [
+      18,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      22,
+      12
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      34,
+      8
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      41,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "at": 35,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        44,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        27,
+        10
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        10,
+        14
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      35,
+      8
+     ],
+     "stone": "rooster"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch01/zd1_r2_lanterns.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd1_r3_court": {
+   "index": 3,
+   "name": "Bell Courtyard",
+   "grid_size": [
+    54,
+    20
+   ],
+   "intro": "BELL COURTYARD - more keep coming. Do not stand in your own light.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_hall": [
+     2,
+     17
+    ],
+    "from_mirrors": [
+     51,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_hall",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd1_r2_lanterns",
+     "target_spawn": "from_court",
+     "label": "Lantern Hall"
+    },
+    {
+     "name": "to_mirrors",
+     "trigger_rect": [
+      52,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd1_r4_mirrors",
+     "target_spawn": "from_court",
+     "label": "Shrine of Mirrors"
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "shadowkhan",
+     "position": [
+      15,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      21,
+      14
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      29,
+      12
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      37,
+      10
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      46,
+      17
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 2,
+     "at": 22,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        50,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        47,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        4,
+        17
+       ]
+      }
+     ]
+    },
+    {
+     "when_alive": 1,
+     "at": 50,
+     "enemies": [
+      {
+       "type": "shadowkhan_elite",
+       "position": [
+        25,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        12
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        9,
+        13
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch01/zd1_r3_court.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd1_r4_mirrors": {
+   "index": 4,
+   "name": "Shrine of Mirrors",
+   "grid_size": [
+    46,
+    20
+   ],
+   "intro": "SHRINE OF MIRRORS - a second stone sleeps on the altar. Flash with the room clear, or flash and fight.",
+   "spawns": {
+    "default": [
+     2,
+     17
+    ],
+    "from_court": [
+     2,
+     17
+    ],
+    "from_sanctum": [
+     2,
+     17
+    ]
+   },
+   "doors": [
+    {
+     "name": "to_court",
+     "trigger_rect": [
+      0,
+      15,
+      2,
+      3
+     ],
+     "target_room": "zd1_r3_court",
+     "target_spawn": "from_mirrors",
+     "label": "Bell Courtyard"
+    },
+    {
+     "name": "to_sanctum",
+     "trigger_rect": [
+      42,
+      11,
+      2,
+      3
+     ],
+     "target_room": "zd1_r5_sanctum",
+     "target_spawn": "from_mirrors",
+     "label": "Oni Sanctum",
+     "requires_seals": 4
+    }
+   ],
+   "checkpoint": [
+    2,
+    17
+   ],
+   "seal": true,
+   "enemies": [
+    {
+     "type": "shadowkhan",
+     "position": [
+      14,
+      17
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      18,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      26,
+      13
+     ]
+    },
+    {
+     "type": "shadowkhan_elite",
+     "position": [
+      34,
+      11
+     ]
+    },
+    {
+     "type": "shadowkhan",
+     "position": [
+      40,
+      13
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "when_alive": 1,
+     "at": 40,
+     "enemies": [
+      {
+       "type": "shadowkhan",
+       "position": [
+        5,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        10,
+        13
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        30,
+        17
+       ]
+      },
+      {
+       "type": "shadowkhan",
+       "position": [
+        36,
+        17
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "talisman_seal",
+     "pos": [
+      41,
+      13
+     ],
+     "stone": "snake"
+    }
+   ],
+   "txt_file": "res://levels/zodiac/ch01/zd1_r4_mirrors.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  },
+  "zd1_r5_sanctum": {
+   "index": 5,
+   "name": "Oni Sanctum",
+   "grid_size": [
+    40,
+    16
+   ],
+   "boss": true,
+   "boss_title": "RAIRAKKU, THE CRIMSON ONI",
+   "boss_id": "rairakku",
+   "intro": "ONI SANCTUM - only the real Rairakku's eyes catch the light.",
+   "spawns": {
+    "default": [
+     3,
+     13
+    ],
+    "from_mirrors": [
+     3,
+     13
+    ]
+   },
+   "doors": [],
+   "checkpoint": [
+    3,
+    13
+   ],
+   "seal": false,
+   "enemies": [
+    {
+     "type": "boss_rairakku",
+     "position": [
+      26,
+      13
+     ]
+    }
+   ],
+   "props": [],
+   "txt_file": "res://levels/zodiac/ch01/zd1_r5_sanctum.txt",
+   "scene_file": "res://scenes/zodiac/zodiac_room.tscn"
+  }
+ }
+}

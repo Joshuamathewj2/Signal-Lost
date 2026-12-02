@@ -12,6 +12,7 @@ extends RefCounted
 ## A frame's hand "override": {"ox", "oy"} wins over the generated pivot.
 
 const MANIFEST_DIR: String = "res://data/manifests/"
+const ZODIAC_MANIFEST_DIR: String = "res://data/zodiac/manifests/"
 const REQUIRED_KEYS: PackedStringArray = ["atlas", "atlas_size", "scale", "animations"]
 const FRAME_KEYS: PackedStringArray = ["x", "y", "w", "h", "ox", "oy"]
 
@@ -21,6 +22,10 @@ static var _frames_cache: Dictionary = {}
 static func path_for(unit_or_path: String) -> String:
 	if unit_or_path.begins_with("res://"):
 		return unit_or_path
+	# Zodiac Shadows art lives in its own folder (docs/CONTRACTS.md §6).
+	var zodiac: String = ZODIAC_MANIFEST_DIR + unit_or_path + ".json"
+	if not FileAccess.file_exists(MANIFEST_DIR + unit_or_path + ".json") and FileAccess.file_exists(zodiac):
+		return zodiac
 	return MANIFEST_DIR + unit_or_path + ".json"
 
 

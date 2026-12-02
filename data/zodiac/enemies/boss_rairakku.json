@@ -1,0 +1,163 @@
+{
+ "manifest": "boss_listener",
+ "_doc": "RAIRAKKU (Zodiac Ch I boss). EnemyBase brain + boss_rairakku.gd (phases, shadow clones, eye glint). Echo-sprints to loud pulses: careless light is punished.",
+ "weight_class": "heavy",
+ "health": 30,
+ "poise": 180,
+ "bar_y": -150,
+ "hyper_armor": false,
+ "echo_sprint": true,
+ "halo": false,
+ "skin_tint": "#d0506e",
+ "close_sense": 90.0,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 128.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 1100.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 80.0,
+  "cooldown": 0.8,
+  "max_gap": 96.0
+ },
+ "dash": {
+  "speed": 620.0,
+  "time": 0.32,
+  "cooldown": 1.6,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.6,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "idle": [
+   "idle"
+  ],
+  "walk": [
+   "walk"
+  ],
+  "run": [
+   "walk",
+   "dash"
+  ],
+  "attack": [
+   "slam"
+  ],
+  "telegraph": [
+   "windup"
+  ],
+  "hurt": [
+   "stagger"
+  ],
+  "stun": [
+   "stagger"
+  ],
+  "die": [
+   "defeat"
+  ],
+  "evade": [
+   "dash"
+  ],
+  "dash": [
+   "dash"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "claw_slam",
+   "type": "shockwave",
+   "range": 70,
+   "reach": 66,
+   "telegraph": 0.6,
+   "active": 0.2,
+   "recovery": 0.7,
+   "cooldown": 1.8,
+   "weight": 3,
+   "damage": 1,
+   "poise": 50,
+   "knockback": 320,
+   "radius": 96,
+   "shake": 0.45,
+   "fx": "dust",
+   "fx_y": 12,
+   "anim_telegraph": "windup",
+   "anim_strike": "slam"
+  },
+  {
+   "name": "rake",
+   "type": "lunge",
+   "range": 64,
+   "reach": 62,
+   "telegraph": 0.45,
+   "active": 0.14,
+   "recovery": 0.45,
+   "cooldown": 1.1,
+   "weight": 3,
+   "damage": 1,
+   "poise": 30,
+   "knockback": 220,
+   "lunge_speed": 220,
+   "anim_telegraph": "windup",
+   "anim_strike": "sweep",
+   "chain": "claw_slam"
+  },
+  {
+   "name": "shadow_rush",
+   "type": "dash",
+   "range": 300,
+   "min_range": 90,
+   "max_dy": 48,
+   "telegraph": 0.6,
+   "active": 0.34,
+   "recovery": 0.7,
+   "cooldown": 3.0,
+   "weight": 2,
+   "damage": 2,
+   "poise": 55,
+   "knockback": 380,
+   "contact": 34,
+   "anim_telegraph": "windup",
+   "anim_strike": "dash",
+   "tell": "!"
+  },
+  {
+   "name": "shadow_wave",
+   "type": "ground_wave",
+   "range": 380,
+   "min_range": 100,
+   "max_dy": 40,
+   "telegraph": 0.8,
+   "active": 0.2,
+   "recovery": 0.8,
+   "cooldown": 3.6,
+   "weight": 2,
+   "damage": 1,
+   "poise": 40,
+   "knockback": 280,
+   "wave_speed": 320,
+   "wave_range": 520,
+   "shake": 0.35,
+   "anim_telegraph": "windup",
+   "anim_strike": "slam",
+   "tell": "≋"
+  }
+ ]
+}
