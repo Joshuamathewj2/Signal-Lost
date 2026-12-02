@@ -230,10 +230,17 @@ func _run() -> void:
 		_check(alive_clones == 0, "every clone dissolves with him")
 	_check(map == null or not is_instance_valid(map) or map.status(2) != "open", "chapter II stays sealed until it is built")
 
-	# 10. Leaving ends the run
-	SceneRouter.return_to_main_menu()
-	await _frames(5)
+	# 10. Outro card -> CONTINUE -> back on the campaign map (run ended)
+	await _wait(3.2)
+	var cards: Array = host.find_children("*", "ZodiacCard", true, false) if is_instance_valid(host) else []
+	_check(cards.size() == 1 and (cards[0] as ZodiacCard).mode == "outro", "the outro card shows after the boss falls")
+	if not cards.is_empty():
+		(cards[0] as ZodiacCard).close()
+	await _frames(12)
+	_check(get_tree().get_first_node_in_group(&"zodiac_map") != null, "CONTINUE returns to the campaign map")
 	_check(not Zodiac.active and Zodiac.effects.is_empty(), "leaving the chapter ends the Zodiac run")
+	var map2: ZodiacMap = get_tree().get_first_node_in_group(&"zodiac_map") as ZodiacMap
+	_check(map2 != null and map2.status(1) == "cleared", "the map shows chapter I broken")
 	_report()
 
 
