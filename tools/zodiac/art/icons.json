@@ -1,0 +1,8 @@
+{
+ "masks": {
+  "source": "assets/zodiac/_source/masks.png",
+  "rows": 2, "size": 256,
+  "out_dir": "assets/zodiac/masks", "pattern": "mask_%s.png",
+  "ids": ["rairakku", "murasaki", "kiiro", "midori", "ikazuki", "orenji", "kuro", "mosugurin", "aka", "torudo"]
+ }
+}

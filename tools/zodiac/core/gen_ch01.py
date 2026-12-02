@@ -17,11 +17,11 @@ S = 17  # stand row of a 20-high room
 # R1 TORII GATE - first contact: a pack of three, then three more. Teaches stones + Full Flash.
 r = Room(44)
 r.door_gap(1)
-r.plat(7, 10, 16)
-r.plat(12, 16, 14)
-r.plat(18, 30, 12)
-r.plat(32, 36, 14)
-r.plat(38, 41, 16)
+r.plat(6, 11, 16)
+r.plat(10, 15, 14)
+r.plat(14, 30, 12)
+r.plat(32, 37, 14)
+r.plat(36, 41, 16)
 GRIDS['zd1_r1_torii'] = r
 ROOMS['zd1_r1_torii'] = {
     "index": 1, "name": "Torii Gate", "grid_size": [44, 20],
@@ -30,7 +30,7 @@ ROOMS['zd1_r1_torii'] = {
     "doors": [door("to_hall", 42, S, "zd1_r2_lanterns", "from_torii", "Lantern Hall")],
     "checkpoint": [3, S], "seal": True,
     "enemies": [e("shadowkhan", 20, S), e("shadowkhan", 26, 11), e("shadowkhan", 33, S)],
-    "waves": [wave([e("shadowkhan", 40, S), e("shadowkhan", 34, 13), e("shadowkhan", 14, 13)], when_alive=1, at=30)],
+    "waves": [wave([e("shadowkhan", 40, S), e("shadowkhan", 34, 13), e("shadowkhan", 12, 13)], when_alive=1, at=30)],
     "props": [],
 }
 
@@ -38,10 +38,10 @@ ROOMS['zd1_r1_torii'] = {
 r = Room(48)
 r.door_gap(-1)
 r.door_gap(1)
-r.plat(8, 13, 16)
-r.plat(15, 21, 14)
-r.plat(23, 29, 12)
-r.fill(31, 10, 38, 10)                  # high shelf (solid), stand row 9
+r.plat(6, 11, 16)
+r.plat(10, 16, 14)
+r.plat(15, 21, 12)
+r.plat(20, 38, 10)                      # the high shelf (one-way), stand row 9
 r.plat(41, 45, 16)
 GRIDS['zd1_r2_lanterns'] = r
 ROOMS['zd1_r2_lanterns'] = {
@@ -51,9 +51,9 @@ ROOMS['zd1_r2_lanterns'] = {
     "doors": [door("to_torii", 0, S, "zd1_r1_torii", "from_hall", "Torii Gate"),
               door("to_court", 46, S, "zd1_r3_court", "from_hall", "Bell Courtyard")],
     "checkpoint": [2, S], "seal": True,
-    "enemies": [e("shadowkhan", 18, S), e("shadowkhan", 18, 13), e("shadowkhan_elite", 33, 9),
+    "enemies": [e("shadowkhan", 18, S), e("shadowkhan", 13, 13), e("shadowkhan_elite", 33, 9),
                 e("shadowkhan", 43, 15)],
-    "waves": [wave([e("shadowkhan", 44, S), e("shadowkhan", 26, 11), e("shadowkhan", 10, 15)], when_alive=1, at=35)],
+    "waves": [wave([e("shadowkhan", 44, S), e("shadowkhan", 18, 11), e("shadowkhan", 8, 15)], when_alive=1, at=35)],
     "props": [{"type": "talisman_seal", "pos": [36, 9], "stone": "rooster"}],
 }
 
@@ -61,12 +61,14 @@ ROOMS['zd1_r2_lanterns'] = {
 r = Room(48)
 r.door_gap(-1)
 r.door_gap(1)
-r.fill(17, 16, 21, 17)                  # bell plinth, stand row 15
+r.fill(17, 17, 21, 17)                  # bell dais (1 tile), stand row 16
 r.plat(5, 10, 16)
-r.plat(12, 16, 14)
-r.plat(24, 29, 14)
-r.plat(31, 36, 12)
-r.plat(39, 44, 14)
+r.plat(9, 14, 14)
+r.plat(22, 27, 16)
+r.plat(25, 30, 14)
+r.plat(29, 35, 12)
+r.plat(38, 43, 14)
+r.plat(41, 45, 16)
 GRIDS['zd1_r3_court'] = r
 ROOMS['zd1_r3_court'] = {
     "index": 3, "name": "Bell Courtyard", "grid_size": [48, 20],
@@ -75,9 +77,9 @@ ROOMS['zd1_r3_court'] = {
     "doors": [door("to_hall", 0, S, "zd1_r2_lanterns", "from_court", "Lantern Hall"),
               door("to_mirrors", 46, S, "zd1_r4_mirrors", "from_court", "Shrine of Mirrors")],
     "checkpoint": [2, S], "seal": True,
-    "enemies": [e("shadowkhan", 14, 13), e("shadowkhan", 19, 15), e("shadowkhan", 27, 13),
-                e("shadowkhan_elite", 34, 11), e("shadowkhan", 41, S)],
-    "waves": [wave([e("shadowkhan", 44, S), e("shadowkhan", 42, 13), e("shadowkhan", 4, S)], when_alive=2, at=22),
+    "enemies": [e("shadowkhan", 12, 13), e("shadowkhan", 19, 16), e("shadowkhan", 27, 13),
+                e("shadowkhan_elite", 32, 11), e("shadowkhan", 41, S)],
+    "waves": [wave([e("shadowkhan", 44, S), e("shadowkhan", 40, 13), e("shadowkhan", 4, S)], when_alive=2, at=22),
               wave([e("shadowkhan_elite", 23, S), e("shadowkhan", 27, 13), e("shadowkhan", 8, 15)], when_alive=1, at=50)],
     "props": [],
 }
@@ -85,26 +87,26 @@ ROOMS['zd1_r3_court'] = {
 # R4 SHRINE OF MIRRORS - SNAKE sealed on the altar; two elites guard it. The way on is above the altar.
 r = Room(46)
 r.door_gap(-1)
-r.plat(7, 12, 16)
-r.plat(14, 19, 14)
-r.plat(22, 27, 12)
-r.plat(30, 34, 14)
-r.fill(36, 16, 38, 17)                  # altar step, stand row 15
-r.fill(39, 14, 44, 17)                  # altar, stand row 13
-r.door_gap(1, rows=3, top=11)           # opening above the altar (rows 11-13)
+r.plat(6, 11, 16)
+r.plat(10, 15, 14)
+r.plat(14, 26, 12)
+r.plat(28, 33, 14)
+r.fill(35, 17, 37, 17)                  # altar step (1 tile), stand row 16
+r.fill(38, 16, 44, 17)                  # altar, stand row 15
+r.door_gap(1, rows=3, top=13)           # opening above the altar (rows 13-15)
 GRIDS['zd1_r4_mirrors'] = r
 ROOMS['zd1_r4_mirrors'] = {
     "index": 4, "name": "Shrine of Mirrors", "grid_size": [46, 20],
     "intro": "SHRINE OF MIRRORS - a second stone sleeps on the altar. Flash with the room clear, or flash and fight.",
-    "spawns": {"default": [2, S], "from_court": [2, S], "from_sanctum": [42, 13]},
+    "spawns": {"default": [2, S], "from_court": [2, S], "from_sanctum": [42, 15]},
     "doors": [door("to_court", 0, S, "zd1_r3_court", "from_mirrors", "Bell Courtyard"),
-              door("to_sanctum", 44, 13, "zd1_r5_sanctum", "from_mirrors", "Oni Sanctum", seals=4)],
+              door("to_sanctum", 44, 15, "zd1_r5_sanctum", "from_mirrors", "Oni Sanctum", seals=4)],
     "checkpoint": [2, S], "seal": True,
-    "enemies": [e("shadowkhan", 14, S), e("shadowkhan_elite", 17, 13), e("shadowkhan", 25, 11),
-                e("shadowkhan_elite", 32, 13), e("shadowkhan", 40, 13)],
-    "waves": [wave([e("shadowkhan", 5, S), e("shadowkhan", 10, 15), e("shadowkhan", 30, S),
-                    e("shadowkhan", 37, 15)], when_alive=1, at=40)],
-    "props": [{"type": "talisman_seal", "pos": [41, 13], "stone": "snake"}],
+    "enemies": [e("shadowkhan", 14, S), e("shadowkhan_elite", 12, 13), e("shadowkhan", 22, 11),
+                e("shadowkhan_elite", 30, 13), e("shadowkhan", 40, 15)],
+    "waves": [wave([e("shadowkhan", 5, S), e("shadowkhan", 8, 15), e("shadowkhan", 30, S),
+                    e("shadowkhan", 36, 16)], when_alive=1, at=40)],
+    "props": [{"type": "talisman_seal", "pos": [41, 15], "stone": "snake"}],
 }
 
 # R5 ONI SANCTUM - the duel. Flat floor, two low perches.

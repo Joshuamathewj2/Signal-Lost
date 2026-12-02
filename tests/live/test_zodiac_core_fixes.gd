@@ -209,6 +209,8 @@ func _run() -> void:
 	Zodiac.mark_intro_seen(1)
 	SceneRouter.is_transitioning = true
 	map.start_chapter(1)
+	for c in map.find_children("*", "ZodiacCard", true, false):
+		(c as ZodiacCard).close()   # the chapter / loading card
 	SceneRouter.is_transitioning = false
 	_check(not map._busy, "#23 the map is not stuck busy when the router refuses")
 	_report()

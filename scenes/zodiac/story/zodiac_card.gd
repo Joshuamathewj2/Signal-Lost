@@ -15,6 +15,9 @@ const HOLD_SKIP: float = 1.0
 var mode: String = "intro"          ## "intro" | "outro"
 var chapter_id: int = 1
 var run_stats: Dictionary = {}
+## > 0: closes by itself after this many seconds (the loading card of a chapter
+## whose intro was already seen).
+var auto_close: float = 0.0
 
 var _t: float = 0.0
 var _hold: float = 0.0
@@ -32,11 +35,11 @@ func _ready() -> void:
 	_info = Zodiac.chapter_info(chapter_id) if Zodiac != null else {}
 	var bd := ZodiacBackdrop.new()
 	bd.tint = Color.from_string(str(_info.get("color", "#c4142b")), Color(0.78, 0.08, 0.1))
-	bd.moon = mode == "intro"
+	bd.moon = false
 	bd.show_behind_parent = true  # our own _draw goes on top
 	add_child(bd)
 	_btn = Button.new()
-	_btn.text = "BEGIN  ▸" if mode == "intro" else "CONTINUE  ▸"
+	_btn.text = ("LOADING" if auto_close > 0.0 else "BEGIN  ▸") if mode == "intro" else "CONTINUE  ▸"
 	_btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_btn.position = Vector2(-120, -150)
 	_btn.size = Vector2(240, 56)
@@ -55,6 +58,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if auto_close > 0.0 and _t >= auto_close:
+		close()
+		return
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_hold += delta
 		if _hold >= HOLD_SKIP:

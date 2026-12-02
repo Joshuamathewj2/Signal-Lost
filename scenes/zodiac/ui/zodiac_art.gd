@@ -64,7 +64,8 @@ static func draw_stone(ci: CanvasItem, c: Vector2, r: float, id: String, owned: 
 static func draw_mask(ci: CanvasItem, c: Vector2, s: float, mask_id: String, col: Color, lit: bool = true, alpha: float = 1.0) -> void:
 	var t: Texture2D = tex("mask_%s" % mask_id)
 	if t != null:
-		var tint: Color = Color(1, 1, 1, alpha) if lit else Color(0.15, 0.15, 0.18, alpha)
+		# Locked masks stay recognisable: dimmed and cooled, not blacked out.
+		var tint: Color = Color(1, 1, 1, alpha) if lit else Color(0.42, 0.42, 0.5, alpha * 0.85)
 		ci.draw_texture_rect(t, Rect2(c - Vector2(s, s), Vector2(s, s) * 2.0), false, tint)
 		return
 	var face: Color = Color(col, alpha) if lit else Color(0.12, 0.12, 0.14, alpha)

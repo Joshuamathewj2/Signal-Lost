@@ -89,7 +89,7 @@
       {
        "type": "shadowkhan",
        "position": [
-        14,
+        12,
         13
        ]
       }
@@ -165,7 +165,7 @@
     {
      "type": "shadowkhan",
      "position": [
-      18,
+      13,
       13
      ]
     },
@@ -198,14 +198,14 @@
       {
        "type": "shadowkhan",
        "position": [
-        26,
+        18,
         11
        ]
       },
       {
        "type": "shadowkhan",
        "position": [
-        10,
+        8,
         15
        ]
       }
@@ -283,7 +283,7 @@
     {
      "type": "shadowkhan",
      "position": [
-      14,
+      12,
       13
      ]
     },
@@ -291,7 +291,7 @@
      "type": "shadowkhan",
      "position": [
       19,
-      15
+      16
      ]
     },
     {
@@ -304,7 +304,7 @@
     {
      "type": "shadowkhan_elite",
      "position": [
-      34,
+      32,
       11
      ]
     },
@@ -330,7 +330,7 @@
       {
        "type": "shadowkhan",
        "position": [
-        42,
+        40,
         13
        ]
       },
@@ -395,7 +395,7 @@
     ],
     "from_sanctum": [
      42,
-     13
+     15
     ]
    },
    "doors": [
@@ -415,7 +415,7 @@
      "name": "to_sanctum",
      "trigger_rect": [
       44,
-      11,
+      13,
       2,
       3
      ],
@@ -441,21 +441,21 @@
     {
      "type": "shadowkhan_elite",
      "position": [
-      17,
+      12,
       13
      ]
     },
     {
      "type": "shadowkhan",
      "position": [
-      25,
+      22,
       11
      ]
     },
     {
      "type": "shadowkhan_elite",
      "position": [
-      32,
+      30,
       13
      ]
     },
@@ -463,7 +463,7 @@
      "type": "shadowkhan",
      "position": [
       40,
-      13
+      15
      ]
     }
    ],
@@ -481,7 +481,7 @@
       {
        "type": "shadowkhan",
        "position": [
-        10,
+        8,
         15
        ]
       },
@@ -495,8 +495,8 @@
       {
        "type": "shadowkhan",
        "position": [
-        37,
-        15
+        36,
+        16
        ]
       }
      ],
@@ -508,7 +508,7 @@
      "type": "talisman_seal",
      "pos": [
       41,
-      13
+      15
      ],
      "stone": "snake"
     }

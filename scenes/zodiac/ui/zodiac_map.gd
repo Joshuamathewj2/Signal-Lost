@@ -35,7 +35,7 @@ func _ready() -> void:
 	theme = THEME
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bd := ZodiacBackdrop.new()
-	bd.moon = true
+	bd.moon = false  # the road of masks crosses the sky; the moon would hide it
 	bd.show_behind_parent = true  # our own _draw goes on top
 	add_child(bd)
 	var chapters: Array = Zodiac.chapters() if Zodiac != null else []
@@ -148,16 +148,18 @@ func start_chapter(id: int) -> void:
 		if not started:
 			_busy = false
 			_focus_selected.call_deferred()
-	if Zodiac != null and not Zodiac.intros_seen.has(id):
-		var card := ZodiacCard.new()
-		card.mode = "intro"
-		card.chapter_id = id
-		add_child(card)
-		card.finished.connect(func() -> void:
+	# The chapter card is also the loading screen: full intro the first time,
+	# a short mask card (auto-closing, skippable) after that.
+	var card := ZodiacCard.new()
+	card.mode = "intro"
+	card.chapter_id = id
+	if Zodiac != null and Zodiac.intros_seen.has(id):
+		card.auto_close = 1.5
+	add_child(card)
+	card.finished.connect(func() -> void:
+		if Zodiac != null:
 			Zodiac.mark_intro_seen(id)
-			go.call())
-	else:
-		go.call()
+		go.call())
 
 
 func _draw() -> void:
@@ -247,7 +249,7 @@ class _MaskNode extends Button:
 			draw_circle(c, r, Color(col, 0.10 + 0.05 * sin(_t * 4.0)))
 			draw_arc(c, r - 2.0, 0.0, TAU, 40, Color(1, 1, 1, 0.8), 1.5)
 		var lit: bool = st == "open" or st == "cleared"
-		ZodiacArt.draw_mask(self, c, r * 0.62, str(info.get("mask", "")), col if st != "cleared" else col.darkened(0.45), lit)
+		ZodiacArt.draw_mask(self, c, r * 0.82, str(info.get("mask", "")), col if st != "cleared" else col.darkened(0.45), lit)
 		match st:
 			"cleared":
 				draw_line(c + Vector2(-2, -r * 0.6), c + Vector2(4, r * 0.55), Color(1, 1, 1, 0.9), 2.5)

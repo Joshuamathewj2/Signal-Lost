@@ -121,6 +121,34 @@ def _hgap(a, b):
     return max(0, max(a[1], b[1]) - min(a[2], b[2]) - 1)
 
 
+def _overlap(a, b):
+    return min(a[2], b[2]) - max(a[1], b[1]) + 1
+
+
+def can_move(grid, a, b):
+    """Comfortable moves only (the hero's apex is ~2.75 tiles; 2-tile diagonal hops
+    onto an edge need a perfect jump). a, b: (row, x0, x1) standable segments.
+      same height  gap <= 3
+      1 tile up    gap <= 2
+      2 tiles up   straight up THROUGH a one-way platform overlapping by >= 2 tiles
+      drop         gap <= 3 + drop // 2"""
+    up = a[0] - b[0]
+    g = _hgap(a, b)
+    if up == 0:
+        return g <= GAP
+    if up == 1:
+        return g <= 2
+    if up == 2:
+        ov = _overlap(a, b)
+        if ov < 2:
+            return False
+        x0, x1 = max(a[1], b[1]), min(a[2], b[2])
+        return all(grid[b[0] + 1][x] == '=' for x in range(x0, x1 + 1))
+    if up < 0:
+        return g <= GAP + (-up) // 2
+    return False
+
+
 def reachable_segments(grid, start):
     segs = _segments(grid)
     seen, todo = set(), []
@@ -131,11 +159,7 @@ def reachable_segments(grid, start):
     while todo:
         a = todo.pop()
         for b in segs:
-            if b in seen:
-                continue
-            g = _hgap(a, b)
-            up = a[0] - b[0]
-            if (0 <= up <= RISE and g <= GAP) or (up < 0 and g <= GAP + (-up) // 2):
+            if b not in seen and can_move(grid, a, b):
                 seen.add(b)
                 todo.append(b)
     return seen
