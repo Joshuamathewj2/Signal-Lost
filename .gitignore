@@ -21,3 +21,6 @@ __pycache__/
 .env.*
 *.pem
 *.key
+
+# Zodiac art debug previews (tools/zodiac/art/sheet_to_atlas.py)
+assets/zodiac/_build/
