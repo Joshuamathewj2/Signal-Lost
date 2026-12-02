@@ -14,6 +14,8 @@ signal closed
 @onready var perf_check: CheckButton = $CenterContainer/Panel/VBoxContainer/ScrollContainer/GridContainer/PerfCheck
 @onready var fullscreen_check: CheckButton = $CenterContainer/Panel/VBoxContainer/ScrollContainer/GridContainer/FullscreenCheck
 @onready var quick_scream_check: CheckButton = $CenterContainer/Panel/VBoxContainer/ScrollContainer/GridContainer/QuickScreamCheck
+## Zodiac Shadows accessibility: dims the Full Flash white-out and the menu static.
+@onready var reduced_flash_check: CheckButton = get_node_or_null("CenterContainer/Panel/VBoxContainer/ScrollContainer/GridContainer/ReducedFlashCheck") as CheckButton
 
 @onready var back_btn: UiButton = $CenterContainer/Panel/VBoxContainer/BackButton
 
@@ -42,6 +44,8 @@ func _ready() -> void:
 		fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	if quick_scream_check != null:
 		quick_scream_check.toggled.connect(_on_quick_scream_toggled)
+	if reduced_flash_check != null:
+		reduced_flash_check.toggled.connect(func(on: bool) -> void: SaveData.set_setting("reduced_flash", on))
 
 	if back_btn != null:
 		back_btn.pressed.connect(close)
@@ -71,6 +75,8 @@ func _load_values() -> void:
 		fullscreen_check.button_pressed = bool(SaveData.get_setting("fullscreen", false))
 	if quick_scream_check != null:
 		quick_scream_check.button_pressed = bool(SaveData.get_setting("quick_scream", false))
+	if reduced_flash_check != null:
+		reduced_flash_check.button_pressed = bool(SaveData.get_setting("reduced_flash", false))
 
 func _on_master_changed(val: float) -> void:
 	SaveData.set_setting("master_volume", int(val))
