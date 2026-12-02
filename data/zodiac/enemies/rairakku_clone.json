@@ -1,14 +1,14 @@
 {
- "manifest": "boss_listener",
+ "manifest": "zb_rairakku",
  "_doc": "RAIRAKKU SHADOW CLONE. Same look, 2 HP, no echo-sprint. Its eyes never catch the light.",
  "weight_class": "heavy",
  "health": 2,
  "poise": 30,
- "bar_y": -150,
+ "bar_y": -175,
+ "sense_y": -178,
  "hyper_armor": false,
  "echo_sprint": false,
  "halo": false,
- "skin_tint": "#d0506e",
  "close_sense": 90.0,
  "hears": [
   0,
@@ -55,8 +55,8 @@
    "walk"
   ],
   "run": [
-   "walk",
-   "dash"
+   "run",
+   "walk"
   ],
   "attack": [
    "slam"
@@ -65,7 +65,7 @@
    "windup"
   ],
   "hurt": [
-   "stagger"
+   "hit"
   ],
   "stun": [
    "stagger"

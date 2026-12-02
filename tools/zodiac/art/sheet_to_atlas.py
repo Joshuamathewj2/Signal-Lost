@@ -103,7 +103,7 @@ def build(unit, spec):
     for (fx0, fy0, fx1, fy1) in spec.get('ink_rects', []):
         reg = rgb[fy0:fy1, fx0:fx1]
         grey = (reg.max(-1) - reg.min(-1) < 30) & (reg.max(-1) > 60)
-        reg[grey] = (12.0, 10.0, 12.0)
+        reg[grey] = tuple(float(c) for c in spec.get('ink_color', [12, 10, 12]))
     out_rgb, alpha = key_magenta(rgb)
     # Captions Flow adds under the last row despite "no text": a band below every pose's feet.
     if spec.get('erase_below_frac'):

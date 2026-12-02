@@ -65,17 +65,17 @@ VILLAINS['shadowkhan_elite'] = (el, 'blade')
 # tinted crimson-violet until the Flow sheet exists. boss_rairakku.gd adds phases,
 # clones and the eye-glint tell.
 LISTENER_ANIMS = {
-    'idle': ['idle'], 'walk': ['walk'], 'run': ['walk', 'dash'], 'attack': ['slam'],
-    'telegraph': ['windup'], 'hurt': ['stagger'], 'stun': ['stagger'], 'die': ['defeat'],
+    'idle': ['idle'], 'walk': ['walk'], 'run': ['run', 'walk'], 'attack': ['slam'],
+    'telegraph': ['windup'], 'hurt': ['hit'], 'stun': ['stagger'], 'die': ['defeat'],
     'evade': ['dash'], 'dash': ['dash'],
 }
 loco = copy.deepcopy(sumo['locomotion'])
 loco.update({'run_speed': 128.0, 'sneak_speed': 60.0, 'ground_accel': 1100.0})
 boss = {
-    'manifest': 'boss_listener',
+    'manifest': 'zb_rairakku',  # Google Flow sheet (tools/zodiac/art/units.json)
     '_doc': 'RAIRAKKU (Zodiac Ch I boss). EnemyBase brain + boss_rairakku.gd (phases, shadow clones, eye glint). Echo-sprints to loud pulses: careless light is punished.',
-    'weight_class': 'heavy', 'health': 30, 'poise': 180, 'bar_y': -150, 'hyper_armor': False,
-    'echo_sprint': True, 'halo': False, 'skin_tint': '#d0506e', 'close_sense': 90.0,
+    'weight_class': 'heavy', 'health': 30, 'poise': 180, 'bar_y': -175, 'sense_y': -178, 'hyper_armor': False,
+    'echo_sprint': True, 'halo': False, 'close_sense': 90.0,
     'hears': [0, 2, 3, 7], 'locomotion': loco,
     'jump': {'can_jump': True, 'jump_height': 80.0, 'cooldown': 0.8, 'max_gap': 96.0},
     'dash': {'speed': 620.0, 'time': 0.32, 'cooldown': 1.6, 'telegraph': 0.0},
@@ -98,7 +98,7 @@ boss = {
         {'name': 'shadow_wave', 'type': 'ground_wave', 'range': 380, 'min_range': 100, 'max_dy': 40,
          'telegraph': 0.8, 'active': 0.2, 'recovery': 0.8, 'cooldown': 3.6, 'weight': 2, 'damage': 1,
          'poise': 40, 'knockback': 280, 'wave_speed': 320, 'wave_range': 520, 'shake': 0.35,
-         'anim_telegraph': 'windup', 'anim_strike': 'slam', 'tell': '≋'},
+         'anim_telegraph': 'windup', 'anim_strike': 'stomp', 'tell': '≋'},
     ],
 }
 VILLAINS['boss_rairakku'] = (boss, None)
@@ -106,7 +106,7 @@ VILLAINS['boss_rairakku'] = (boss, None)
 clone = copy.deepcopy(boss)
 clone.update({
     '_doc': 'RAIRAKKU SHADOW CLONE. Same look, 2 HP, no echo-sprint. Its eyes never catch the light.',
-    'health': 2, 'poise': 30, 'echo_sprint': False, 'bar_y': -150,
+    'health': 2, 'poise': 30, 'echo_sprint': False, 'bar_y': -175, 'sense_y': -178,
 })
 clone['attacks'] = [a for a in copy.deepcopy(boss['attacks']) if a['name'] in ('claw_slam', 'rake')]  # no blur_dash
 for a in clone['attacks']:

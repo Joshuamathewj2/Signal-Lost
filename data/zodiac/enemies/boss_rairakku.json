@@ -1,14 +1,14 @@
 {
- "manifest": "boss_listener",
+ "manifest": "zb_rairakku",
  "_doc": "RAIRAKKU (Zodiac Ch I boss). EnemyBase brain + boss_rairakku.gd (phases, shadow clones, eye glint). Echo-sprints to loud pulses: careless light is punished.",
  "weight_class": "heavy",
  "health": 30,
  "poise": 180,
- "bar_y": -150,
+ "bar_y": -175,
+ "sense_y": -178,
  "hyper_armor": false,
  "echo_sprint": true,
  "halo": false,
- "skin_tint": "#d0506e",
  "close_sense": 90.0,
  "hears": [
   0,
@@ -55,8 +55,8 @@
    "walk"
   ],
   "run": [
-   "walk",
-   "dash"
+   "run",
+   "walk"
   ],
   "attack": [
    "slam"
@@ -65,7 +65,7 @@
    "windup"
   ],
   "hurt": [
-   "stagger"
+   "hit"
   ],
   "stun": [
    "stagger"
@@ -175,7 +175,7 @@
    "wave_range": 520,
    "shake": 0.35,
    "anim_telegraph": "windup",
-   "anim_strike": "slam",
+   "anim_strike": "stomp",
    "tell": "≋"
   }
  ]

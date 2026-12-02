@@ -24,7 +24,7 @@ const SPLITS: Array = [
 	{"at": 0.33, "clones": 4},
 ]
 const CLONE_SPACING: float = 84.0
-const EYE_OFFSET: Vector2 = Vector2(6.0, -118.0)
+const EYE_OFFSET: Vector2 = Vector2(20.0, -55.0)
 
 var phase: int = 0
 var clones: Array[Node2D] = []
@@ -87,6 +87,9 @@ func _shadow_split() -> void:
 	var n: int = int(SPLITS[phase]["clones"])
 	phase += 1
 	phase_changed.emit(phase)
+	var vis: Node = get_node_or_null("Visual")
+	if vis != null and vis.has_method("play_anim"):
+		vis.call("play_anim", &"split")
 	_prune_clones()
 	var room: Node = _room()
 	var parent: Node2D = get_parent() as Node2D
