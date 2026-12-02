@@ -10,7 +10,11 @@ signal impacted(at_position: Vector2, hit_entity: Node)
 
 @export var speed: float = 580.0
 @export var damage: int = 1
-@export var poise_damage: float = 10.0
+## Poise lands even through enemy i-frames: ~3 stars stagger a footsoldier,
+## opening them to an execution.
+@export var poise_damage: float = 18.0
+@export var knockback_force: float = 90.0
+@export var hitstop_duration: float = 0.03
 @export var noise_radius: float = 120.0
 @export var max_lifetime: float = 2.0
 
@@ -86,6 +90,8 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _handle_impact(entity: Node) -> void:
+	if entity != null and entity.is_in_group(&"player"):
+		return
 	is_stuck = true
 
 	# Emit acoustic distraction lure for nearby guards to investigate
@@ -93,7 +99,12 @@ func _handle_impact(entity: Node) -> void:
 		var ev := NoiseEvent.make(global_position, noise_radius, 1.5, NoiseEvent.NoiseType.COMBAT, self)
 		NoiseBus.emit_noise(ev)
 
-	if entity != null:
+	# Through the hurtbox when there is one, so shields and boss phase
+	# invulnerability apply exactly as they do to melee.
+	var hurtbox: HurtboxComponent = entity.get_node_or_null("HurtboxComponent") as HurtboxComponent if entity != null else null
+	if hurtbox != null:
+		hurtbox.receive_hit(self)
+	elif entity != null:
 		var hc: Node = entity.get_node_or_null("HealthComponent")
 		if hc != null and hc.has_method("take_damage"):
 			hc.call("take_damage", damage, direction * 80.0, &"shuriken")

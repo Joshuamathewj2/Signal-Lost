@@ -39,6 +39,7 @@ func _run() -> void:
 	await _test_fault_line()
 	await _test_gale()
 	await _test_fan_parry_window()
+	await _test_shuriken_sidearm()
 
 	for r in results:
 		print("  ok  ", r)
@@ -213,3 +214,25 @@ func _test_fan_parry_window() -> void:
 	var kat_t: float = player.combat.parry_timer
 	player.combat.stop_guard()
 	_check(fan_t > kat_t, "war fan parry window %.3f s > katana %.3f s" % [fan_t, kat_t])
+
+
+## G (ability_secondary) throws a star with any weapon; it crosses the room and lands.
+func _test_shuriken_sidearm() -> void:
+	await _place_player(300.0, 1)
+	_equip("katana")
+	var e: EnemyBase = _spawn(520.0)
+	await _frames(3)
+	var hp0: int = e.health_component.current_health
+	var ammo0: int = player.combat.shuriken_ammo
+	var press := InputEventAction.new()
+	press.action = &"ability_secondary"
+	press.pressed = true
+	Input.parse_input_event(press)
+	var release := InputEventAction.new()
+	release.action = &"ability_secondary"
+	release.pressed = false
+	Input.parse_input_event(release)
+	await _until(func() -> bool: return e.health_component.current_health < hp0, 120)
+	_check(player.combat.shuriken_ammo == ammo0 - 1, "G spends one shuriken (%d -> %d)" % [ammo0, player.combat.shuriken_ammo])
+	_check(e.health_component.current_health < hp0, "shuriken hits an enemy 220 px away")
+	e.queue_free()

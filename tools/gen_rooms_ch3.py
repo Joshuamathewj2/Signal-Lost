@@ -73,11 +73,13 @@ ROOMS['ch3_room_01_nave'] = {
               door("to_corridor", [46, 7, 2, 3], "ch3_room_03_corridor", "from_nave", "False Corridor")],
     "checkpoint": [3, 17], "seal": True,
     "intro": "THE NAVE - the dead frequency jams loud pulses. Whisper, and listen.",
-    "enemies": [{"type": "echo_phantom", "position": [26, 17]}, {"type": "cantor", "position": [34, 11]}],
+    "enemies": [{"type": "echo_phantom", "position": [26, 17]}, {"type": "cantor", "position": [34, 11]},
+                {"type": "speedster", "position": [42, 9]}],
     "props": [
         {"type": "dead_zone", "rect": [12, 3, 24, 15], "max_tier": 0},
         {"type": "shrine", "pos": [6, 17]},
         {"type": "echo_cache", "pos": [31, 18], "id": "c1"},
+        {"type": "power_cache", "pos": [16, 18], "power": "shield"},   # v4: in the collapsed floor
     ],
 }
 
@@ -104,7 +106,7 @@ ROOMS['ch3_room_02_foundry'] = {
     "checkpoint": [3, 19], "seal": True,
     "intro": "THE BELL FOUNDRY - strike the bells or sing to them. Three in one breath open the gate.",
     "enemies": [{"type": "seismic_monk", "position": [14, 19]}, {"type": "bell_warden", "position": [26, 19]},
-                {"type": "cantor", "position": [32, 9]}],
+                {"type": "cantor", "position": [32, 9]}, {"type": "sumo", "position": [20, 19]}],
     "props": [
         {"type": "bell", "pos": [8, 14], "group": "foundry"},
         {"type": "bell", "pos": [20, 10], "group": "foundry"},
@@ -112,6 +114,7 @@ ROOMS['ch3_room_02_foundry'] = {
         {"type": "bell_gate", "rect": [36, 17, 1, 3], "group": "foundry", "bells": 3, "window": 6.0},
         {"type": "weapon_cache", "pos": [40, 19], "weapon": "kusarigama"},
         {"type": "echo_cache", "pos": [41, 7], "id": "c2"},
+        {"type": "power_cache", "pos": [37, 7], "power": "armour"},     # v4: above the bell gate
     ],
 }
 
@@ -139,7 +142,7 @@ ROOMS['ch3_room_03_corridor'] = {
     "checkpoint": [3, 27], "seal": True,
     "intro": "THE FALSE CORRIDOR - some ledges are only echoes. Pulse twice, from two places.",
     "enemies": [{"type": "echo_phantom", "position": [14, 27]}, {"type": "cantor", "position": [16, 15]},
-                {"type": "cantor", "position": [6, 9]}],
+                {"type": "cantor", "position": [6, 9]}, {"type": "blade", "position": [7, 21]}],
     "props": [
         {"type": "ghost_platform", "from": [21, 22], "len": 4},
         {"type": "ghost_platform", "from": [21, 18], "len": 4},
@@ -174,12 +177,13 @@ ROOMS['ch3_room_04_lung'] = {
     "checkpoint": [3, 7], "seal": True,
     "intro": "THE LUNG - move while it inhales (silence). Climb when it exhales.",
     "enemies": [{"type": "silent_executioner", "position": [28, 17]}, {"type": "acoustic_hunter", "position": [41, 17]},
-                {"type": "echo_phantom", "position": [16, 17]}],
+                {"type": "echo_phantom", "position": [16, 17]}, {"type": "electro", "position": [33, 17]}],
     "props": [
         {"type": "lung_vent", "pos": [13, 17], "dir": 1, "length": 15, "period": 6.0, "offset": 0.0},
         {"type": "lung_vent", "pos": [45, 17], "dir": -1, "length": 12, "period": 6.0, "offset": 3.0},
         {"type": "weapon_cache", "pos": [38, 12], "weapon": "war_fan"},
         {"type": "echo_cache", "pos": [22, 12], "id": "c4"},
+        {"type": "power_cache", "pos": [4, 13], "power": "colossus"},   # v4: off the west ladder
     ],
 }
 
@@ -210,7 +214,8 @@ ROOMS['ch3_room_05_bridge'] = {
     "checkpoint": [4, 13], "seal": True,
     "intro": "THE RESONANCE BRIDGE - pulse to make it sing. It holds while it rings.",
     "enemies": [{"type": "bell_warden", "position": [40, 13]}, {"type": "cantor", "position": [45, 13]},
-                {"type": "echo_phantom", "position": [24, 20]}],
+                {"type": "echo_phantom", "position": [24, 20]}, {"type": "sumo", "position": [38, 13]},
+                {"type": "blade", "position": [44, 13]}],
     "props": [
         {"type": "resonant_platform", "from": [15, 14], "len": 4},
         {"type": "resonant_platform", "from": [21, 14], "len": 4},
@@ -219,15 +224,16 @@ ROOMS['ch3_room_05_bridge'] = {
         {"type": "shrine", "pos": [8, 13]},
         {"type": "weapon_cache", "pos": [42, 13], "weapon": "odachi"},
         {"type": "echo_cache", "pos": [18, 20], "id": "c5"},
+        {"type": "power_cache", "pos": [30, 20], "power": "blaster"},   # v4: bottom of the chasm
     ],
 }
 
-# R6 ANECHOIC SANCTUM 48x22 - the Curator.
+# R6 ANECHOIC SANCTUM 48x22 - v4: the Last Listener (the Curator was only its keeper).
 r = Room(48, 22)
 r.fill(1, 20, 46, 20)                      # sanctum floor, stand 19
-r.plat(8, 13, 16)                          # stand 15
-r.plat(34, 39, 16)                         # stand 15
-r.plat(20, 27, 13)                         # stand 12
+r.plat(8, 17, 18)                          # stand 17
+r.plat(30, 39, 18)                         # stand 17
+r.plat(20, 27, 16)                         # stand 15
 r.fill(0, 18, 0, 19, '.')                  # west door -> Bridge
 r.put(4, 19, 'P')
 r.write('ch3_room_06_sanctum.txt', [('name', 'C3 Anechoic Sanctum'), ('room', 'C3R6'), ('seed', '3606'), ('theme', 'cathedral')])
@@ -236,9 +242,9 @@ ROOMS['ch3_room_06_sanctum'] = {
     "grid_size": [48, 22],
     "spawns": {"default": [4, 19], "from_bridge": [3, 19]},
     "doors": [door("to_bridge", [0, 17, 2, 3], "ch3_room_05_bridge", "from_sanctum", "Resonance Bridge")],
-    "checkpoint": [4, 19], "seal": False, "boss": True, "boss_title": "THE CURATOR",
-    "intro": "THE ANECHOIC SANCTUM",
-    "enemies": [{"type": "boss_curator", "position": [34, 19]}],
+    "checkpoint": [4, 19], "seal": False, "boss": True, "boss_title": "THE LAST LISTENER",
+    "intro": "THE ANECHOIC SANCTUM - something here has been listening all along",
+    "enemies": [{"type": "boss_listener", "position": [34, 19]}],
     "props": [],
 }
 
@@ -255,8 +261,9 @@ level_json_path = "res://data/chapter3.json"
 """
 
 chapter = {"name": "Chapter III: Cathedral of Silence", "chapter": 3, "start_room": "ch3_room_01_nave",
-           "seals_required": 5, "boss_name": "THE CURATOR",
-           "intro": "CHAPTER III - CATHEDRAL OF SILENCE\nBreak the five seals. Silence the Curator.",
+           "seals_required": 5, "boss_name": "THE LAST LISTENER",
+           "intro": "CHAPTER III - CATHEDRAL OF SILENCE\nBreak the five seals. Four reliquaries hide the old powers.\n"
+                    "Something in the Sanctum is listening.",
            "rooms": {}}
 for rid, info in ROOMS.items():
     info = dict(info)

@@ -9,11 +9,17 @@ extends Node2D
 ##           the hero once on contact. Jump it or dash through it.
 ## Damage goes through the hero's HurtboxComponent via a VillainHitbox, so
 ## guard and parry still apply.
+## v4: `unit` / `tell_anim` / `strike_anim` let other casters reuse the pillar
+## (Electro's storm pillars, the Last Listener's bell rain). An empty tell_anim
+## shows only the drawn warning column.
 
 enum Mode { PILLAR, CLONE }
 
 const UNIT: String = "boss_leviathan"
 
+var unit: String = UNIT
+var tell_anim: StringName = &"floor_fracture"
+var strike_anim: StringName = &"energy_pillar"
 var mode: Mode = Mode.PILLAR
 var delay: float = 0.8
 var damage: int = 1
@@ -31,11 +37,15 @@ var _sprite: ManifestSprite = null
 var _hitbox: VillainHitbox = null
 
 
-static func pillar(parent: Node, pos: Vector2, p_delay: float, p_source: Node) -> BossHazard:
+static func pillar(parent: Node, pos: Vector2, p_delay: float, p_source: Node, p_unit: String = UNIT,
+		p_tell: StringName = &"floor_fracture", p_strike: StringName = &"energy_pillar") -> BossHazard:
 	var h := BossHazard.new()
 	h.mode = Mode.PILLAR
 	h.delay = p_delay
 	h.source = p_source
+	h.unit = p_unit
+	h.tell_anim = p_tell
+	h.strike_anim = p_strike
 	parent.add_child(h)
 	h.global_position = pos
 	return h
@@ -69,11 +79,14 @@ func _ready() -> void:
 	_sprite = ManifestSprite.new()
 	_sprite.use_parent_material = true
 	add_child(_sprite)
-	_sprite.unit = UNIT
+	_sprite.unit = unit
 	_sprite.set_facing(dir)
 	if mode == Mode.PILLAR:
-		_sprite.play_anim(&"floor_fracture", true)
-		_sprite.force_tint("warning", delay)
+		if tell_anim != &"":
+			_sprite.play_anim(tell_anim, true)
+			_sprite.force_tint("warning", delay)
+		else:
+			_sprite.visible = false
 	else:
 		_sprite.play_anim(&"clone", true)
 		modulate.a = 0.0
@@ -86,7 +99,8 @@ func _physics_process(delta: float) -> void:
 	if not _armed and _t >= delay:
 		_armed = true
 		if mode == Mode.PILLAR:
-			_sprite.play_anim(&"energy_pillar", true)
+			_sprite.visible = true
+			_sprite.play_anim(strike_anim, true)
 			ParticlesFactory.spawn_smash_impact(get_parent(), global_position)
 			get_tree().call_group(&"camera_rig", &"add_trauma", 0.15)
 			if NoiseBus != null:
@@ -112,6 +126,7 @@ func _check_hit() -> void:
 	if absf(d.x) > width or d.y > 8.0 or d.y < -height:
 		return
 	_done = true
+	_hitbox.configure({"damage": damage, "poise": 30.0, "knockback": 220.0})
 	var hurt: HurtboxComponent = p.get_node_or_null("HurtboxComponent") as HurtboxComponent
 	if hurt != null:
 		hurt.receive_hit(_hitbox)

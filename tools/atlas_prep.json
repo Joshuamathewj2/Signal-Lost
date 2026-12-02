@@ -916,6 +916,1058 @@
     }
    ],
    "erase": []
+  },
+  "boss_listener": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   },
+   "erase": [
+    {
+     "rect": [
+      235,
+      472,
+      319,
+      514
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      774,
+      471,
+      884,
+      515
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1313,
+      471,
+      1441,
+      515
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1843,
+      471,
+      1980,
+      515
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2419,
+      471,
+      2525,
+      515
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      0,
+      454,
+      2752,
+      462
+     ],
+     "only_if": {
+      "max_sat": 40
+     },
+     "reason": "ground line"
+    },
+    {
+     "rect": [
+      211,
+      984,
+      340,
+      1028
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      746,
+      984,
+      899,
+      1028
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1325,
+      984,
+      1427,
+      1028
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1814,
+      984,
+      2032,
+      1028
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2388,
+      984,
+      2558,
+      1028
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      0,
+      968,
+      2752,
+      975
+     ],
+     "only_if": {
+      "max_sat": 40
+     },
+     "reason": "ground line"
+    },
+    {
+     "rect": [
+      201,
+      1479,
+      347,
+      1523
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      759,
+      1480,
+      897,
+      1523
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1222,
+      1480,
+      1528,
+      1523
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1805,
+      1479,
+      2053,
+      1523
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2422,
+      1480,
+      2543,
+      1523
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      0,
+      1460,
+      2752,
+      1468
+     ],
+     "only_if": {
+      "max_sat": 40
+     },
+     "reason": "ground line"
+    }
+   ]
+  },
+  "sumo": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   },
+   "erase": [
+    {
+     "rect": [
+      179,
+      492,
+      416,
+      534
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      762,
+      492,
+      899,
+      534
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1305,
+      492,
+      1446,
+      534
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1800,
+      492,
+      2048,
+      534
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2326,
+      492,
+      2599,
+      534
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      137,
+      998,
+      456,
+      1041
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      697,
+      998,
+      971,
+      1041
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1274,
+      998,
+      1479,
+      1041
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1871,
+      998,
+      1980,
+      1041
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2356,
+      998,
+      2570,
+      1041
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      245,
+      1480,
+      347,
+      1522
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      747,
+      1480,
+      920,
+      1522
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1283,
+      1480,
+      1470,
+      1522
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1809,
+      1480,
+      2038,
+      1522
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2350,
+      1480,
+      2578,
+      1522
+     ],
+     "reason": "caption"
+    }
+   ]
+  },
+  "blade": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   },
+   "erase": [
+    {
+     "rect": [
+      247,
+      492,
+      349,
+      540
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      768,
+      493,
+      898,
+      540
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1308,
+      492,
+      1446,
+      540
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1776,
+      492,
+      2050,
+      540
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2353,
+      492,
+      2573,
+      540
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      200,
+      987,
+      392,
+      1034
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      736,
+      987,
+      932,
+      1034
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1320,
+      987,
+      1431,
+      1034
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1836,
+      987,
+      1991,
+      1035
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2388,
+      987,
+      2529,
+      1034
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      209,
+      1474,
+      383,
+      1521
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      760,
+      1474,
+      911,
+      1521
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1314,
+      1475,
+      1442,
+      1521
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1830,
+      1475,
+      2004,
+      1521
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2348,
+      1474,
+      2563,
+      1521
+     ],
+     "reason": "caption"
+    }
+   ]
+  },
+  "speedster": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   },
+   "erase": [
+    {
+     "rect": [
+      235,
+      505,
+      320,
+      547
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      688,
+      504,
+      851,
+      547
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1225,
+      504,
+      1393,
+      547
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1773,
+      504,
+      1941,
+      547
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2380,
+      504,
+      2488,
+      547
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      0,
+      490,
+      2752,
+      500
+     ],
+     "only_if": {
+      "max_sat": 40
+     },
+     "reason": "ground line"
+    },
+    {
+     "rect": [
+      202,
+      1013,
+      368,
+      1056
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      778,
+      1013,
+      883,
+      1056
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1327,
+      1013,
+      1427,
+      1056
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1833,
+      1013,
+      1975,
+      1056
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2360,
+      1013,
+      2546,
+      1056
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      0,
+      999,
+      2752,
+      1008
+     ],
+     "only_if": {
+      "max_sat": 40
+     },
+     "reason": "ground line"
+    },
+    {
+     "rect": [
+      239,
+      1488,
+      343,
+      1531
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      775,
+      1488,
+      887,
+      1531
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1307,
+      1488,
+      1446,
+      1531
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1787,
+      1488,
+      2023,
+      1531
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2390,
+      1488,
+      2514,
+      1531
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      0,
+      1474,
+      2752,
+      1483
+     ],
+     "only_if": {
+      "max_sat": 40
+     },
+     "reason": "ground line"
+    }
+   ]
+  },
+  "electro": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   },
+   "erase": [
+    {
+     "rect": [
+      227,
+      466,
+      318,
+      509
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      748,
+      466,
+      894,
+      509
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1299,
+      466,
+      1453,
+      509
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1855,
+      466,
+      1994,
+      510
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2374,
+      466,
+      2579,
+      510
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      167,
+      981,
+      376,
+      1024
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      762,
+      981,
+      891,
+      1024
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1319,
+      981,
+      1351,
+      1024
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1861,
+      981,
+      1988,
+      1024
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2363,
+      981,
+      2591,
+      1024
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      219,
+      1481,
+      331,
+      1524
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      734,
+      1481,
+      918,
+      1524
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1300,
+      1481,
+      1453,
+      1524
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1808,
+      1481,
+      2044,
+      1524
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2431,
+      1481,
+      2547,
+      1524
+     ],
+     "reason": "caption"
+    }
+   ]
+  },
+  "hero_powers": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   },
+   "erase": [
+    {
+     "rect": [
+      635,
+      358,
+      1015,
+      396
+     ],
+     "only_if": {
+      "max_sat": 60
+     },
+     "reason": "caption (inferred from grid)"
+    },
+    {
+     "rect": [
+      2287,
+      358,
+      2667,
+      396
+     ],
+     "only_if": {
+      "max_sat": 60
+     },
+     "reason": "caption (inferred from grid)"
+    },
+    {
+     "rect": [
+      2287,
+      1495,
+      2667,
+      1533
+     ],
+     "only_if": {
+      "max_sat": 60
+     },
+     "reason": "caption (inferred from grid)"
+    },
+    {
+     "rect": [
+      175,
+      358,
+      375,
+      396
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      759,
+      358,
+      891,
+      396
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1243,
+      358,
+      1510,
+      396
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1831,
+      358,
+      2021,
+      396
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2411,
+      358,
+      2543,
+      396
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      128,
+      736,
+      422,
+      774
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      720,
+      736,
+      931,
+      774
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1246,
+      736,
+      1507,
+      774
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1819,
+      736,
+      2031,
+      774
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2339,
+      736,
+      2614,
+      775
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      148,
+      1116,
+      403,
+      1154
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      745,
+      1116,
+      905,
+      1154
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1280,
+      1116,
+      1473,
+      1154
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1829,
+      1116,
+      2023,
+      1154
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2368,
+      1116,
+      2588,
+      1154
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      174,
+      1495,
+      377,
+      1533
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      752,
+      1495,
+      897,
+      1533
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1303,
+      1495,
+      1450,
+      1533
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      1823,
+      1495,
+      2030,
+      1533
+     ],
+     "reason": "caption"
+    },
+    {
+     "rect": [
+      2411,
+      1495,
+      2543,
+      1533
+     ],
+     "reason": "caption"
+    }
+   ]
+  },
+  "hero_turnaround": {
+   "key": {
+    "lum": [
+     0,
+     24
+    ],
+    "max_sat": 16,
+    "hole_min_area": 150,
+    "feather": 2
+   }
   }
  },
  "units": {
@@ -4244,6 +5296,1405 @@
       ]
      },
      "note": "sheet's 'off' emitter is too faint to key; idle frame dimmed at runtime"
+    }
+   }
+  },
+  "boss_listener": {
+   "notes": "THE LAST LISTENER (v4 Chapter III finale). Google Flow sheet, one pose per action; motion is procedural.",
+   "scale": 0.36,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": {
+    "shape": "capsule",
+    "radius": 26,
+    "height": 120,
+    "units": "world px (after scale)"
+   },
+   "animations": {
+    "idle": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.03,
+      "period": 2.2
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       118,
+       69,
+       449,
+       454
+      ]
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "bob": 6
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       584,
+       59,
+       1032,
+       437
+      ]
+     ]
+    },
+    "listen": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.02,
+      "period": 1.2
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       1217,
+       74,
+       1552,
+       454
+      ]
+     ]
+    },
+    "windup": {
+     "fps": 2,
+     "procedural": {
+      "shake": 2.0,
+      "tint": "warning"
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       1762,
+       17,
+       2103,
+       454
+      ]
+     ]
+    },
+    "slam": {
+     "fps": 6,
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       2263,
+       86,
+       2706,
+       454
+      ]
+     ]
+    },
+    "sweep": {
+     "fps": 6,
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       39,
+       585,
+       549,
+       961
+      ]
+     ]
+    },
+    "scream": {
+     "fps": 4,
+     "procedural": {
+      "shake": 3.0
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       627,
+       523,
+       1077,
+       965
+      ]
+     ]
+    },
+    "dash": {
+     "fps": 6,
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       1099,
+       607,
+       1649,
+       968
+      ]
+     ]
+    },
+    "transition": {
+     "fps": 2,
+     "procedural": {
+      "shake": 3.5
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       1737,
+       600,
+       2161,
+       965
+      ]
+     ]
+    },
+    "enraged": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.035,
+      "period": 0.9
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       2251,
+       536,
+       2690,
+       967
+      ]
+     ]
+    },
+    "stagger": {
+     "fps": 4,
+     "procedural": {
+      "shake": 1.5
+     },
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       28,
+       1071,
+       551,
+       1456
+      ]
+     ]
+    },
+    "defeat": {
+     "fps": 4,
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       647,
+       1076,
+       1006,
+       1463
+      ]
+     ]
+    },
+    "sound_blade": {
+     "fps": 8,
+     "loop": true,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       1200,
+       1145,
+       1559,
+       1368
+      ]
+     ]
+    },
+    "scream_ring": {
+     "fps": 8,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       1713,
+       1068,
+       2144,
+       1454
+      ]
+     ]
+    },
+    "bell": {
+     "fps": 8,
+     "loop": true,
+     "anchor": "center",
+     "sheet": "boss_listener",
+     "rects": [
+      [
+       2356,
+       1069,
+       2599,
+       1400
+      ]
+     ]
+    }
+   }
+  },
+  "sumo": {
+   "notes": "THE SUMO - Iron Mountain (v4 villain).",
+   "scale": 0.18,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": {
+    "shape": "capsule",
+    "radius": 18,
+    "height": 56,
+    "units": "world px (after scale)"
+   },
+   "animations": {
+    "idle": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.025,
+      "period": 1.6
+     },
+     "sheet": "sumo",
+     "rects": [
+      [
+       138,
+       87,
+       464,
+       483
+      ]
+     ]
+    },
+    "walk": {
+     "fps": 4,
+     "loop": true,
+     "procedural": {
+      "bob": 3
+     },
+     "events": [
+      {
+       "frame": 0,
+       "event": "footstep_heavy"
+      },
+      {
+       "frame": 1,
+       "event": "footstep_heavy"
+      }
+     ],
+     "sheet": "sumo",
+     "rects": [
+      [
+       687,
+       72,
+       999,
+       479
+      ],
+      [
+       1206,
+       72,
+       1572,
+       479
+      ]
+     ]
+    },
+    "stomp_raise": {
+     "fps": 2,
+     "procedural": {
+      "shake": 2.0,
+      "tint": "warning"
+     },
+     "sheet": "sumo",
+     "rects": [
+      [
+       1699,
+       43,
+       2159,
+       479
+      ]
+     ]
+    },
+    "stomp": {
+     "fps": 6,
+     "sheet": "sumo",
+     "rects": [
+      [
+       2264,
+       86,
+       2650,
+       479
+      ]
+     ]
+    },
+    "windup": {
+     "fps": 2,
+     "procedural": {
+      "shake": 2.0,
+      "tint": "warning"
+     },
+     "sheet": "sumo",
+     "rects": [
+      [
+       117,
+       612,
+       477,
+       989
+      ]
+     ]
+    },
+    "charge": {
+     "fps": 6,
+     "loop": true,
+     "procedural": {
+      "bob": 2
+     },
+     "sheet": "sumo",
+     "rects": [
+      [
+       644,
+       601,
+       1021,
+       987
+      ]
+     ]
+    },
+    "slap": {
+     "fps": 6,
+     "sheet": "sumo",
+     "rects": [
+      [
+       1160,
+       605,
+       1631,
+       989
+      ]
+     ]
+    },
+    "grab": {
+     "fps": 6,
+     "sheet": "sumo",
+     "rects": [
+      [
+       1721,
+       595,
+       2180,
+       989
+      ]
+     ]
+    },
+    "body_slam": {
+     "fps": 6,
+     "sheet": "sumo",
+     "rects": [
+      [
+       2251,
+       620,
+       2652,
+       968
+      ]
+     ]
+    },
+    "hit": {
+     "fps": 8,
+     "sheet": "sumo",
+     "rects": [
+      [
+       112,
+       1058,
+       482,
+       1470
+      ]
+     ]
+    },
+    "stagger": {
+     "fps": 4,
+     "sheet": "sumo",
+     "rects": [
+      [
+       641,
+       1139,
+       1028,
+       1466
+      ]
+     ]
+    },
+    "defeat": {
+     "fps": 4,
+     "sheet": "sumo",
+     "rects": [
+      [
+       641,
+       1139,
+       1028,
+       1466
+      ],
+      [
+       1116,
+       1268,
+       1650,
+       1460
+      ]
+     ]
+    },
+    "shockwave": {
+     "fps": 8,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "sumo",
+     "rects": [
+      [
+       1665,
+       1289,
+       2190,
+       1462
+      ]
+     ]
+    },
+    "dust": {
+     "fps": 8,
+     "anchor": "center",
+     "sheet": "sumo",
+     "rects": [
+      [
+       2239,
+       1186,
+       2695,
+       1454
+      ]
+     ]
+    }
+   }
+  },
+  "blade": {
+   "notes": "THE BLADE - Twin Fang (v4 villain). Knife on each hand.",
+   "scale": 0.115,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": {
+    "shape": "capsule",
+    "radius": 8,
+    "height": 28,
+    "units": "world px (after scale)"
+   },
+   "animations": {
+    "idle": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.025,
+      "period": 1.6
+     },
+     "sheet": "blade",
+     "rects": [
+      [
+       151,
+       108,
+       446,
+       477
+      ]
+     ]
+    },
+    "run": {
+     "fps": 8,
+     "loop": true,
+     "sheet": "blade",
+     "rects": [
+      [
+       679,
+       109,
+       1030,
+       475
+      ],
+      [
+       1212,
+       106,
+       1562,
+       474
+      ]
+     ]
+    },
+    "wall_cling": {
+     "fps": 4,
+     "sheet": "blade",
+     "rects": [
+      [
+       1764,
+       71,
+       2071,
+       464
+      ]
+     ]
+    },
+    "roll": {
+     "fps": 6,
+     "sheet": "blade",
+     "rects": [
+      [
+       2322,
+       82,
+       2578,
+       378
+      ]
+     ]
+    },
+    "ready": {
+     "fps": 2,
+     "procedural": {
+      "shake": 2.0,
+      "tint": "warning"
+     },
+     "sheet": "blade",
+     "rects": [
+      [
+       38,
+       1090,
+       461,
+       1456
+      ]
+     ]
+    },
+    "l_slash": {
+     "fps": 8,
+     "sheet": "blade",
+     "rects": [
+      [
+       86,
+       611,
+       559,
+       971
+      ]
+     ]
+    },
+    "r_slash": {
+     "fps": 8,
+     "sheet": "blade",
+     "rects": [
+      [
+       677,
+       608,
+       1038,
+       972
+      ]
+     ]
+    },
+    "spin": {
+     "fps": 8,
+     "procedural": {
+      "shake": 1.0
+     },
+     "sheet": "blade",
+     "rects": [
+      [
+       1123,
+       567,
+       1627,
+       976
+      ]
+     ]
+    },
+    "lunge": {
+     "fps": 8,
+     "sheet": "blade",
+     "rects": [
+      [
+       1665,
+       668,
+       2186,
+       968
+      ]
+     ]
+    },
+    "x_cut": {
+     "fps": 6,
+     "sheet": "blade",
+     "rects": [
+      [
+       2221,
+       563,
+       2701,
+       970
+      ]
+     ]
+    },
+    "throw": {
+     "fps": 6,
+     "sheet": "blade",
+     "rects": [
+      [
+       38,
+       1090,
+       461,
+       1456
+      ]
+     ]
+    },
+    "parry": {
+     "fps": 6,
+     "sheet": "blade",
+     "rects": [
+      [
+       661,
+       1074,
+       1031,
+       1458
+      ]
+     ]
+    },
+    "hit": {
+     "fps": 8,
+     "sheet": "blade",
+     "rects": [
+      [
+       1185,
+       1073,
+       1518,
+       1459
+      ]
+     ]
+    },
+    "defeat": {
+     "fps": 4,
+     "sheet": "blade",
+     "rects": [
+      [
+       1185,
+       1073,
+       1518,
+       1459
+      ],
+      [
+       1694,
+       1305,
+       2110,
+       1453
+      ]
+     ]
+    },
+    "x_slash": {
+     "fps": 8,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "blade",
+     "rects": [
+      [
+       2186,
+       1039,
+       2705,
+       1457
+      ]
+     ]
+    }
+   }
+  },
+  "speedster": {
+   "notes": "THE SPEEDSTER - Red Streak (v4 villain).",
+   "scale": 0.095,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": {
+    "shape": "capsule",
+    "radius": 8,
+    "height": 28,
+    "units": "world px (after scale)"
+   },
+   "animations": {
+    "idle": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "bob": 2
+     },
+     "sheet": "speedster",
+     "rects": [
+      [
+       85,
+       59,
+       371,
+       493
+      ]
+     ]
+    },
+    "run": {
+     "fps": 12,
+     "loop": true,
+     "sheet": "speedster",
+     "rects": [
+      [
+       596,
+       103,
+       967,
+       493
+      ],
+      [
+       1128,
+       89,
+       1519,
+       475
+      ],
+      [
+       1610,
+       197,
+       2090,
+       491
+      ]
+     ]
+    },
+    "slide": {
+     "fps": 6,
+     "sheet": "speedster",
+     "rects": [
+      [
+       2181,
+       152,
+       2626,
+       493
+      ]
+     ]
+    },
+    "ready": {
+     "fps": 2,
+     "procedural": {
+      "shake": 2.0,
+      "tint": "warning"
+     },
+     "sheet": "speedster",
+     "rects": [
+      [
+       99,
+       623,
+       473,
+       1005
+      ]
+     ]
+    },
+    "dash": {
+     "fps": 10,
+     "sheet": "speedster",
+     "rects": [
+      [
+       557,
+       648,
+       1056,
+       1001
+      ]
+     ]
+    },
+    "knee": {
+     "fps": 8,
+     "sheet": "speedster",
+     "rects": [
+      [
+       1173,
+       577,
+       1579,
+       996
+      ]
+     ]
+    },
+    "flurry": {
+     "fps": 10,
+     "procedural": {
+      "shake": 1.5
+     },
+     "sheet": "speedster",
+     "rects": [
+      [
+       1719,
+       619,
+       2092,
+       1002
+      ]
+     ]
+    },
+    "spin_kick": {
+     "fps": 8,
+     "sheet": "speedster",
+     "rects": [
+      [
+       2178,
+       610,
+       2691,
+       1001
+      ]
+     ]
+    },
+    "hit": {
+     "fps": 8,
+     "sheet": "speedster",
+     "rects": [
+      [
+       109,
+       1090,
+       484,
+       1476
+      ]
+     ]
+    },
+    "stagger": {
+     "fps": 4,
+     "sheet": "speedster",
+     "rects": [
+      [
+       650,
+       1075,
+       931,
+       1477
+      ]
+     ]
+    },
+    "defeat": {
+     "fps": 4,
+     "sheet": "speedster",
+     "rects": [
+      [
+       650,
+       1075,
+       931,
+       1477
+      ],
+      [
+       1171,
+       1155,
+       1590,
+       1457
+      ]
+     ]
+    },
+    "afterimage": {
+     "fps": 8,
+     "sheet": "speedster",
+     "rects": [
+      [
+       1737,
+       1118,
+       2094,
+       1478
+      ]
+     ]
+    },
+    "burst": {
+     "fps": 8,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "speedster",
+     "rects": [
+      [
+       2178,
+       1075,
+       2704,
+       1477
+      ]
+     ]
+    }
+   }
+  },
+  "electro": {
+   "notes": "ELECTRO - The Storm Priest (v4 villain).",
+   "scale": 0.135,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": {
+    "shape": "capsule",
+    "radius": 10,
+    "height": 34,
+    "units": "world px (after scale)"
+   },
+   "animations": {
+    "idle": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.02,
+      "period": 0.8
+     },
+     "sheet": "electro",
+     "rects": [
+      [
+       128,
+       71,
+       499,
+       456
+      ]
+     ]
+    },
+    "walk": {
+     "fps": 5,
+     "loop": true,
+     "procedural": {
+      "bob": 2
+     },
+     "sheet": "electro",
+     "rects": [
+      [
+       675,
+       85,
+       1049,
+       451
+      ],
+      [
+       1257,
+       80,
+       1582,
+       449
+      ]
+     ]
+    },
+    "hover": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "bob": 4
+     },
+     "sheet": "electro",
+     "rects": [
+      [
+       1834,
+       25,
+       2027,
+       460
+      ]
+     ]
+    },
+    "teleport": {
+     "fps": 6,
+     "sheet": "electro",
+     "rects": [
+      [
+       2305,
+       71,
+       2602,
+       448
+      ]
+     ]
+    },
+    "charge": {
+     "fps": 2,
+     "procedural": {
+      "shake": 2.0,
+      "tint": "warning"
+     },
+     "sheet": "electro",
+     "rects": [
+      [
+       144,
+       615,
+       440,
+       969
+      ]
+     ]
+    },
+    "blast": {
+     "fps": 6,
+     "sheet": "electro",
+     "rects": [
+      [
+       577,
+       630,
+       1080,
+       966
+      ]
+     ]
+    },
+    "slam": {
+     "fps": 6,
+     "sheet": "electro",
+     "rects": [
+      [
+       1221,
+       620,
+       1629,
+       983
+      ]
+     ]
+    },
+    "chain": {
+     "fps": 6,
+     "sheet": "electro",
+     "rects": [
+      [
+       1675,
+       514,
+       2200,
+       969
+      ]
+     ]
+    },
+    "discharge": {
+     "fps": 4,
+     "procedural": {
+      "shake": 2.0
+     },
+     "sheet": "electro",
+     "rects": [
+      [
+       2236,
+       533,
+       2707,
+       976
+      ]
+     ]
+    },
+    "hit": {
+     "fps": 8,
+     "sheet": "electro",
+     "rects": [
+      [
+       165,
+       1092,
+       427,
+       1468
+      ]
+     ]
+    },
+    "stagger": {
+     "fps": 4,
+     "sheet": "electro",
+     "rects": [
+      [
+       688,
+       1047,
+       977,
+       1467
+      ]
+     ]
+    },
+    "defeat": {
+     "fps": 4,
+     "sheet": "electro",
+     "rects": [
+      [
+       688,
+       1047,
+       977,
+       1467
+      ],
+      [
+       1190,
+       1096,
+       1541,
+       1463
+      ]
+     ]
+    },
+    "orb": {
+     "fps": 8,
+     "loop": true,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "electro",
+     "rects": [
+      [
+       1752,
+       1152,
+       2095,
+       1380
+      ]
+     ]
+    },
+    "pillar": {
+     "fps": 8,
+     "anchor": "feet",
+     "blend": "add",
+     "sheet": "electro",
+     "rects": [
+      [
+       2279,
+       1030,
+       2666,
+       1479
+      ]
+     ]
+    }
+   }
+  },
+  "hero_powers": {
+   "notes": "Hero hidden powers (v4): Echo Shield, Iron Veil armour, Arc Reactor blaster, Colossus.",
+   "scale": 0.115,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": null,
+   "animations": {
+    "shield_raise": {
+     "fps": 6,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       134,
+       16,
+       428,
+       349
+      ]
+     ]
+    },
+    "shield_bubble": {
+     "fps": 8,
+     "loop": true,
+     "anchor": "center",
+     "procedural": {
+      "breathe": 0.04,
+      "period": 0.7
+     },
+     "blend": "add",
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       2289,
+       32,
+       2661,
+       358
+      ]
+     ]
+    },
+    "shield_shatter": {
+     "fps": 6,
+     "anchor": "center",
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1754,
+       45,
+       2175,
+       349
+      ]
+     ]
+    },
+    "armour_assemble": {
+     "fps": 6,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       93,
+       436,
+       458,
+       732
+      ]
+     ]
+    },
+    "armour_idle": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.025,
+      "period": 1.6
+     },
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       728,
+       431,
+       912,
+       733
+      ]
+     ]
+    },
+    "armour_walk": {
+     "fps": 6,
+     "loop": true,
+     "procedural": {
+      "bob": 2
+     },
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1187,
+       436,
+       1547,
+       728
+      ]
+     ]
+    },
+    "armour_punch": {
+     "fps": 8,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1756,
+       441,
+       2120,
+       728
+      ]
+     ]
+    },
+    "armour_block": {
+     "fps": 6,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       2356,
+       432,
+       2600,
+       731
+      ]
+     ]
+    },
+    "reactor": {
+     "fps": 8,
+     "loop": true,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       184,
+       848,
+       363,
+       1109
+      ]
+     ]
+    },
+    "reactor_charge": {
+     "fps": 4,
+     "procedural": {
+      "shake": 1.0
+     },
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       703,
+       828,
+       932,
+       1109
+      ]
+     ]
+    },
+    "reactor_fire": {
+     "fps": 6,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1120,
+       858,
+       1651,
+       1109
+      ]
+     ]
+    },
+    "beam": {
+     "fps": 8,
+     "loop": true,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1696,
+       900,
+       2166,
+       1007
+      ]
+     ]
+    },
+    "impact": {
+     "fps": 8,
+     "anchor": "center",
+     "blend": "add",
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       2313,
+       805,
+       2646,
+       1102
+      ]
+     ]
+    },
+    "grow": {
+     "fps": 6,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       653,
+       1158,
+       983,
+       1492
+      ]
+     ]
+    },
+    "giant": {
+     "fps": 8,
+     "loop": true,
+     "procedural": {
+      "breathe": 0.025,
+      "period": 1.6
+     },
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1236,
+       1165,
+       1490,
+       1493
+      ]
+     ]
+    },
+    "giant_stomp": {
+     "fps": 6,
+     "sheet": "hero_powers",
+     "rects": [
+      [
+       1657,
+       1202,
+       2187,
+       1490
+      ]
+     ]
+    }
+   }
+  },
+  "hero_turnaround": {
+   "notes": "Hero 360 turnaround for the title screen: 8 views in 45 degree steps, left to right (front, front-3/4 R, right profile, back-3/4, back, back-3/4, left profile, front-3/4 L).",
+   "scale": 0.3,
+   "foot_offset": 0,
+   "fps": 8,
+   "collision": null,
+   "animations": {
+    "turn": {
+     "sheet": "hero_turnaround",
+     "fps": 6,
+     "loop": true,
+     "rects": [
+      [
+       21,
+       370,
+       414,
+       1262
+      ],
+      [
+       414,
+       369,
+       761,
+       1266
+      ],
+      [
+       778,
+       369,
+       1042,
+       1260
+      ],
+      [
+       1042,
+       375,
+       1394,
+       1262
+      ],
+      [
+       1394,
+       372,
+       1740,
+       1256
+      ],
+      [
+       1740,
+       375,
+       2064,
+       1262
+      ],
+      [
+       2064,
+       369,
+       2331,
+       1260
+      ],
+      [
+       2331,
+       370,
+       2714,
+       1447
+      ]
+     ]
     }
    }
   }

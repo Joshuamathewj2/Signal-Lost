@@ -19,6 +19,7 @@ const SCRIPTS: Dictionary = {
 	"shrine": preload("res://scenes/props/ch3/shrine.gd"),
 	"echo_cache": preload("res://scenes/props/ch3/echo_cache.gd"),
 	"weapon_cache": preload("res://scenes/props/ch3/weapon_cache.gd"),
+	"power_cache": preload("res://scenes/props/ch3/power_cache.gd"),
 }
 
 
@@ -84,4 +85,8 @@ static func make_prop(info: Dictionary, room_id: String) -> Node2D:
 			inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
 			inst.set("room_id", room_id)
 			inst.set("weapon_id", str(info.get("weapon", "katana")))
+		"power_cache":
+			inst.position = Ch3Style.tile_floor(info.get("pos", [0, 0]))
+			inst.set("room_id", room_id)
+			inst.set("power_id", str(info.get("power", "shield")))
 	return inst

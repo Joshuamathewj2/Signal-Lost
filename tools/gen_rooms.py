@@ -86,7 +86,7 @@ r.write('room_03_shaft.txt', [('name', 'R03 Vertical Shaft'), ('room', 'R03'), (
 # R04 CATWALKS 44x22: upper catwalks over a pit floor; one-way ladder back up on the left
 r = Room(44, 22)
 r.fill(1, 20, 42, 20)                      # pit floor, stand 19
-r.fill(1, 8, 6, 9)                         # west entry ledge, stand 7
+r.plat(1, 6, 8)                            # west entry ledge, stand 7 (one-way: the ladder below jumps up through it)
 r.plat(9, 14, 8)                           # stand 7 (gap 2 from ledge)
 r.plat(17, 22, 10)                         # stand 9 (gap 2, drop 2)
 r.plat(25, 30, 8)                          # stand 7 (gap 2, rise 2)

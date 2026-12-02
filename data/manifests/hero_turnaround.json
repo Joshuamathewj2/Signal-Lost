@@ -1,0 +1,184 @@
+{
+ "version": 1,
+ "unit": "hero_turnaround",
+ "atlas": "res://assets/sprites/atlases/hero_turnaround.png",
+ "atlas_size": [
+  2044,
+  1800
+ ],
+ "scale": 0.3,
+ "foot_offset": 0,
+ "collision": null,
+ "notes": "Hero 360 turnaround for the title screen: 8 views in 45 degree steps, left to right (front, front-3/4 R, right profile, back-3/4, back, back-3/4, left profile, front-3/4 L).",
+ "sources": {
+  "hero_turnaround": "hero_turnaround.jpg"
+ },
+ "erased_regions": [
+  {
+   "rect": [
+    2612,
+    1398,
+    2670,
+    1450
+   ],
+   "sheet": "hero_turnaround",
+   "reason": "generator watermark (inverse-blended out, art underneath kept)"
+  }
+ ],
+ "animations": {
+  "turn": {
+   "frames": [
+    {
+     "id": "turn:0:hero_turnaround@19,368",
+     "x": 744,
+     "y": 2,
+     "w": 397,
+     "h": 896,
+     "ox": 222,
+     "oy": 894,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      19,
+      368,
+      416,
+      1264
+     ]
+    },
+    {
+     "id": "turn:1:hero_turnaround@412,367",
+     "x": 2,
+     "y": 2,
+     "w": 351,
+     "h": 901,
+     "ox": 215,
+     "oy": 899,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      412,
+      367,
+      763,
+      1268
+     ]
+    },
+    {
+     "id": "turn:2:hero_turnaround@776,367",
+     "x": 1143,
+     "y": 2,
+     "w": 268,
+     "h": 895,
+     "ox": 149,
+     "oy": 893,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      776,
+      367,
+      1044,
+      1262
+     ]
+    },
+    {
+     "id": "turn:3:hero_turnaround@1040,373",
+     "x": 1686,
+     "y": 2,
+     "w": 356,
+     "h": 891,
+     "ox": 159,
+     "oy": 889,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      1040,
+      373,
+      1396,
+      1264
+     ]
+    },
+    {
+     "id": "turn:4:hero_turnaround@1392,370",
+     "x": 332,
+     "y": 907,
+     "w": 350,
+     "h": 888,
+     "ox": 182,
+     "oy": 885,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      1392,
+      370,
+      1742,
+      1258
+     ]
+    },
+    {
+     "id": "turn:5:hero_turnaround@1738,373",
+     "x": 2,
+     "y": 907,
+     "w": 328,
+     "h": 891,
+     "ox": 204,
+     "oy": 889,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      1738,
+      373,
+      2066,
+      1264
+     ]
+    },
+    {
+     "id": "turn:6:hero_turnaround@2062,367",
+     "x": 1413,
+     "y": 2,
+     "w": 271,
+     "h": 895,
+     "ox": 182,
+     "oy": 893,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      2062,
+      367,
+      2333,
+      1262
+     ]
+    },
+    {
+     "id": "turn:7:hero_turnaround@2329,368",
+     "x": 355,
+     "y": 2,
+     "w": 387,
+     "h": 900,
+     "ox": 242,
+     "oy": 898,
+     "override": null,
+     "sheet": "hero_turnaround",
+     "src": [
+      2329,
+      368,
+      2716,
+      1268
+     ]
+    }
+   ],
+   "durations": [
+    0.1667,
+    0.1667,
+    0.1667,
+    0.1667,
+    0.1667,
+    0.1667,
+    0.1667,
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

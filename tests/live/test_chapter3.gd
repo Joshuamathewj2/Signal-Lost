@@ -8,8 +8,8 @@ extends Node
 ##    the Foundry gate (+bell_chords); caches pay out once (+10 ◈, weapon unlock)
 ## 4. The Bridge -> Sanctum door is sealed until 5 seals; clearing R1-R5 opens it
 ##    and pays Progression (seal ◈, kills)
-## 5. The Sanctum binds "THE CURATOR" to the boss bar; its death completes the
-##    chapter (skipped with a note while lane B's boss_curator is missing)
+## 5. The Sanctum binds "THE LAST LISTENER" (v4; it replaced the Curator) to the
+##    boss bar; its death completes the chapter
 ## The player's real save file is restored afterwards. Exit 0 = all checks pass.
 
 const MAIN_SCENE: PackedScene = preload("res://scenes/main/main.tscn")
@@ -206,17 +206,18 @@ func _run() -> void:
 	await _frames(2)
 	_check(door != null and not door.is_locked(), "Sanctum door opens at 5 / 5 seals")
 
-	# 5. The Curator
+	# 5. The Last Listener (v4)
 	host.load_room("ch3_room_06_sanctum", "from_bridge")
 	await _frames(20)
-	_check(host.boss_title() == "THE CURATOR" and host.boss_id() == "curator", "host reads boss_title / boss id from chapter3.json")
+	_check(host.boss_title() == "THE LAST LISTENER" and host.boss_id() == "listener", "host reads boss_title / boss id from chapter3.json")
 	var boss: Node = get_tree().get_first_node_in_group(&"boss")
+	_check(boss is BossListener, "the Sanctum spawns the Last Listener")
 	if boss == null:
-		notes.append("boss_curator not available yet (lane B): boss fight checks skipped")
+		notes.append("no boss in the Sanctum: boss fight checks skipped")
 	else:
 		var bar: Node = get_tree().get_first_node_in_group(&"hud").find_child("BossHealthBar", true, false)
 		var title: Label = bar.get_node_or_null("TitleLabel") as Label if bar != null else null
-		_check(title != null and title.text == "THE CURATOR", "boss bar titled THE CURATOR")
+		_check(title != null and title.text == "THE LAST LISTENER", "boss bar titled THE LAST LISTENER")
 		var hc: HealthComponent = boss.get_node_or_null("HealthComponent") as HealthComponent
 		if hc != null:
 			for i in range(40):
@@ -225,8 +226,8 @@ func _run() -> void:
 				hc.take_damage(99, Vector2.ZERO, &"test")
 				await _frames(20)
 		await _frames(60 * 4)
-		_check(host.completed, "chapter III complete on the Curator's death")
-		_check(Progression.has_award("curator_slain") or not Progression.award_defs.has("curator_slain"), "curator_slain award unlocked")
+		_check(host.completed, "chapter III complete on the Last Listener's death")
+		_check(Progression.has_award("listener_slain") or not Progression.award_defs.has("listener_slain"), "listener_slain award unlocked")
 		_check(Progression.has_award("cathedral_cleared") or not Progression.award_defs.has("cathedral_cleared"), "cathedral_cleared award unlocked")
 	get_tree().paused = false
 	_report()

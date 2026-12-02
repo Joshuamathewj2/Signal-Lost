@@ -204,6 +204,10 @@ func _process(delta: float) -> void:
 			GameState.decoy_count_changed.connect(_on_decoy_count_changed)
 		_on_decoy_count_changed(GameState.decoy_count)
 
+	var combat: CombatController = _player_node.get_node_or_null("CombatController") as CombatController if is_instance_valid(_player_node) else null
+	if secondary_slot != null and combat != null:
+		secondary_slot.set_charges(combat.shuriken_ammo, combat.shuriken_recharge_progress())
+
 func _update_compass_tick() -> void:
 	if compass_tick == null:
 		return

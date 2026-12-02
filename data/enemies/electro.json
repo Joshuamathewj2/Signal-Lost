@@ -1,0 +1,150 @@
+{
+ "manifest": "electro",
+ "_doc": "Storm Priest. Conductive: a hero pulse within 300 px charges it (ϟ) and its next attack is the overcharged discharge. Ball lightning at range, lightning pillars under the hero, staff slam.",
+ "weight_class": "medium",
+ "health": 8,
+ "poise": 90,
+ "bar_y": -56,
+ "keep_distance": 150,
+ "conductive": true,
+ "halo": true,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 105.0,
+  "sneak_speed": 50.0,
+  "ground_accel": 1400.0,
+  "ground_friction": 1800.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 72.0,
+  "cooldown": 0.5,
+  "max_gap": 80.0
+ },
+ "dash": {
+  "speed": 340.0,
+  "time": 0.2,
+  "cooldown": 1.8,
+  "telegraph": 0.4
+ },
+ "nav": {
+  "stuck_time": 1.8,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "attack": [
+   "blast"
+  ],
+  "telegraph": [
+   "charge"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "evade": [
+   "teleport"
+  ],
+  "jump": [
+   "hover"
+  ],
+  "fall": [
+   "hover"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "ball_lightning",
+   "type": "projectile",
+   "range": 380,
+   "min_range": 60,
+   "max_dy": 180,
+   "telegraph": 0.6,
+   "active": 0.15,
+   "recovery": 0.5,
+   "cooldown": 1.6,
+   "weight": 3,
+   "damage": 1,
+   "poise": 25,
+   "speed": 330,
+   "projectile_anim": "orb",
+   "projectile_scale": 0.05,
+   "anim_telegraph": "charge",
+   "anim_strike": "blast"
+  },
+  {
+   "name": "storm_pillars",
+   "type": "pillars",
+   "range": 420,
+   "min_range": 40,
+   "max_dy": 200,
+   "telegraph": 0.7,
+   "active": 0.3,
+   "recovery": 0.7,
+   "cooldown": 3.6,
+   "weight": 2,
+   "damage": 1,
+   "count": 3,
+   "spacing": 48,
+   "delay": 0.85,
+   "pillar_anim": "pillar",
+   "anim_telegraph": "charge",
+   "anim_strike": "chain",
+   "tell": "ϟ"
+  },
+  {
+   "name": "staff_slam",
+   "type": "shockwave",
+   "range": 52,
+   "reach": 50,
+   "telegraph": 0.55,
+   "active": 0.18,
+   "recovery": 0.6,
+   "cooldown": 2.0,
+   "weight": 2,
+   "damage": 1,
+   "poise": 40,
+   "knockback": 260,
+   "radius": 80,
+   "shake": 0.3,
+   "fx": "pillar",
+   "fx_y": 14,
+   "anim_telegraph": "charge",
+   "anim_strike": "slam"
+  },
+  {
+   "name": "discharge",
+   "type": "shockwave",
+   "range": 120,
+   "reach": 60,
+   "telegraph": 0.75,
+   "active": 0.25,
+   "recovery": 0.9,
+   "cooldown": 6.0,
+   "weight": 0,
+   "damage": 2,
+   "poise": 55,
+   "knockback": 340,
+   "radius": 130,
+   "shake": 0.5,
+   "fx": "orb",
+   "fx_y": -16,
+   "anim_telegraph": "charge",
+   "anim_strike": "discharge",
+   "tell": "ϟ"
+  }
+ ]
+}

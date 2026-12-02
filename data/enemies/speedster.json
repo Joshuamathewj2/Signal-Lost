@@ -1,0 +1,137 @@
+{
+ "manifest": "speedster",
+ "_doc": "Red Streak. Echo sprint: blurs to the loudest hero sound within 460 px (» + 3 red footfalls), counter-dashes your dash exit. Fast flurries; low HP. Stand still and it loses you.",
+ "weight_class": "light",
+ "health": 5,
+ "poise": 40,
+ "bar_y": -44,
+ "echo_sprint": true,
+ "counter_dash": true,
+ "halo": true,
+ "hears": [
+  0,
+  2,
+  3,
+  7
+ ],
+ "locomotion": {
+  "run_speed": 255.0,
+  "sneak_speed": 60.0,
+  "ground_accel": 2200.0,
+  "ground_friction": 2400.0,
+  "air_accel": 900.0,
+  "gravity": 1800.0,
+  "fall_gravity_mult": 1.35,
+  "jump_cut_mult": 0.45,
+  "max_fall_speed": 900.0,
+  "coyote_time": 0.1,
+  "jump_buffer": 0.1,
+  "drop_through_time": 0.2
+ },
+ "jump": {
+  "can_jump": true,
+  "jump_height": 96.0,
+  "cooldown": 0.25,
+  "max_gap": 128.0
+ },
+ "dash": {
+  "speed": 640.0,
+  "time": 0.28,
+  "cooldown": 0.9,
+  "telegraph": 0.0
+ },
+ "nav": {
+  "stuck_time": 1.2,
+  "launch_distance": 40.0,
+  "home_teleport": true
+ },
+ "anim_map": {
+  "attack": [
+   "knee"
+  ],
+  "telegraph": [
+   "ready"
+  ],
+  "hurt": [
+   "hit"
+  ],
+  "evade": [
+   "slide"
+  ]
+ },
+ "attacks": [
+  {
+   "name": "knee",
+   "type": "lunge",
+   "range": 40,
+   "reach": 38,
+   "telegraph": 0.32,
+   "active": 0.12,
+   "recovery": 0.32,
+   "cooldown": 0.6,
+   "weight": 3,
+   "damage": 1,
+   "poise": 20,
+   "knockback": 180,
+   "lunge_speed": 220,
+   "anim_telegraph": "ready",
+   "anim_strike": "knee"
+  },
+  {
+   "name": "flurry",
+   "type": "spin",
+   "range": 38,
+   "reach": 38,
+   "telegraph": 0.4,
+   "active": 0.48,
+   "recovery": 0.4,
+   "cooldown": 2.0,
+   "weight": 2,
+   "hits": 4,
+   "damage": 1,
+   "poise": 10,
+   "knockback": 90,
+   "anim_telegraph": "ready",
+   "anim_strike": "flurry",
+   "tell": "!"
+  },
+  {
+   "name": "blur_dash",
+   "type": "dash",
+   "range": 320,
+   "min_range": 70,
+   "max_dy": 40,
+   "telegraph": 0.4,
+   "active": 0.28,
+   "recovery": 0.45,
+   "cooldown": 1.8,
+   "weight": 3,
+   "damage": 1,
+   "poise": 25,
+   "knockback": 220,
+   "contact": 24,
+   "fx": "burst",
+   "fx_y": -12,
+   "anim_telegraph": "ready",
+   "anim_strike": "dash",
+   "tell": "»",
+   "chain": "spin_kick"
+  },
+  {
+   "name": "spin_kick",
+   "type": "melee",
+   "range": 44,
+   "reach": 44,
+   "telegraph": 0.4,
+   "active": 0.14,
+   "recovery": 0.5,
+   "cooldown": 2.2,
+   "weight": 1,
+   "damage": 1,
+   "poise": 35,
+   "knockback": 300,
+   "anim_telegraph": "ready",
+   "anim_strike": "spin_kick"
+  }
+ ]
+}

@@ -20,6 +20,8 @@
   "mastery_kusarigama": {"name": "Chain Psalm", "desc": "Defeat 15 enemies with the Kusarigama.", "stat": "kills_kusarigama", "target": 15},
   "mastery_odachi": {"name": "Fault Hymn", "desc": "Defeat 15 enemies with the Odachi.", "stat": "kills_odachi", "target": 15},
   "mastery_war_fan": {"name": "Gale Canticle", "desc": "Defeat 15 enemies with the War Fan.", "stat": "kills_war_fan", "target": 15},
+  "listener_slain": {"name": "Unheard", "desc": "Silence the Last Listener."},
+  "overdrive": {"name": "Overdrive", "desc": "Find all four hidden powers."},
   "resonant": {"name": "Resonant", "desc": "Earn every other award.", "secret": true}
  }
 }

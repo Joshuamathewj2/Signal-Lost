@@ -277,8 +277,139 @@ CHOIR = {
         ], seismic=True, hyper_armor=True, weight_class="heavy"),
 }
 
+# --- v4 "Overdrive": the Great Listening's enforcers (Chapter III) ---------------
+# Google Flow art (tools/gen_v4_atlas.py). Each one answers sound differently;
+# docs/v4/V4_OVERDRIVE.md section 3. Numbers are above the Choir: Chapter III
+# must out-press Chapter II.
+
+OVERDRIVE = {
+    "sumo": {
+        "_doc": "Iron Mountain. Seismic + hyper-armoured. Stomp, a ground wave that runs along the floor (jump it), "
+                "belly charge, slap chained into a body slam.",
+        "class": "Sumo", "profile": "enemy_kenshi", "radius": 15, "height": 48,
+        "weight_class": "heavy", "health": 12, "poise": 210, "bar_y": -82,
+        "hyper_armor": True, "seismic": True, "halo": True, "hears": list(HEARS_CHOIR),
+        "locomotion": loco(run_speed=82.0, sneak_speed=40.0, ground_accel=800.0),
+        "jump": {"can_jump": True, "jump_height": 56.0, "cooldown": 0.9, "max_gap": 64.0},
+        "dash": {"speed": 430.0, "time": 0.42, "cooldown": 2.6, "telegraph": 0.0},
+        "nav": {"stuck_time": 2.0, "launch_distance": 40.0, "home_teleport": True},
+        "anim_map": {"attack": ["stomp"], "telegraph": ["windup"], "hurt": ["hit"], "evade": ["charge"]},
+        "attacks": [
+            {"name": "stomp", "type": "shockwave", "range": 70, "reach": 62, "telegraph": 0.80, "active": 0.20,
+             "recovery": 0.80, "cooldown": 2.0, "weight": 3, "damage": 2, "poise": 60, "knockback": 340,
+             "radius": 112, "shake": 0.55, "fx": "shockwave", "fx_y": 22,
+             "anim_telegraph": "stomp_raise", "anim_strike": "stomp"},
+            {"name": "ground_wave", "type": "ground_wave", "range": 340, "min_range": 70, "max_dy": 40,
+             "telegraph": 0.90, "active": 0.20, "recovery": 0.90, "cooldown": 3.2, "weight": 3, "damage": 2,
+             "poise": 50, "knockback": 300, "wave_speed": 300, "wave_range": 460, "shake": 0.4,
+             "anim_telegraph": "stomp_raise", "anim_strike": "stomp", "tell": "≋"},
+            {"name": "belly_charge", "type": "dash", "range": 280, "min_range": 80, "max_dy": 40,
+             "telegraph": 0.75, "active": 0.42, "recovery": 0.90, "cooldown": 3.0, "weight": 2, "damage": 2,
+             "poise": 65, "knockback": 400, "contact": 30, "anim_telegraph": "windup", "anim_strike": "charge",
+             "tell": "!"},
+            {"name": "slap", "type": "lunge", "range": 58, "reach": 56, "telegraph": 0.50, "active": 0.14,
+             "recovery": 0.50, "cooldown": 1.3, "weight": 2, "damage": 1, "poise": 35, "knockback": 260,
+             "lunge_speed": 140, "anim_telegraph": "windup", "anim_strike": "slap", "chain": "body_slam"},
+            {"name": "body_slam", "type": "shockwave", "range": 60, "reach": 56, "telegraph": 0.60, "active": 0.20,
+             "recovery": 0.90, "cooldown": 3.0, "weight": 1, "damage": 2, "poise": 60, "knockback": 320,
+             "radius": 86, "shake": 0.45, "fx": "dust", "fx_y": 10,
+             "anim_telegraph": "grab", "anim_strike": "body_slam"},
+        ],
+    },
+    "blade": {
+        "_doc": "Twin Fang. Knife on each hand. Rhythm parry: a blow struck on the same beat as the last one is "
+                "turned aside (⟂) and answered with the X-cut. Vary the timing, strike from behind or go heavy.",
+        "class": "Blade", "profile": "enemy_kenshi", "radius": 8, "height": 26,
+        "weight_class": "light", "health": 6, "poise": 55, "bar_y": -46,
+        "rhythm_parry": True, "halo": True, "hears": list(HEARS_CHOIR),
+        "locomotion": loco(run_speed=178.0),
+        "jump": {"can_jump": True, "jump_height": 92.0, "cooldown": 0.3, "max_gap": 112.0},
+        "dash": {"speed": 460.0, "time": 0.2, "cooldown": 1.0, "telegraph": 0.0},
+        "nav": {"stuck_time": 1.4, "launch_distance": 40.0, "home_teleport": True},
+        "anim_map": {"attack": ["l_slash"], "telegraph": ["ready"], "hurt": ["hit"], "stun": ["hit"],
+                     "evade": ["roll"], "block": ["parry"]},
+        "attacks": [
+            {"name": "l_slash", "type": "lunge", "range": 42, "reach": 40, "telegraph": 0.36, "active": 0.12,
+             "recovery": 0.30, "cooldown": 0.5, "weight": 3, "damage": 1, "poise": 18, "knockback": 150,
+             "lunge_speed": 170, "anim_telegraph": "ready", "anim_strike": "l_slash", "chain": "r_slash"},
+            {"name": "r_slash", "type": "lunge", "range": 42, "reach": 40, "telegraph": 0.34, "active": 0.12,
+             "recovery": 0.36, "cooldown": 0.9, "weight": 1, "damage": 1, "poise": 18, "knockback": 170,
+             "lunge_speed": 170, "anim_telegraph": "ready", "anim_strike": "r_slash"},
+            {"name": "whirlwind", "type": "spin", "range": 46, "reach": 46, "telegraph": 0.50, "active": 0.50,
+             "recovery": 0.45, "cooldown": 2.4, "weight": 2, "hits": 3, "damage": 1, "poise": 15,
+             "knockback": 140, "anim_telegraph": "ready", "anim_strike": "spin", "tell": "!"},
+            {"name": "x_cut", "type": "melee", "range": 46, "reach": 46, "telegraph": 0.40, "active": 0.14,
+             "recovery": 0.50, "cooldown": 2.0, "weight": 1, "damage": 2, "poise": 45, "knockback": 260,
+             "anim_telegraph": "parry", "anim_strike": "x_cut", "fx": "x_slash"},
+            {"name": "knife_throw", "type": "projectile", "range": 300, "min_range": 90, "max_dy": 140,
+             "telegraph": 0.45, "active": 0.15, "recovery": 0.40, "cooldown": 2.2, "weight": 2, "count": 2,
+             "spread": 10, "damage": 1, "poise": 15, "speed": 520, "projectile_anim": "x_slash",
+             "projectile_scale": 0.035, "projectile_spin": 14.0, "anim_telegraph": "ready", "anim_strike": "throw"},
+        ],
+    },
+    "speedster": {
+        "_doc": "Red Streak. Echo sprint: blurs to the loudest hero sound within 460 px (» + 3 red footfalls), "
+                "counter-dashes your dash exit. Fast flurries; low HP. Stand still and it loses you.",
+        "class": "Speedster", "profile": "enemy_kenshi", "radius": 8, "height": 26,
+        "weight_class": "light", "health": 5, "poise": 40, "bar_y": -44,
+        "echo_sprint": True, "counter_dash": True, "halo": True, "hears": list(HEARS_CHOIR),
+        "locomotion": loco(run_speed=255.0, ground_accel=2200.0, ground_friction=2400.0),
+        "jump": {"can_jump": True, "jump_height": 96.0, "cooldown": 0.25, "max_gap": 128.0},
+        "dash": {"speed": 640.0, "time": 0.28, "cooldown": 0.9, "telegraph": 0.0},
+        "nav": {"stuck_time": 1.2, "launch_distance": 40.0, "home_teleport": True},
+        "anim_map": {"attack": ["knee"], "telegraph": ["ready"], "hurt": ["hit"], "evade": ["slide"]},
+        "attacks": [
+            {"name": "knee", "type": "lunge", "range": 40, "reach": 38, "telegraph": 0.32, "active": 0.12,
+             "recovery": 0.32, "cooldown": 0.6, "weight": 3, "damage": 1, "poise": 20, "knockback": 180,
+             "lunge_speed": 220, "anim_telegraph": "ready", "anim_strike": "knee"},
+            {"name": "flurry", "type": "spin", "range": 38, "reach": 38, "telegraph": 0.40, "active": 0.48,
+             "recovery": 0.40, "cooldown": 2.0, "weight": 2, "hits": 4, "damage": 1, "poise": 10,
+             "knockback": 90, "anim_telegraph": "ready", "anim_strike": "flurry", "tell": "!"},
+            {"name": "blur_dash", "type": "dash", "range": 320, "min_range": 70, "max_dy": 40,
+             "telegraph": 0.40, "active": 0.28, "recovery": 0.45, "cooldown": 1.8, "weight": 3, "damage": 1,
+             "poise": 25, "knockback": 220, "contact": 24, "fx": "burst", "fx_y": -12,
+             "anim_telegraph": "ready", "anim_strike": "dash", "tell": "»", "chain": "spin_kick"},
+            {"name": "spin_kick", "type": "melee", "range": 44, "reach": 44, "telegraph": 0.40, "active": 0.14,
+             "recovery": 0.50, "cooldown": 2.2, "weight": 1, "damage": 1, "poise": 35, "knockback": 300,
+             "anim_telegraph": "ready", "anim_strike": "spin_kick"},
+        ],
+    },
+    "electro": {
+        "_doc": "Storm Priest. Conductive: a hero pulse within 300 px charges it (ϟ) and its next attack is the "
+                "overcharged discharge. Ball lightning at range, lightning pillars under the hero, staff slam.",
+        "class": "Electro", "profile": "enemy_kenshi", "radius": 10, "height": 32,
+        "weight_class": "medium", "health": 8, "poise": 90, "bar_y": -56, "keep_distance": 150,
+        "conductive": True, "halo": True, "hears": list(HEARS_CHOIR),
+        "locomotion": loco(run_speed=105.0, sneak_speed=50.0),
+        "jump": {"can_jump": True, "jump_height": 72.0, "cooldown": 0.5, "max_gap": 80.0},
+        "dash": {"speed": 340.0, "time": 0.2, "cooldown": 1.8, "telegraph": 0.4},
+        "nav": {"stuck_time": 1.8, "launch_distance": 40.0, "home_teleport": True},
+        "anim_map": {"attack": ["blast"], "telegraph": ["charge"], "hurt": ["hit"], "evade": ["teleport"],
+                     "jump": ["hover"], "fall": ["hover"]},
+        "attacks": [
+            {"name": "ball_lightning", "type": "projectile", "range": 380, "min_range": 60, "max_dy": 180,
+             "telegraph": 0.60, "active": 0.15, "recovery": 0.50, "cooldown": 1.6, "weight": 3, "damage": 1,
+             "poise": 25, "speed": 330, "projectile_anim": "orb", "projectile_scale": 0.05,
+             "anim_telegraph": "charge", "anim_strike": "blast"},
+            {"name": "storm_pillars", "type": "pillars", "range": 420, "min_range": 40, "max_dy": 200,
+             "telegraph": 0.70, "active": 0.30, "recovery": 0.70, "cooldown": 3.6, "weight": 2, "damage": 1,
+             "count": 3, "spacing": 48, "delay": 0.85, "pillar_anim": "pillar",
+             "anim_telegraph": "charge", "anim_strike": "chain", "tell": "ϟ"},
+            {"name": "staff_slam", "type": "shockwave", "range": 52, "reach": 50, "telegraph": 0.55,
+             "active": 0.18, "recovery": 0.60, "cooldown": 2.0, "weight": 2, "damage": 1, "poise": 40,
+             "knockback": 260, "radius": 80, "shake": 0.3, "fx": "pillar", "fx_y": 14,
+             "anim_telegraph": "charge", "anim_strike": "slam"},
+            {"name": "discharge", "type": "shockwave", "range": 120, "reach": 60, "telegraph": 0.75,
+             "active": 0.25, "recovery": 0.90, "cooldown": 6.0, "weight": 0, "damage": 2, "poise": 55,
+             "knockback": 340, "radius": 130, "shake": 0.5, "fx": "orb", "fx_y": -16,
+             "anim_telegraph": "charge", "anim_strike": "discharge", "tell": "ϟ"},
+        ],
+    },
+}
+
 ROSTER = dict(PASSED)
 ROSTER.update(CHOIR)
+ROSTER.update(OVERDRIVE)
 
 SCENE_TEMPLATE = """[gd_scene format=3]
 

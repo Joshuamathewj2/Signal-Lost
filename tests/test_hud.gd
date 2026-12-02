@@ -46,8 +46,8 @@ func run() -> Array[String]:
 		failures.append("PrimarySlot missing or wrong ability_name")
 
 	var secondary_slot: AbilitySlot = hud.get_node_or_null("Root/SafeArea/BottomLeft/AbilityRow/SecondarySlot") as AbilitySlot
-	if secondary_slot == null or not secondary_slot.is_locked:
-		failures.append("SecondarySlot missing or not locked")
+	if secondary_slot == null or secondary_slot.ability_name != "shuriken" or secondary_slot.is_locked:
+		failures.append("SecondarySlot missing, not the shuriken, or still locked")
 
 	# 5. LevelLabel & Progress
 	var level_label: LevelLabel = hud.get_node_or_null("Root/SafeArea/BottomCentre") as LevelLabel

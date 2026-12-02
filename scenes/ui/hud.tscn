@@ -84,9 +84,8 @@ key_badge_text = "F"
 
 [node name="SecondarySlot" parent="Root/SafeArea/BottomLeft/AbilityRow" instance=ExtResource("4_slot01")]
 layout_mode = 2
-ability_name = "emp"
+ability_name = "shuriken"
 key_badge_text = "G"
-is_locked = true
 
 [node name="Pips" type="HBoxContainer" parent="Root/SafeArea/BottomLeft"]
 layout_mode = 2
@@ -109,7 +108,7 @@ script = ExtResource("7_lvl01")
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
-text = "[A][D] MOVE   [SPACE] JUMP   [J] SLASH   [SHIFT+J] DASH SLASH   [K] PARRY   [F] KUNAI"
+text = "[A][D] MOVE   [SPACE] JUMP   [J] SLASH   [SHIFT+J] DASH SLASH   [K] PARRY   [G] SHURIKEN"
 horizontal_alignment = 1
 
 [node name="LevelName" type="Label" parent="Root/SafeArea/BottomCentre"]

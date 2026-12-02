@@ -13,6 +13,10 @@ extends State
 ##   shockwave  frontal hit + ground radius (also crushes nearby enemies)
 ##   projectile `count` shots fanned over `spread` degrees (arrows, flail, volley)
 ##   reposition no damage: hop away from the hero (archers)
+##   ground_wave v4 (Sumo): a shockwave that runs along the floor (wave_speed,
+##              wave_range); hits a grounded hero once - jump it
+##   pillars    v4 (Electro): `count` delayed strikes around the hero (BossHazard,
+##              pillar_anim from this unit's manifest; red warning column first)
 ## Hits go through the hero's HurtboxComponent, so parry / guard / clash apply.
 ## Keys: name, type, range, min_range, max_dy, telegraph, active, recovery,
 ## cooldown, weight, damage, poise, knockback, unblockable, anim_telegraph,
@@ -69,6 +73,8 @@ func pick_attack(player: Node2D) -> Dictionary:
 		var atk: Dictionary = a
 		if now < float(_cooldowns.get(atk.get("name", ""), 0.0)):
 			continue
+		if float(atk.get("weight", 1.0)) <= 0.0:
+			continue  # forced-only (Electro's discharge)
 		if dist > float(atk.get("range", 40.0)) or dist < float(atk.get("min_range", 0.0)):
 			continue
 		if absf(d.y) > float(atk.get("max_dy", 48.0)):
@@ -204,6 +210,11 @@ func _begin_active() -> void:
 			_shockwave()
 		"projectile":
 			_fire_projectiles()
+		"ground_wave":
+			GroundWave.launch(actor.get_parent(), actor, facing, attack)
+			get_tree().call_group(&"camera_rig", &"add_trauma", float(attack.get("shake", 0.35)))
+		"pillars":
+			_spawn_pillars()
 		"reposition":
 			var p: Node2D = _player()
 			var f2: Fighter = actor.get("fighter") as Fighter
@@ -356,6 +367,20 @@ func _shockwave() -> void:
 	_fx(StringName(str(attack.get("fx", "shockwave"))))
 	ParticlesFactory.spawn_smash_impact(actor.get_parent(), origin)
 	get_tree().call_group(&"camera_rig", &"add_trauma", float(attack.get("shake", 0.35)))
+
+
+func _spawn_pillars() -> void:
+	var p: Node2D = _player()
+	if p == null:
+		return
+	var unit: String = String((actor.get("enemy_data") as Dictionary).get("manifest", ""))
+	var floor_y: float = EnemyBase.feet_y(p)
+	var n: int = int(attack.get("count", 3))
+	for i in n:
+		var off: float = (float(i) - float(n - 1) * 0.5) * float(attack.get("spacing", 48.0))
+		var h: BossHazard = BossHazard.pillar(actor.get_parent(), Vector2(p.global_position.x + off, floor_y),
+				float(attack.get("delay", 0.85)) + 0.12 * float(i), actor, unit, &"", StringName(str(attack.get("pillar_anim", "pillar"))))
+		h.damage = int(attack.get("damage", 1))
 
 
 func _fire_projectiles() -> void:

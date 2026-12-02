@@ -68,6 +68,9 @@ signal triangulated(spot: Vector2)
 signal felt_vibration(tag: StringName, pos: Vector2)
 ## v3 Bell Warden: a blocked hit rang the shield (reveals the warden).
 signal shield_rang
+## v4: Blade turned a blow aside (rhythm parry); Electro was charged by a pulse.
+signal parried_rhythm
+signal charged
 
 ## Calm states a triangulation or a felt vibration may redirect.
 const CALM_STATES: Array[StringName] = [&"Patrol", &"Investigate", &"Search", &"Return"]
@@ -80,6 +83,17 @@ const COUNTER_DASH_RANGE: float = 220.0
 const COUNTER_DASH_LEAD: float = 96.0
 const COUNTER_DASH_TELL_TIME: float = 0.35
 const SHIELD_RING_RADIUS: float = 160.0
+## v4 Overdrive signatures (docs/v4/V4_OVERDRIVE.md §3).
+const RHYTHM_PARRY_TOLERANCE: float = 0.14   ## |gap - previous gap| <= this = "same beat"
+const RHYTHM_PARRY_MAX_GAP: float = 0.9
+const RHYTHM_PARRY_TELL: String = "⟂"
+const ECHO_SPRINT_RANGE: float = 460.0
+const ECHO_SPRINT_COOLDOWN: float = 2.4
+const ECHO_SPRINT_TELL_TIME: float = 0.4
+const CONDUCT_RANGE: float = 300.0
+const CONDUCT_HOLD: float = 4.0
+const CONDUCT_FIRE_RANGE: float = 130.0
+const CONDUCT_TELL: String = "ϟ"
 
 ## Pulse log + triangulation (Fighter-driven villains only).
 var acoustic: AcousticMemory = null
@@ -94,6 +108,11 @@ var _slammed: bool = false
 ## Real time (s) until which this enemy's melee is live (set by attack states via
 ## mark_attack_active). A hero slash arriving now is a clash, not damage.
 var _attack_live_until: float = -100.0
+# v4: rhythm_parry beat log, echo_sprint cooldown, conductive charge window.
+var _rp_last_hit: float = -100.0
+var _rp_last_gap: float = -1.0
+var _sprint_ready_at: float = 0.0
+var _charged_until: float = -100.0
 
 
 func _ready() -> void:
@@ -289,6 +308,8 @@ func _physics_process(delta: float) -> void:
 		# Fighter + PlatformMover handle gravity, movement and anti-stuck.
 		if Engine.get_physics_frames() % 8 == 0:
 			check_trap_ahead()
+		if is_charged():
+			_try_discharge()
 		return
 
 	if has_gravity and not is_on_floor():
@@ -586,6 +607,9 @@ func intercept_hit(hitbox_area: Area2D) -> bool:
 		_execute_finisher(hitbox_area)
 		return true
 
+	if _is_hero_attack(hitbox_area) and _rhythm_parry(hitbox_area):
+		return true
+
 	if is_in_group(&"brute") or _shield_raised():
 		var facing_dir: float = float(facing)
 		var is_frontal: bool = (hitbox_area.global_position.x - global_position.x) * facing_dir >= -6.0
@@ -768,6 +792,9 @@ func dodge_away() -> bool:
 
 
 func _on_bus_noise(event: NoiseEvent) -> void:
+	if not is_dead and event != null and event.source != null and event.source.is_in_group(&"player") and is_inside_tree():
+		_conduct(event)
+		_try_echo_sprint(event)
 	if is_dead or event == null or event.tag == &"" or event.source == null or not event.source.is_in_group(&"player"):
 		return
 	if fighter != null and is_inside_tree():
@@ -925,3 +952,112 @@ func _on_died(_cause: StringName) -> void:
 	t.tween_interval(1.0)
 	t.tween_property(self, "modulate:a", 0.0, 0.4)
 	t.tween_callback(queue_free)
+
+
+# --- v4 Overdrive signatures (docs/v4/V4_OVERDRIVE.md §3) -----------------------
+
+## Forces one of our attacks (by name) with a shortened, red-tinted wind-up.
+func _force_attack(attack_name: String, telegraph: float, extra: Dictionary = {}) -> bool:
+	if state_machine == null or not state_machine.states.has(&"Attack"):
+		return false
+	var atk_state: StVillainAttack = state_machine.get_node_or_null("Attack") as StVillainAttack
+	if atk_state == null:
+		return false
+	var base: Dictionary = atk_state.find_attack(attack_name)
+	if base.is_empty():
+		return false
+	var atk: Dictionary = base.duplicate()
+	atk["telegraph"] = telegraph
+	atk.merge(extra, true)
+	state_machine.change_state(&"Attack", {"attack": atk, "has_token": false})
+	return true
+
+
+## JSON "rhythm_parry" (Blade): a frontal light blow that lands on the same beat
+## as the previous one (gap within RHYTHM_PARRY_TOLERANCE) is turned aside: ⟂,
+## a clash ring that carries, and the X-cut answers at once. Heavy blows
+## (>= 50 poise), strikes from behind and blows during its own attack land.
+func _rhythm_parry(hitbox_area: Area2D) -> bool:
+	if not bool(enemy_data.get("rhythm_parry", false)):
+		return false
+	var now: float = float(Time.get_ticks_msec()) / 1000.0
+	var gap: float = now - _rp_last_hit
+	var prev_gap: float = _rp_last_gap
+	_rp_last_gap = gap if gap <= RHYTHM_PARRY_MAX_GAP else -1.0
+	_rp_last_hit = now
+	if prev_gap < 0.0 or gap > RHYTHM_PARRY_MAX_GAP or absf(gap - prev_gap) > RHYTHM_PARRY_TOLERANCE:
+		return false
+	if state_machine != null and state_machine.current != null and state_machine.current.name == &"Attack":
+		return false
+	if (hitbox_area.global_position.x - global_position.x) * float(facing) < -6.0:
+		return false
+	var p_dmg: float = float(hitbox_area.get("poise_damage")) if hitbox_area.get("poise_damage") != null else 0.0
+	if p_dmg >= 50.0 or (hitbox_area.has_meta(&"is_heavy") and bool(hitbox_area.get_meta(&"is_heavy"))):
+		return false
+	_rp_last_gap = -1.0  # the beat is broken: the next blow lands
+	_show_tell(RHYTHM_PARRY_TELL, 0.5)
+	var vis: Node = get_node_or_null("Visual")
+	if vis != null and vis.has_method("play_anim"):
+		vis.call("play_anim", &"block")
+	if AudioManager != null:
+		AudioManager.play_sfx(&"sfx_blade_clash", global_position, 1.3)
+	if NoiseBus != null:
+		NoiseBus.emit_noise(NoiseEvent.make(global_position, 220.0, 1.4, NoiseEvent.NoiseType.COMBAT, self))
+	parried_rhythm.emit()
+	_force_attack("x_cut", 0.3, {"tell": "!"})
+	return true
+
+
+## JSON "echo_sprint" (Speedster): blurs toward the hero's sound (a pulse, a
+## landing, a slash) within ECHO_SPRINT_RANGE. Tell: » plus red tint for 0.4 s.
+## Silence is the counter: a hero who stops making noise is not chased.
+func _try_echo_sprint(event: NoiseEvent) -> bool:
+	if not bool(enemy_data.get("echo_sprint", false)) or fighter == null:
+		return false
+	var now: float = float(Time.get_ticks_msec()) / 1000.0
+	if now < _sprint_ready_at or event.tag == &"dash":  # dashes belong to counter_dash
+		return false
+	if state_machine == null or state_machine.current == null:
+		return false
+	var cur: StringName = state_machine.current.name
+	if cur == &"Attack" or cur == &"Stagger" or (poise_component != null and poise_component.is_staggered):
+		return false
+	var dx: float = absf(event.position.x - global_position.x)
+	if dx > ECHO_SPRINT_RANGE or dx < 50.0 or absf(event.position.y - global_position.y) > 48.0:
+		return false
+	if _wall_between(event.position):
+		return false
+	_sprint_ready_at = now + ECHO_SPRINT_COOLDOWN
+	_show_tell("»", ECHO_SPRINT_TELL_TIME)
+	last_noise = {"pos": event.position, "strength": 1.0, "loudness": event.loudness, "type": event.type}
+	return _force_attack("blur_dash", ECHO_SPRINT_TELL_TIME, {"aim_x": event.position.x, "track": false, "tell": "»"})
+
+
+## JSON "conductive" (Electro): a hero pulse within CONDUCT_RANGE charges it for
+## CONDUCT_HOLD s (ϟ + red tint). While charged, the hero stepping inside
+## CONDUCT_FIRE_RANGE triggers the overcharged discharge.
+func _conduct(event: NoiseEvent) -> void:
+	if not bool(enemy_data.get("conductive", false)) or event.type != NoiseEvent.NoiseType.PULSE:
+		return
+	if global_position.distance_to(event.position) > CONDUCT_RANGE:
+		return
+	_charged_until = float(Time.get_ticks_msec()) / 1000.0 + CONDUCT_HOLD
+	_show_tell(CONDUCT_TELL, 0.8)
+	var vis: Node = get_node_or_null("Visual")
+	if vis != null and vis.get("sprite") != null:
+		(vis.get("sprite") as ManifestSprite).force_tint("warning", 0.5)
+	charged.emit()
+
+
+func is_charged() -> bool:
+	return float(Time.get_ticks_msec()) / 1000.0 < _charged_until
+
+
+func _try_discharge() -> void:
+	if state_machine == null or state_machine.current == null or state_machine.current.name != &"Chase":
+		return
+	var p: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
+	if p == null or p.global_position.distance_to(global_position) > CONDUCT_FIRE_RANGE:
+		return
+	_charged_until = -100.0
+	_force_attack("discharge", 0.55, {"tell": CONDUCT_TELL})

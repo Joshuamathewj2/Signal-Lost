@@ -5,6 +5,9 @@ extends Control
 @export var key_badge_text: String = "F"
 @export var is_locked: bool = false
 @export var is_active: bool = true
+## Stack count drawn bottom-right (-1 hides it) and 0..1 recharge ring.
+var charges: int = -1
+var recharge: float = 1.0
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(44, 44)
@@ -15,6 +18,14 @@ func set_locked(locked: bool) -> void:
 
 func set_active(active: bool) -> void:
 	is_active = active
+	queue_redraw()
+
+func set_charges(count: int, progress: float) -> void:
+	if count == charges and is_equal_approx(progress, recharge):
+		return
+	charges = count
+	recharge = progress
+	is_active = count > 0
 	queue_redraw()
 
 func _draw() -> void:
@@ -37,6 +48,17 @@ func _draw() -> void:
 		draw_circle(Vector2(22, 15), 4.5, icon_col)
 		# Antenna tip
 		draw_line(Vector2(22, 10), Vector2(22, 6), icon_col, 1.5)
+	elif ability_name == "shuriken":
+		# Four-point throwing star with a hollow hub
+		var star := PackedVector2Array()
+		for i in range(8):
+			var ang: float = -PI * 0.5 + float(i) * (PI / 4.0)
+			var rad: float = 13.0 if (i % 2 == 0) else 4.5
+			star.append(Vector2(22, 22) + Vector2(cos(ang), sin(ang)) * rad)
+		draw_colored_polygon(star, icon_col)
+		draw_circle(Vector2(22, 22), 2.0, bg_col)
+		if recharge < 1.0:
+			draw_arc(Vector2(22, 22), 18.0, -PI * 0.5, -PI * 0.5 + TAU * recharge, 32, danger_col, 1.5)
 	else:
 		# EMP / Secondary slot
 		draw_arc(Vector2(22, 22), 12.0, 0.0, TAU, 24, icon_col, 1.0)
@@ -58,3 +80,5 @@ func _draw() -> void:
 		font = ThemeDB.fallback_font
 	if font != null:
 		draw_string(font, Vector2(30, 11), key_badge_text, HORIZONTAL_ALIGNMENT_CENTER, 14, 11, badge_col)
+		if charges >= 0:
+			draw_string(font, Vector2(26, 44), str(charges), HORIZONTAL_ALIGNMENT_RIGHT, 18, 13, badge_col)

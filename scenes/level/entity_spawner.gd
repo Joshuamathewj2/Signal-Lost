@@ -39,6 +39,12 @@ const VILLAIN_SCENES: Dictionary = {
 	"seismic_monk": "res://scenes/enemies/seismic_monk.tscn",
 	"silent_executioner": "res://scenes/enemies/silent_executioner.tscn",
 	"boss_curator": "res://scenes/enemies/boss_curator.tscn",
+	# v4 Overdrive: the Great Listening's enforcers + The Last Listener
+	"sumo": "res://scenes/enemies/sumo.tscn",
+	"blade": "res://scenes/enemies/blade.tscn",
+	"speedster": "res://scenes/enemies/speedster.tscn",
+	"electro": "res://scenes/enemies/electro.tscn",
+	"boss_listener": "res://scenes/enemies/boss_listener.tscn",
 }
 
 static var _warned_stubs: Dictionary = {}

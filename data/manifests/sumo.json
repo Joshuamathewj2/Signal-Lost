@@ -1,0 +1,641 @@
+{
+ "version": 1,
+ "unit": "sumo",
+ "atlas": "res://assets/sprites/atlases/sumo.png",
+ "atlas_size": [
+  1866,
+  1431
+ ],
+ "scale": 0.18,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 18,
+  "height": 56,
+  "units": "world px (after scale)"
+ },
+ "notes": "THE SUMO - Iron Mountain (v4 villain).",
+ "sources": {
+  "sumo": "sumo.jpg"
+ },
+ "erased_regions": [
+  {
+   "rect": [
+    179,
+    492,
+    416,
+    534
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    762,
+    492,
+    899,
+    534
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    1305,
+    492,
+    1446,
+    534
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    1800,
+    492,
+    2048,
+    534
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    2326,
+    492,
+    2599,
+    534
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    137,
+    998,
+    456,
+    1041
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    697,
+    998,
+    971,
+    1041
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    1274,
+    998,
+    1479,
+    1041
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    1871,
+    998,
+    1980,
+    1041
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    2356,
+    998,
+    2570,
+    1041
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    245,
+    1480,
+    347,
+    1522
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    747,
+    1480,
+    920,
+    1522
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    1283,
+    1480,
+    1470,
+    1522
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    1809,
+    1480,
+    2038,
+    1522
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    2350,
+    1480,
+    2578,
+    1522
+   ],
+   "reason": "caption",
+   "sheet": "sumo"
+  },
+  {
+   "rect": [
+    2612,
+    1398,
+    2670,
+    1450
+   ],
+   "sheet": "sumo",
+   "reason": "generator watermark (inverse-blended out, art underneath kept)"
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "idle:0:sumo@136,85",
+     "x": 1534,
+     "y": 2,
+     "w": 330,
+     "h": 400,
+     "ox": 162,
+     "oy": 398,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      136,
+      85,
+      466,
+      485
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.025,
+    "period": 1.6
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "walk:0:sumo@685,70",
+     "x": 844,
+     "y": 2,
+     "w": 316,
+     "h": 411,
+     "ox": 141,
+     "oy": 409,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      685,
+      70,
+      1001,
+      481
+     ]
+    },
+    {
+     "id": "walk:1:sumo@1204,70",
+     "x": 1162,
+     "y": 2,
+     "w": 370,
+     "h": 411,
+     "ox": 157,
+     "oy": 409,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      1204,
+      70,
+      1574,
+      481
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": true,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "events": [
+    {
+     "frame": 0,
+     "event": "footstep_heavy"
+    },
+    {
+     "frame": 1,
+     "event": "footstep_heavy"
+    }
+   ],
+   "procedural": {
+    "bob": 3
+   }
+  },
+  "stomp_raise": {
+   "frames": [
+    {
+     "id": "stomp_raise:0:sumo@1697,41",
+     "x": 2,
+     "y": 2,
+     "w": 464,
+     "h": 440,
+     "ox": 260,
+     "oy": 438,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      1697,
+      41,
+      2161,
+      481
+     ]
+    }
+   ],
+   "durations": [
+    0.5
+   ],
+   "loop": false,
+   "fps": 2,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 2.0,
+    "tint": "warning"
+   }
+  },
+  "stomp": {
+   "frames": [
+    {
+     "id": "stomp:0:sumo@2262,84",
+     "x": 467,
+     "y": 446,
+     "w": 390,
+     "h": 397,
+     "ox": 192,
+     "oy": 395,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      2262,
+      84,
+      2652,
+      481
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "windup": {
+   "frames": [
+    {
+     "id": "windup:0:sumo@115,610",
+     "x": 2,
+     "y": 848,
+     "w": 364,
+     "h": 381,
+     "ox": 170,
+     "oy": 379,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      115,
+      610,
+      479,
+      991
+     ]
+    }
+   ],
+   "durations": [
+    0.5
+   ],
+   "loop": false,
+   "fps": 2,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 2.0,
+    "tint": "warning"
+   }
+  },
+  "charge": {
+   "frames": [
+    {
+     "id": "charge:0:sumo@642,599",
+     "x": 859,
+     "y": 446,
+     "w": 381,
+     "h": 390,
+     "ox": 302,
+     "oy": 388,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      642,
+      599,
+      1023,
+      989
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 2
+   }
+  },
+  "slap": {
+   "frames": [
+    {
+     "id": "slap:0:sumo@1158,603",
+     "x": 1242,
+     "y": 446,
+     "w": 475,
+     "h": 388,
+     "ox": 170,
+     "oy": 386,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      1158,
+      603,
+      1633,
+      991
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "grab": {
+   "frames": [
+    {
+     "id": "grab:0:sumo@1719,593",
+     "x": 2,
+     "y": 446,
+     "w": 463,
+     "h": 398,
+     "ox": 167,
+     "oy": 396,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      1719,
+      593,
+      2182,
+      991
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "body_slam": {
+   "frames": [
+    {
+     "id": "body_slam:0:sumo@2249,618",
+     "x": 368,
+     "y": 848,
+     "w": 405,
+     "h": 352,
+     "ox": 156,
+     "oy": 349,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      2249,
+      618,
+      2654,
+      970
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "hit:0:sumo@110,1056",
+     "x": 468,
+     "y": 2,
+     "w": 374,
+     "h": 416,
+     "ox": 179,
+     "oy": 414,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      110,
+      1056,
+      484,
+      1472
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "stagger:0:sumo@639,1137",
+     "x": 775,
+     "y": 848,
+     "w": 391,
+     "h": 331,
+     "ox": 195,
+     "oy": 329,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      639,
+      1137,
+      1030,
+      1468
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "defeat:0:sumo@639,1137",
+     "x": 775,
+     "y": 848,
+     "w": 391,
+     "h": 331,
+     "ox": 195,
+     "oy": 329,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      639,
+      1137,
+      1030,
+      1468
+     ]
+    },
+    {
+     "id": "defeat:1:sumo@1114,1266",
+     "x": 2,
+     "y": 1233,
+     "w": 538,
+     "h": 196,
+     "ox": 210,
+     "oy": 193,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      1114,
+      1266,
+      1652,
+      1462
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "shockwave": {
+   "frames": [
+    {
+     "id": "shockwave:0:sumo@1663,1287",
+     "x": 542,
+     "y": 1233,
+     "w": 529,
+     "h": 177,
+     "ox": 264,
+     "oy": 88,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      1663,
+      1287,
+      2192,
+      1464
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  },
+  "dust": {
+   "frames": [
+    {
+     "id": "dust:0:sumo@2237,1184",
+     "x": 1168,
+     "y": 848,
+     "w": 460,
+     "h": 272,
+     "ox": 230,
+     "oy": 136,
+     "override": null,
+     "sheet": "sumo",
+     "src": [
+      2237,
+      1184,
+      2697,
+      1456
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "center"
+  }
+ }
+}

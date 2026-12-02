@@ -15,6 +15,7 @@ signal upgrade_bought(upgrade_id: String)
 signal award_unlocked(award_id: String, award: Dictionary)
 signal stat_changed(stat: String, value: int)
 signal armory_requested(from_shrine: bool)
+signal power_unlocked(power_id: String)
 
 const SAVE_PATH: String = "user://save.cfg"
 ## Test runs (any res://tests/ scene or script on the command line) persist here
@@ -27,12 +28,16 @@ const AWARDS_PATH: String = "res://data/awards.json"
 const WEAPON_IDS: PackedStringArray = ["katana", "naginata", "kunai", "kusarigama", "odachi", "war_fan"]
 const DEFAULT_WEAPONS: PackedStringArray = ["katana", "naginata", "kunai"]
 const WEAPON_UNLOCK_COST: int = 60
+## v4 hidden powers (docs/v4/V4_OVERDRIVE.md §4), found in Power Reliquaries.
+## Order = key order 1-4.
+const POWER_IDS: PackedStringArray = ["shield", "armour", "colossus", "blaster"]
 
 var echoes: int = 0
 var weapons: Array[String] = []
 var equipped: String = "katana"
 var upgrades: Array[String] = []
 var caches: Array[String] = []
+var powers: Array[String] = []
 var stats: Dictionary = {}
 var awards: Dictionary = {}          ## award_id -> unix time
 
@@ -88,6 +93,9 @@ func load_state() -> void:
 	caches.clear()
 	for c in _cfg.get_value("progression", "caches", []):
 		caches.append(str(c))
+	powers.clear()
+	for pw in _cfg.get_value("progression", "powers", []):
+		powers.append(str(pw))
 	stats = (_cfg.get_value("progression", "stats", {}) as Dictionary).duplicate()
 	awards.clear()
 	if _cfg.has_section("awards"):
@@ -104,6 +112,7 @@ func save_state() -> void:
 	f.set_value("progression", "equipped", equipped)
 	f.set_value("progression", "upgrades", upgrades)
 	f.set_value("progression", "caches", caches)
+	f.set_value("progression", "powers", powers)
 	f.set_value("progression", "stats", stats)
 	if f.has_section("awards"):
 		f.erase_section("awards")
@@ -123,6 +132,7 @@ func reset_progress() -> void:
 	equipped = "katana"
 	upgrades.clear()
 	caches.clear()
+	powers.clear()
 	stats.clear()
 	awards.clear()
 	save_state()
@@ -200,6 +210,24 @@ func equip(weapon_id: String) -> void:
 
 
 # --- Upgrades ------------------------------------------------------------------
+
+# --- v4 hidden powers ------------------------------------------------------------
+
+func has_power(power_id: String) -> bool:
+	return powers.has(power_id)
+
+
+## Unlocks a hidden power (Power Reliquary). Finding all four: "overdrive".
+func unlock_power(power_id: String) -> bool:
+	if not POWER_IDS.has(power_id) or powers.has(power_id):
+		return false
+	powers.append(power_id)
+	save_state()
+	power_unlocked.emit(power_id)
+	if powers.size() >= POWER_IDS.size():
+		unlock_award("overdrive")
+	return true
+
 
 func has_upgrade(upgrade_id: String) -> bool:
 	return upgrades.has(upgrade_id)

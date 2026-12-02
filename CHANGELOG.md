@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## Milestone: v4 "Overdrive" — Chapter III upgrade: the Last Listener, four villains, hidden powers
+- **Design**: `docs/v4/V4_OVERDRIVE.md`. Ideas came from a ChatGPT design session; what was used, adapted or deferred is listed in §7.
+- **Art**: seven Google Flow (Nano Banana 2.1) sheets in `assets/sprites/_source/`. `tools/gen_v4_atlas.py` finds each sheet's captions, works out the grid cells from them, erases captions and ground lines, and writes `atlas_prep.json`. Atlases and manifests: `boss_listener`, `sumo`, `blade`, `speedster`, `electro`, `hero_powers`, `hero_turnaround`.
+- **The Last Listener** (`boss_listener`): the new Chapter III finale (44 HP, 320 poise, ~1.5× the Leviathan's size). Talon slam, floor sound blades, scream ring; Dead Air (local sonar jam), bell rain, the silent Unheard Execution with a tether tell; the False Death (reforms behind you, at once if you pulse). Punishment Echo answers every loud pulse where it was made.
+- **Villains**: Sumo (`ground_wave` attack, seismic, hyper-armour), Blade (`rhythm_parry`), Speedster (`echo_sprint` + counter-dash), Electro (`conductive` discharge, `pillars` attack). New `GroundWave`; `BossHazard` art is now configurable; weight-0 attacks are forced-only.
+- **Hidden powers**: `PowerController` on the hero with a shared Resonance meter. Echo Shield `1`, Iron Veil armour `2`, Colossus giant mode `3`, Arc Blaster `4`. Found in four Power Reliquaries (`power_cache` prop) in Chapter III, saved in `Progression.powers`, shown on the HUD's `PowerBar`. Awards: `overdrive`, `listener_slain`.
+- **Chapter III**: 20 villains / 120 HP (was 14 / 71; Chapter II is 14 / 66); new intros; the Chapter IV teaser on the complete screen.
+- **Title screen**: `HeroTurntable`, a 360° hero turn (8 cross-faded views) on a sonar pedestal; menu options moved right; subtitle OVERDRIVE.
+
 ## Milestone: v3 "Resonance" — Chapter III, the Arsenal, adaptive villains (built by 3 parallel Claude Code sessions)
 - **Plan**: `docs/v3/` (overview, weapons & progression, enemies & AI, Chapter III levels, implementation plan) plus the 3-lane team contract `docs/v3/team/TEAM.md` (strict file ownership; the lead commits).
 - **Arsenal (lane A)**: `data/weapons.json` drives 6 weapons. New: Kusarigama (chain reel / Echo Snare lures), Odachi (Fault Line: a slam that travels the platform, staggering and revealing it), Iron War Fan (Gale: shove, turn projectiles, throw a decoy sound; widest parry). Kunai reworked as the silent assassin (90° cone, silent takedowns, thrown heavy). `F` no longer throws a decoy and a kunai at once. `WeaponOverlay` draws each weapon on the hero; the HUD teaches each weapon's heavy on first draw.

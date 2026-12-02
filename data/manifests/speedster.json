@@ -1,0 +1,652 @@
+{
+ "version": 1,
+ "unit": "speedster",
+ "atlas": "res://assets/sprites/atlases/speedster.png",
+ "atlas_size": [
+  2044,
+  1510
+ ],
+ "scale": 0.095,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 8,
+  "height": 28,
+  "units": "world px (after scale)"
+ },
+ "notes": "THE SPEEDSTER - Red Streak (v4 villain).",
+ "sources": {
+  "speedster": "speedster.jpg"
+ },
+ "erased_regions": [
+  {
+   "rect": [
+    235,
+    505,
+    320,
+    547
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    688,
+    504,
+    851,
+    547
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    1225,
+    504,
+    1393,
+    547
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    1773,
+    504,
+    1941,
+    547
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    2380,
+    504,
+    2488,
+    547
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    0,
+    490,
+    2752,
+    500
+   ],
+   "only_if": {
+    "max_sat": 40
+   },
+   "reason": "ground line",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    202,
+    1013,
+    368,
+    1056
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    778,
+    1013,
+    883,
+    1056
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    1327,
+    1013,
+    1427,
+    1056
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    1833,
+    1013,
+    1975,
+    1056
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    2360,
+    1013,
+    2546,
+    1056
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    0,
+    999,
+    2752,
+    1008
+   ],
+   "only_if": {
+    "max_sat": 40
+   },
+   "reason": "ground line",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    239,
+    1488,
+    343,
+    1531
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    775,
+    1488,
+    887,
+    1531
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    1307,
+    1488,
+    1446,
+    1531
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    1787,
+    1488,
+    2023,
+    1531
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    2390,
+    1488,
+    2514,
+    1531
+   ],
+   "reason": "caption",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    0,
+    1474,
+    2752,
+    1483
+   ],
+   "only_if": {
+    "max_sat": 40
+   },
+   "reason": "ground line",
+   "sheet": "speedster"
+  },
+  {
+   "rect": [
+    2612,
+    1398,
+    2670,
+    1450
+   ],
+   "sheet": "speedster",
+   "reason": "generator watermark (inverse-blended out, art underneath kept)"
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "idle:0:speedster@83,57",
+     "x": 2,
+     "y": 2,
+     "w": 290,
+     "h": 438,
+     "ox": 197,
+     "oy": 436,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      83,
+      57,
+      373,
+      495
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 2
+   }
+  },
+  "run": {
+   "frames": [
+    {
+     "id": "run:0:speedster@594,101",
+     "x": 2,
+     "y": 444,
+     "w": 375,
+     "h": 394,
+     "ox": 44,
+     "oy": 392,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      594,
+      101,
+      969,
+      495
+     ]
+    },
+    {
+     "id": "run:1:speedster@1126,87",
+     "x": 379,
+     "y": 444,
+     "w": 395,
+     "h": 390,
+     "ox": 119,
+     "oy": 387,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      1126,
+      87,
+      1521,
+      477
+     ]
+    },
+    {
+     "id": "run:2:speedster@1608,195",
+     "x": 2,
+     "y": 1210,
+     "w": 484,
+     "h": 298,
+     "ox": 38,
+     "oy": 296,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      1608,
+      195,
+      2092,
+      493
+     ]
+    }
+   ],
+   "durations": [
+    0.0833,
+    0.0833,
+    0.0833
+   ],
+   "loop": true,
+   "fps": 12,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slide": {
+   "frames": [
+    {
+     "id": "slide:0:speedster@2179,150",
+     "x": 870,
+     "y": 842,
+     "w": 449,
+     "h": 345,
+     "ox": 280,
+     "oy": 343,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      2179,
+      150,
+      2628,
+      495
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "ready": {
+   "frames": [
+    {
+     "id": "ready:0:speedster@97,621",
+     "x": 1536,
+     "y": 444,
+     "w": 378,
+     "h": 386,
+     "ox": 189,
+     "oy": 383,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      97,
+      621,
+      475,
+      1007
+     ]
+    }
+   ],
+   "durations": [
+    0.5
+   ],
+   "loop": false,
+   "fps": 2,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 2.0,
+    "tint": "warning"
+   }
+  },
+  "dash": {
+   "frames": [
+    {
+     "id": "dash:0:speedster@555,646",
+     "x": 365,
+     "y": 842,
+     "w": 503,
+     "h": 357,
+     "ox": 129,
+     "oy": 355,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      555,
+      646,
+      1058,
+      1003
+     ]
+    }
+   ],
+   "durations": [
+    0.1
+   ],
+   "loop": false,
+   "fps": 10,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "knee": {
+   "frames": [
+    {
+     "id": "knee:0:speedster@1171,575",
+     "x": 294,
+     "y": 2,
+     "w": 410,
+     "h": 423,
+     "ox": 145,
+     "oy": 420,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      1171,
+      575,
+      1581,
+      998
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "flurry": {
+   "frames": [
+    {
+     "id": "flurry:0:speedster@1717,617",
+     "x": 1157,
+     "y": 444,
+     "w": 377,
+     "h": 387,
+     "ox": 180,
+     "oy": 385,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      1717,
+      617,
+      2094,
+      1004
+     ]
+    }
+   ],
+   "durations": [
+    0.1
+   ],
+   "loop": false,
+   "fps": 10,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 1.5
+   }
+  },
+  "spin_kick": {
+   "frames": [
+    {
+     "id": "spin_kick:0:speedster@2176,608",
+     "x": 1525,
+     "y": 2,
+     "w": 517,
+     "h": 395,
+     "ox": 238,
+     "oy": 393,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      2176,
+      608,
+      2693,
+      1003
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "hit:0:speedster@107,1088",
+     "x": 776,
+     "y": 444,
+     "w": 379,
+     "h": 390,
+     "ox": 167,
+     "oy": 388,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      107,
+      1088,
+      486,
+      1478
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "stagger:0:speedster@648,1073",
+     "x": 706,
+     "y": 2,
+     "w": 285,
+     "h": 406,
+     "ox": 166,
+     "oy": 404,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      648,
+      1073,
+      933,
+      1479
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "defeat:0:speedster@648,1073",
+     "x": 706,
+     "y": 2,
+     "w": 285,
+     "h": 406,
+     "ox": 166,
+     "oy": 404,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      648,
+      1073,
+      933,
+      1479
+     ]
+    },
+    {
+     "id": "defeat:1:speedster@1169,1153",
+     "x": 1321,
+     "y": 842,
+     "w": 423,
+     "h": 306,
+     "ox": 161,
+     "oy": 304,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      1169,
+      1153,
+      1592,
+      1459
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "afterimage": {
+   "frames": [
+    {
+     "id": "afterimage:0:speedster@1735,1116",
+     "x": 2,
+     "y": 842,
+     "w": 361,
+     "h": 364,
+     "ox": 62,
+     "oy": 362,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      1735,
+      1116,
+      2096,
+      1480
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "burst": {
+   "frames": [
+    {
+     "id": "burst:0:speedster@2176,1073",
+     "x": 993,
+     "y": 2,
+     "w": 530,
+     "h": 406,
+     "ox": 265,
+     "oy": 203,
+     "override": null,
+     "sheet": "speedster",
+     "src": [
+      2176,
+      1073,
+      2706,
+      1479
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  }
+ }
+}

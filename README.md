@@ -20,6 +20,7 @@ A 2D stealth-platformer exploration puzzle game built in **Godot Engine 4.4+** u
   - **Deaf Brute:** Blind and deaf to airborne pulses, but hears running steps and charges instantly.
 - **Interactables & Tools:**
   - **Decoy Beacon (`F` / Button 3):** Thrown acoustic beacon that creates a remote diversion.
+  - **Shuriken (`G`):** Ranged sidearm usable with any weapon. Holds 6 stars (one recharges every 1.5 s), soft-aims at the nearest enemy ahead, deals 1 damage and chips poise so a volley staggers a footsoldier for an execution. Shields block frontal stars.
   - **Acoustic Vents:** Intake `V` teleports and amplifies sound to outlet `v`. Mute vent `M` damps pulse noise by 70%.
   - **Keycards & Doors:** Color-coded security terminals, pressure plates, and directional one-way gates.
 - **Scoring & Medals:**
@@ -40,6 +41,7 @@ A 2D stealth-platformer exploration puzzle game built in **Godot Engine 4.4+** u
 | **Charge Sonar Pulse** | `K` (Hold) or `Left Mouse Button` | Right Trigger / `R2` |
 | **Quick Scream** | `E` (when enabled in Settings) | Right Shoulder / `R1` |
 | **Throw Decoy Beacon** | `F` | Left Shoulder / `L1` or `X` |
+| **Throw Shuriken** | `G` | — |
 | **Attack / Heavy / Parry / Dash** | `J` / `I` / `K` / `L` | `X` / `RB` / `LB` / `B` |
 | **Swap Weapon** | `Q` | D-Pad Up |
 | **Shrine (Armory)** | `E` | — |
@@ -81,7 +83,7 @@ Pick **CHAPTER III: CATHEDRAL OF SILENCE** on the main menu. A buried acoustic r
 | False Corridor | Some ledges are only echoes; pulse from two places to expose them |
 | The Lung | Vents breathe: inhale hushes every sound, exhale blasts the floor lane |
 | Resonance Bridge | The bridge exists only while it rings |
-| Anechoic Sanctum | **The Curator**: fake echoes → a sonar blackout → your own combo replayed at you |
+| Anechoic Sanctum | **The Last Listener** (v4, see 2d), the thing the Curator was keeping |
 
 **Six weapons** (`Q` cycles through the ones you've unlocked, `I` = heavy):
 
@@ -97,6 +99,32 @@ Pick **CHAPTER III: CATHEDRAL OF SILENCE** on the main menu. A buried acoustic r
 **Echo Fragments** come from kills, seals, hidden caches, bosses and campaign medals. Spend them at **Echo Shrines** or in the **Armory** on behaviour upgrades: Ghost Return, Resonant Parry, Cold Dash, Lingering Echo, Execution Recovery, Iron Heart, plus weapon-specific ones. The **Awards** screen tracks 20 achievements. Villains now **learn**: pulse twice from the same spot and they triangulate you (`◎`); Phantoms counter your dash; seismic foes feel your landings through the floor.
 
 Design docs: `docs/v3/` (overview, weapons & progression, enemies & AI, Chapter III levels, implementation plan).
+
+---
+
+## 2d. v4 "Overdrive": the Last Listener, four new villains, hidden powers
+
+Chapter III gets harder (20 villains / 120 HP against Chapter II's 14 / 66) and a new finale.
+
+- **The Last Listener** (44 HP, 3 phases): talon slams, sound blades along the floor, a scream ring; then
+  **Dead Air** (your pulses die near it), bell rain and the **Unheard Execution** (a white tether goes taut,
+  then a silent glide: jump it); then the **False Death**: it shatters, and reforms behind you if you pulse.
+  All fight long, a loud pulse is answered by a red ring where you made it. Whisper, or pulse and move.
+- **New villains**: **Sumo** (ground wave runs along the floor: jump it) · **Blade** (parries blows struck
+  on the same beat: vary your timing) · **Speedster** (sprints at any sound you make) · **Electro** (charged by
+  your pulses, drops lightning pillars).
+- **Hidden powers**: four Power Reliquaries hide off the main route in Chapter III. All four share one
+  Resonance meter, and every one costs stealth.
+
+| Key | Power | Effect |
+|---|---|---|
+| `1` | Echo Shield | eats one hit; raising it rings out |
+| `2` | Iron Veil | armour suit for 6 s: −1 damage per hit, loud steps |
+| `3` | Colossus | grow ×2.2 for 5 s: +1 damage, stomp landings, thunderous steps |
+| `4` | Arc Blaster | chest-reactor beam, 3 damage to everything in line; the charge is heard |
+
+- **Title screen**: the hero turns 360° on a sonar pedestal; the menu sits on the right.
+- **Story**: the Great Listening, and what waits in Chapter IV. See `docs/v4/V4_OVERDRIVE.md`.
 
 ---
 

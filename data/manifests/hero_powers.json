@@ -1,0 +1,735 @@
+{
+ "version": 1,
+ "unit": "hero_powers",
+ "atlas": "res://assets/sprites/atlases/hero_powers.png",
+ "atlas_size": [
+  1893,
+  944
+ ],
+ "scale": 0.115,
+ "foot_offset": 0,
+ "collision": null,
+ "notes": "Hero hidden powers (v4): Echo Shield, Iron Veil armour, Arc Reactor blaster, Colossus.",
+ "sources": {
+  "hero_powers": "hero_powers.jpg"
+ },
+ "erased_regions": [
+  {
+   "rect": [
+    635,
+    358,
+    1015,
+    396
+   ],
+   "only_if": {
+    "max_sat": 60
+   },
+   "reason": "caption (inferred from grid)",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2287,
+    358,
+    2667,
+    396
+   ],
+   "only_if": {
+    "max_sat": 60
+   },
+   "reason": "caption (inferred from grid)",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2287,
+    1495,
+    2667,
+    1533
+   ],
+   "only_if": {
+    "max_sat": 60
+   },
+   "reason": "caption (inferred from grid)",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    175,
+    358,
+    375,
+    396
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    759,
+    358,
+    891,
+    396
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1243,
+    358,
+    1510,
+    396
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1831,
+    358,
+    2021,
+    396
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2411,
+    358,
+    2543,
+    396
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    128,
+    736,
+    422,
+    774
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    720,
+    736,
+    931,
+    774
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1246,
+    736,
+    1507,
+    774
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1819,
+    736,
+    2031,
+    774
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2339,
+    736,
+    2614,
+    775
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    148,
+    1116,
+    403,
+    1154
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    745,
+    1116,
+    905,
+    1154
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1280,
+    1116,
+    1473,
+    1154
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1829,
+    1116,
+    2023,
+    1154
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2368,
+    1116,
+    2588,
+    1154
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    174,
+    1495,
+    377,
+    1533
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    752,
+    1495,
+    897,
+    1533
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1303,
+    1495,
+    1450,
+    1533
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    1823,
+    1495,
+    2030,
+    1533
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2411,
+    1495,
+    2543,
+    1533
+   ],
+   "reason": "caption",
+   "sheet": "hero_powers"
+  },
+  {
+   "rect": [
+    2612,
+    1398,
+    2670,
+    1450
+   ],
+   "sheet": "hero_powers",
+   "reason": "generator watermark (inverse-blended out, art underneath kept)"
+  }
+ ],
+ "animations": {
+  "shield_raise": {
+   "frames": [
+    {
+     "id": "shield_raise:0:hero_powers@132,14",
+     "x": 338,
+     "y": 2,
+     "w": 298,
+     "h": 337,
+     "ox": 92,
+     "oy": 334,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      132,
+      14,
+      430,
+      351
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "shield_bubble": {
+   "frames": [
+    {
+     "id": "shield_bubble:0:hero_powers@2287,30",
+     "x": 898,
+     "y": 2,
+     "w": 376,
+     "h": 330,
+     "ox": 188,
+     "oy": 165,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      2287,
+      30,
+      2663,
+      360
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center",
+   "procedural": {
+    "breathe": 0.04,
+    "period": 0.7
+   }
+  },
+  "shield_shatter": {
+   "frames": [
+    {
+     "id": "shield_shatter:0:hero_powers@1752,43",
+     "x": 1276,
+     "y": 2,
+     "w": 425,
+     "h": 308,
+     "ox": 212,
+     "oy": 154,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1752,
+      43,
+      2177,
+      351
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "center"
+  },
+  "armour_assemble": {
+   "frames": [
+    {
+     "id": "armour_assemble:0:hero_powers@91,434",
+     "x": 591,
+     "y": 344,
+     "w": 369,
+     "h": 300,
+     "ox": 175,
+     "oy": 296,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      91,
+      434,
+      460,
+      734
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "armour_idle": {
+   "frames": [
+    {
+     "id": "armour_idle:0:hero_powers@726,429",
+     "x": 1703,
+     "y": 2,
+     "w": 188,
+     "h": 306,
+     "ox": 99,
+     "oy": 304,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      726,
+      429,
+      914,
+      735
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.025,
+    "period": 1.6
+   }
+  },
+  "armour_walk": {
+   "frames": [
+    {
+     "id": "armour_walk:0:hero_powers@1185,434",
+     "x": 962,
+     "y": 344,
+     "w": 364,
+     "h": 296,
+     "ox": 185,
+     "oy": 293,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1185,
+      434,
+      1549,
+      730
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": true,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 2
+   }
+  },
+  "armour_punch": {
+   "frames": [
+    {
+     "id": "armour_punch:0:hero_powers@1754,439",
+     "x": 2,
+     "y": 651,
+     "w": 368,
+     "h": 291,
+     "ox": 118,
+     "oy": 288,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1754,
+      439,
+      2122,
+      730
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "armour_block": {
+   "frames": [
+    {
+     "id": "armour_block:0:hero_powers@2354,430",
+     "x": 2,
+     "y": 344,
+     "w": 248,
+     "h": 303,
+     "ox": 104,
+     "oy": 300,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      2354,
+      430,
+      2602,
+      733
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "reactor": {
+   "frames": [
+    {
+     "id": "reactor:0:hero_powers@182,846",
+     "x": 607,
+     "y": 651,
+     "w": 183,
+     "h": 265,
+     "ox": 91,
+     "oy": 262,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      182,
+      846,
+      365,
+      1111
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "reactor_charge": {
+   "frames": [
+    {
+     "id": "reactor_charge:0:hero_powers@701,826",
+     "x": 372,
+     "y": 651,
+     "w": 233,
+     "h": 285,
+     "ox": 123,
+     "oy": 282,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      701,
+      826,
+      934,
+      1111
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 1.0
+   }
+  },
+  "reactor_fire": {
+   "frames": [
+    {
+     "id": "reactor_fire:0:hero_powers@1118,856",
+     "x": 792,
+     "y": 651,
+     "w": 535,
+     "h": 255,
+     "ox": 107,
+     "oy": 252,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1118,
+      856,
+      1653,
+      1111
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "beam": {
+   "frames": [
+    {
+     "id": "beam:0:hero_powers@1694,898",
+     "x": 1329,
+     "y": 651,
+     "w": 474,
+     "h": 111,
+     "ox": 237,
+     "oy": 55,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1694,
+      898,
+      2168,
+      1009
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  },
+  "impact": {
+   "frames": [
+    {
+     "id": "impact:0:hero_powers@2311,803",
+     "x": 252,
+     "y": 344,
+     "w": 337,
+     "h": 301,
+     "ox": 168,
+     "oy": 150,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      2311,
+      803,
+      2648,
+      1104
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  },
+  "grow": {
+   "frames": [
+    {
+     "id": "grow:0:hero_powers@651,1156",
+     "x": 2,
+     "y": 2,
+     "w": 334,
+     "h": 338,
+     "ox": 163,
+     "oy": 335,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      651,
+      1156,
+      985,
+      1494
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "giant": {
+   "frames": [
+    {
+     "id": "giant:0:hero_powers@1234,1163",
+     "x": 638,
+     "y": 2,
+     "w": 258,
+     "h": 332,
+     "ox": 141,
+     "oy": 329,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1234,
+      1163,
+      1492,
+      1495
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.025,
+    "period": 1.6
+   }
+  },
+  "giant_stomp": {
+   "frames": [
+    {
+     "id": "giant_stomp:0:hero_powers@1655,1200",
+     "x": 1328,
+     "y": 344,
+     "w": 534,
+     "h": 292,
+     "ox": 272,
+     "oy": 289,
+     "override": null,
+     "sheet": "hero_powers",
+     "src": [
+      1655,
+      1200,
+      2189,
+      1492
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  }
+ }
+}

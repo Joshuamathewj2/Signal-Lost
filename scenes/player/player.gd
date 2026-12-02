@@ -16,6 +16,8 @@ signal player_died(cause: StringName)
 @onready var hurtbox: HurtboxComponent = get_node_or_null("HurtboxComponent") as HurtboxComponent
 
 var is_alive: bool = true
+## v4 hidden powers (Echo Shield, Iron Veil, Colossus, Arc Blaster).
+var powers: PowerController = null
 var death_time: float = 0.6
 var map_bottom: float = 2000.0
 
@@ -41,6 +43,10 @@ func _ready() -> void:
 		if bonus > 0:
 			health.max_health += bonus
 			health.current_health = health.max_health
+
+	powers = PowerController.new()
+	powers.name = "PowerController"
+	add_child(powers)
 
 	if pulse_charger != null:
 		pulse_charger.charge_started.connect(func() -> void:
@@ -139,6 +145,8 @@ func die(cause: StringName) -> void:
 	)
 
 func intercept_hit(hostile_hitbox: Area2D) -> bool:
+	if powers != null and powers.intercept_hit(hostile_hitbox):
+		return true
 	if combat != null:
 		return combat.intercept_hit(hostile_hitbox)
 	return false

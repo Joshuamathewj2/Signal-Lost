@@ -1,0 +1,672 @@
+{
+ "version": 1,
+ "unit": "boss_listener",
+ "atlas": "res://assets/sprites/atlases/boss_listener.png",
+ "atlas_size": [
+  1851,
+  1599
+ ],
+ "scale": 0.36,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 26,
+  "height": 120,
+  "units": "world px (after scale)"
+ },
+ "notes": "THE LAST LISTENER (v4 Chapter III finale). Google Flow sheet, one pose per action; motion is procedural.",
+ "sources": {
+  "boss_listener": "boss_listener.jpg"
+ },
+ "erased_regions": [
+  {
+   "rect": [
+    235,
+    472,
+    319,
+    514
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    774,
+    471,
+    884,
+    515
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    1313,
+    471,
+    1441,
+    515
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    1843,
+    471,
+    1980,
+    515
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    2419,
+    471,
+    2525,
+    515
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    0,
+    454,
+    2752,
+    462
+   ],
+   "only_if": {
+    "max_sat": 40
+   },
+   "reason": "ground line",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    211,
+    984,
+    340,
+    1028
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    746,
+    984,
+    899,
+    1028
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    1325,
+    984,
+    1427,
+    1028
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    1814,
+    984,
+    2032,
+    1028
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    2388,
+    984,
+    2558,
+    1028
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    0,
+    968,
+    2752,
+    975
+   ],
+   "only_if": {
+    "max_sat": 40
+   },
+   "reason": "ground line",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    201,
+    1479,
+    347,
+    1523
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    759,
+    1480,
+    897,
+    1523
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    1222,
+    1480,
+    1528,
+    1523
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    1805,
+    1479,
+    2053,
+    1523
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    2422,
+    1480,
+    2543,
+    1523
+   ],
+   "reason": "caption",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    0,
+    1460,
+    2752,
+    1468
+   ],
+   "only_if": {
+    "max_sat": 40
+   },
+   "reason": "ground line",
+   "sheet": "boss_listener"
+  },
+  {
+   "rect": [
+    2612,
+    1398,
+    2670,
+    1450
+   ],
+   "sheet": "boss_listener",
+   "reason": "generator watermark (inverse-blended out, art underneath kept)"
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "idle:0:boss_listener@116,67",
+     "x": 439,
+     "y": 452,
+     "w": 335,
+     "h": 389,
+     "ox": 171,
+     "oy": 387,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      116,
+      67,
+      451,
+      456
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.03,
+    "period": 2.2
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "walk:0:boss_listener@582,57",
+     "x": 2,
+     "y": 846,
+     "w": 452,
+     "h": 382,
+     "ox": 173,
+     "oy": 380,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      582,
+      57,
+      1034,
+      439
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 6
+   }
+  },
+  "listen": {
+   "frames": [
+    {
+     "id": "listen:0:boss_listener@1215,72",
+     "x": 1305,
+     "y": 452,
+     "w": 339,
+     "h": 384,
+     "ox": 170,
+     "oy": 382,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      1215,
+      72,
+      1554,
+      456
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.02,
+    "period": 1.2
+   }
+  },
+  "windup": {
+   "frames": [
+    {
+     "id": "windup:0:boss_listener@1760,15",
+     "x": 458,
+     "y": 2,
+     "w": 345,
+     "h": 441,
+     "ox": 173,
+     "oy": 439,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      1760,
+      15,
+      2105,
+      456
+     ]
+    }
+   ],
+   "durations": [
+    0.5
+   ],
+   "loop": false,
+   "fps": 2,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 2.0,
+    "tint": "warning"
+   }
+  },
+  "slam": {
+   "frames": [
+    {
+     "id": "slam:0:boss_listener@2261,84",
+     "x": 972,
+     "y": 846,
+     "w": 447,
+     "h": 372,
+     "ox": 221,
+     "oy": 370,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      2261,
+      84,
+      2708,
+      456
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "sweep": {
+   "frames": [
+    {
+     "id": "sweep:0:boss_listener@37,583",
+     "x": 456,
+     "y": 846,
+     "w": 514,
+     "h": 380,
+     "ox": 214,
+     "oy": 378,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      37,
+      583,
+      551,
+      963
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "scream": {
+   "frames": [
+    {
+     "id": "scream:0:boss_listener@625,521",
+     "x": 2,
+     "y": 2,
+     "w": 454,
+     "h": 446,
+     "ox": 202,
+     "oy": 444,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      625,
+      521,
+      1079,
+      967
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 3.0
+   }
+  },
+  "dash": {
+   "frames": [
+    {
+     "id": "dash:0:boss_listener@1097,605",
+     "x": 2,
+     "y": 1232,
+     "w": 554,
+     "h": 365,
+     "ox": 203,
+     "oy": 363,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      1097,
+      605,
+      1651,
+      970
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "transition": {
+   "frames": [
+    {
+     "id": "transition:0:boss_listener@1735,598",
+     "x": 1421,
+     "y": 846,
+     "w": 428,
+     "h": 369,
+     "ox": 229,
+     "oy": 367,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      1735,
+      598,
+      2163,
+      967
+     ]
+    }
+   ],
+   "durations": [
+    0.5
+   ],
+   "loop": false,
+   "fps": 2,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 3.5
+   }
+  },
+  "enraged": {
+   "frames": [
+    {
+     "id": "enraged:0:boss_listener@2249,534",
+     "x": 805,
+     "y": 2,
+     "w": 443,
+     "h": 435,
+     "ox": 205,
+     "oy": 433,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      2249,
+      534,
+      2692,
+      969
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.035,
+    "period": 0.9
+   }
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "stagger:0:boss_listener@26,1069",
+     "x": 776,
+     "y": 452,
+     "w": 527,
+     "h": 389,
+     "ox": 211,
+     "oy": 387,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      26,
+      1069,
+      553,
+      1458
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 1.5
+   }
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "defeat:0:boss_listener@645,1074",
+     "x": 1250,
+     "y": 2,
+     "w": 363,
+     "h": 391,
+     "ox": 175,
+     "oy": 389,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      645,
+      1074,
+      1008,
+      1465
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "sound_blade": {
+   "frames": [
+    {
+     "id": "sound_blade:0:boss_listener@1198,1143",
+     "x": 807,
+     "y": 1232,
+     "w": 363,
+     "h": 227,
+     "ox": 181,
+     "oy": 113,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      1198,
+      1143,
+      1561,
+      1370
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  },
+  "scream_ring": {
+   "frames": [
+    {
+     "id": "scream_ring:0:boss_listener@1711,1066",
+     "x": 2,
+     "y": 452,
+     "w": 435,
+     "h": 390,
+     "ox": 217,
+     "oy": 195,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      1711,
+      1066,
+      2146,
+      1456
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  },
+  "bell": {
+   "frames": [
+    {
+     "id": "bell:0:boss_listener@2354,1067",
+     "x": 558,
+     "y": 1232,
+     "w": 247,
+     "h": 335,
+     "ox": 123,
+     "oy": 167,
+     "override": null,
+     "sheet": "boss_listener",
+     "src": [
+      2354,
+      1067,
+      2601,
+      1402
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "center"
+  }
+ }
+}

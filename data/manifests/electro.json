@@ -1,0 +1,630 @@
+{
+ "version": 1,
+ "unit": "electro",
+ "atlas": "res://assets/sprites/atlases/electro.png",
+ "atlas_size": [
+  2018,
+  1227
+ ],
+ "scale": 0.135,
+ "foot_offset": 0,
+ "collision": {
+  "shape": "capsule",
+  "radius": 10,
+  "height": 34,
+  "units": "world px (after scale)"
+ },
+ "notes": "ELECTRO - The Storm Priest (v4 villain).",
+ "sources": {
+  "electro": "electro.jpg"
+ },
+ "erased_regions": [
+  {
+   "rect": [
+    227,
+    466,
+    318,
+    509
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    748,
+    466,
+    894,
+    509
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    1299,
+    466,
+    1453,
+    509
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    1855,
+    466,
+    1994,
+    510
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    2374,
+    466,
+    2579,
+    510
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    167,
+    981,
+    376,
+    1024
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    762,
+    981,
+    891,
+    1024
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    1319,
+    981,
+    1351,
+    1024
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    1861,
+    981,
+    1988,
+    1024
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    2363,
+    981,
+    2591,
+    1024
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    219,
+    1481,
+    331,
+    1524
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    734,
+    1481,
+    918,
+    1524
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    1300,
+    1481,
+    1453,
+    1524
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    1808,
+    1481,
+    2044,
+    1524
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    2431,
+    1481,
+    2547,
+    1524
+   ],
+   "reason": "caption",
+   "sheet": "electro"
+  },
+  {
+   "rect": [
+    2612,
+    1398,
+    2670,
+    1450
+   ],
+   "sheet": "electro",
+   "reason": "generator watermark (inverse-blended out, art underneath kept)"
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": [
+    {
+     "id": "idle:0:electro@126,69",
+     "x": 2,
+     "y": 465,
+     "w": 375,
+     "h": 389,
+     "ox": 154,
+     "oy": 385,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      126,
+      69,
+      501,
+      458
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "breathe": 0.02,
+    "period": 0.8
+   }
+  },
+  "walk": {
+   "frames": [
+    {
+     "id": "walk:0:electro@673,83",
+     "x": 1638,
+     "y": 465,
+     "w": 378,
+     "h": 370,
+     "ox": 129,
+     "oy": 367,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      673,
+      83,
+      1051,
+      453
+     ]
+    },
+    {
+     "id": "walk:1:electro@1255,78",
+     "x": 950,
+     "y": 465,
+     "w": 329,
+     "h": 373,
+     "ox": 122,
+     "oy": 371,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      1255,
+      78,
+      1584,
+      451
+     ]
+    }
+   ],
+   "durations": [
+    0.2,
+    0.2
+   ],
+   "loop": true,
+   "fps": 5,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 2
+   }
+  },
+  "hover": {
+   "frames": [
+    {
+     "id": "hover:0:electro@1832,23",
+     "x": 1403,
+     "y": 2,
+     "w": 197,
+     "h": 439,
+     "ox": 77,
+     "oy": 436,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      1832,
+      23,
+      2029,
+      462
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "bob": 4
+   }
+  },
+  "teleport": {
+   "frames": [
+    {
+     "id": "teleport:0:electro@2303,69",
+     "x": 379,
+     "y": 465,
+     "w": 301,
+     "h": 381,
+     "ox": 103,
+     "oy": 379,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      2303,
+      69,
+      2604,
+      450
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "charge": {
+   "frames": [
+    {
+     "id": "charge:0:electro@142,613",
+     "x": 416,
+     "y": 858,
+     "w": 300,
+     "h": 358,
+     "ox": 124,
+     "oy": 355,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      142,
+      613,
+      442,
+      971
+     ]
+    }
+   ],
+   "durations": [
+    0.5
+   ],
+   "loop": false,
+   "fps": 2,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 2.0,
+    "tint": "warning"
+   }
+  },
+  "blast": {
+   "frames": [
+    {
+     "id": "blast:0:electro@575,628",
+     "x": 718,
+     "y": 858,
+     "w": 507,
+     "h": 340,
+     "ox": 138,
+     "oy": 337,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      575,
+      628,
+      1082,
+      968
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "slam": {
+   "frames": [
+    {
+     "id": "slam:0:electro@1219,618",
+     "x": 2,
+     "y": 858,
+     "w": 412,
+     "h": 367,
+     "ox": 207,
+     "oy": 367,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      1219,
+      618,
+      1631,
+      985
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "chain": {
+   "frames": [
+    {
+     "id": "chain:0:electro@1673,512",
+     "x": 2,
+     "y": 2,
+     "w": 529,
+     "h": 459,
+     "ox": 179,
+     "oy": 456,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      1673,
+      512,
+      2202,
+      971
+     ]
+    }
+   ],
+   "durations": [
+    0.1667
+   ],
+   "loop": false,
+   "fps": 6,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "discharge": {
+   "frames": [
+    {
+     "id": "discharge:0:electro@2234,531",
+     "x": 926,
+     "y": 2,
+     "w": 475,
+     "h": 447,
+     "ox": 237,
+     "oy": 445,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      2234,
+      531,
+      2709,
+      978
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet",
+   "procedural": {
+    "shake": 2.0
+   }
+  },
+  "hit": {
+   "frames": [
+    {
+     "id": "hit:0:electro@163,1090",
+     "x": 682,
+     "y": 465,
+     "w": 266,
+     "h": 380,
+     "ox": 127,
+     "oy": 377,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      163,
+      1090,
+      429,
+      1470
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "stagger": {
+   "frames": [
+    {
+     "id": "stagger:0:electro@686,1045",
+     "x": 1602,
+     "y": 2,
+     "w": 293,
+     "h": 424,
+     "ox": 136,
+     "oy": 421,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      686,
+      1045,
+      979,
+      1469
+     ]
+    }
+   ],
+   "durations": [
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "defeat": {
+   "frames": [
+    {
+     "id": "defeat:0:electro@686,1045",
+     "x": 1602,
+     "y": 2,
+     "w": 293,
+     "h": 424,
+     "ox": 136,
+     "oy": 421,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      686,
+      1045,
+      979,
+      1469
+     ]
+    },
+    {
+     "id": "defeat:1:electro@1188,1094",
+     "x": 1281,
+     "y": 465,
+     "w": 355,
+     "h": 371,
+     "ox": 177,
+     "oy": 368,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      1188,
+      1094,
+      1543,
+      1465
+     ]
+    }
+   ],
+   "durations": [
+    0.25,
+    0.25
+   ],
+   "loop": false,
+   "fps": 4,
+   "blend": "mix",
+   "anchor": "feet"
+  },
+  "orb": {
+   "frames": [
+    {
+     "id": "orb:0:electro@1750,1150",
+     "x": 1227,
+     "y": 858,
+     "w": 347,
+     "h": 232,
+     "ox": 173,
+     "oy": 116,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      1750,
+      1150,
+      2097,
+      1382
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": true,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "center"
+  },
+  "pillar": {
+   "frames": [
+    {
+     "id": "pillar:0:electro@2277,1028",
+     "x": 533,
+     "y": 2,
+     "w": 391,
+     "h": 453,
+     "ox": 211,
+     "oy": 451,
+     "override": null,
+     "sheet": "electro",
+     "src": [
+      2277,
+      1028,
+      2668,
+      1481
+     ]
+    }
+   ],
+   "durations": [
+    0.125
+   ],
+   "loop": false,
+   "fps": 8,
+   "blend": "add",
+   "anchor": "feet"
+  }
+ }
+}

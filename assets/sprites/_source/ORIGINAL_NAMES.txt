@@ -8,3 +8,10 @@ executioners_v1.jpg <- Void_Executioners_game_asset_col…_2K_20261018122011.jpg
 executioners_v2.jpg <- Designing_game_villain_sprite_co…_2K_20261018122328.jpg
 boss_leviathan_v1.jpg <- Design_Crimson_Leviathan_boss_2K_20261018122359.jpg
 boss_leviathan_v2.jpg <- Design_crimson_leviathan_boss_2K_20261018122410.jpg
+electro.jpg <- Villain_character_sprite_sheet_2K_20261025092324.jpg
+speedster.jpg <- Cyber-ninja_villain_sprite_sheet_2K_20261025092257.jpg
+sumo.jpg <- Sumo_villain_sprite_sheet_layout_2K_20261025092240.jpg
+blade.jpg <- Assassin_character_sprite_sheet_…_2K_20261025092220.jpg
+boss_listener.jpg <- Cathedral_boss_sprite_sheet_design_2K_20261025092154.jpg
+hero_turnaround.jpg <- Ninja_samurai_character_turnarou…_2K_20261025092137.jpg
+hero_powers.jpg <- Hero_poses_grid_layout_2K_20261025092059.jpg

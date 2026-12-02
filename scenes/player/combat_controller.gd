@@ -10,6 +10,7 @@ signal parry_success(attacker: Node)
 signal guard_state_changed(is_guarding: bool)
 signal dash_started
 signal clashed(attacker: Node)
+signal shuriken_ammo_changed(current: int, max_ammo: int)
 
 enum CombatState {
 	IDLE,
@@ -57,6 +58,17 @@ const DASH_SLASH_COOLDOWN: float = 1.20
 ## Last time (s) the katana hitbox was live - a hostile melee hit landing within
 ## data/combat.json clash.window_frames of it is a weapon clash, not damage.
 var _slash_live_time: float = -100.0
+
+## Shuriken sidearm (ability_secondary / G): a self-recharging stack of throwing
+## stars, usable with any weapon, soft-aimed at the nearest enemy ahead.
+const SHURIKEN_MAX: int = 6
+const SHURIKEN_RECHARGE: float = 1.5 # seconds per star
+const SHURIKEN_COOLDOWN: float = 0.22
+const SHURIKEN_AIM_RANGE: float = 480.0
+const SHURIKEN_AIM_CONE_DEG: float = 40.0
+var shuriken_ammo: int = SHURIKEN_MAX
+var _shuriken_recharge_timer: float = 0.0
+var _shuriken_cooldown_timer: float = 0.0
 
 ## Scripted heavy effect waiting for its active frame (WeaponSpecials), "" = plain hitbox.
 var _pending_special: String = ""
@@ -143,6 +155,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		start_parry()
 	elif event.is_action_released(&"block_parry"):
 		stop_guard()
+	elif event.is_action_pressed(&"ability_secondary"):
+		try_throw_shuriken()
 
 
 func _physics_process(delta: float) -> void:
@@ -152,6 +166,7 @@ func _physics_process(delta: float) -> void:
 		dash_slash_cooldown_timer -= delta
 	if counter_window_timer > 0.0:
 		counter_window_timer -= delta
+	_tick_shuriken(delta)
 
 	if combo_timer > 0.0:
 		combo_timer -= delta
@@ -315,14 +330,77 @@ func throw_shuriken() -> void:
 	if motor != null:
 		facing_dir = float(motor.facing)
 
+	var origin: Vector2 = player.global_position + Vector2(facing_dir * 16.0, -10.0)
 	var shuriken := Shuriken.new()
-	shuriken.global_position = player.global_position + Vector2(facing_dir * 16.0, -10.0)
-	shuriken.direction = Vector2(facing_dir, 0.0)
+	shuriken.global_position = origin
+	shuriken.direction = shuriken_aim(origin, facing_dir)
 	player.get_parent().add_child(shuriken)
 
 
+## Spends one star and throws it; false when empty, cooling down or mid-takedown.
+func try_throw_shuriken() -> bool:
+	if current_state == CombatState.TAKEDOWN or current_state == CombatState.PLUNGING:
+		return false
+	if shuriken_ammo <= 0 or _shuriken_cooldown_timer > 0.0:
+		return false
+	shuriken_ammo -= 1
+	_shuriken_cooldown_timer = SHURIKEN_COOLDOWN
+	shuriken_ammo_changed.emit(shuriken_ammo, SHURIKEN_MAX)
+	throw_shuriken()
+	return true
+
+
+## 0..1 progress toward the next recharged star (1.0 when the stack is full).
+func shuriken_recharge_progress() -> float:
+	if shuriken_ammo >= SHURIKEN_MAX:
+		return 1.0
+	return clampf(_shuriken_recharge_timer / SHURIKEN_RECHARGE, 0.0, 1.0)
+
+
+func _tick_shuriken(delta: float) -> void:
+	if _shuriken_cooldown_timer > 0.0:
+		_shuriken_cooldown_timer -= delta
+	if shuriken_ammo >= SHURIKEN_MAX:
+		_shuriken_recharge_timer = 0.0
+		return
+	_shuriken_recharge_timer += delta
+	if _shuriken_recharge_timer >= SHURIKEN_RECHARGE:
+		_shuriken_recharge_timer = 0.0
+		shuriken_ammo += 1
+		shuriken_ammo_changed.emit(shuriken_ammo, SHURIKEN_MAX)
+
+
+## Soft aim: the nearest living enemy ahead within range and a vertical cone,
+## aimed at its hurtbox centre; straight ahead when nobody qualifies.
+func shuriken_aim(origin: Vector2, facing_dir: float) -> Vector2:
+	var best_dir := Vector2(facing_dir, 0.0)
+	if not is_inside_tree():
+		return best_dir
+	var best_dist: float = SHURIKEN_AIM_RANGE
+	var max_angle: float = deg_to_rad(SHURIKEN_AIM_CONE_DEG)
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		if not (e is Node2D) or e.get("is_dead") == true:
+			continue
+		var hc: Node = e.get_node_or_null("HealthComponent")
+		if hc != null and hc.has_method("is_alive") and not hc.call("is_alive"):
+			continue
+		var target: Vector2 = (e as Node2D).global_position
+		var hurt_shape: Node2D = e.get_node_or_null("HurtboxComponent/CollisionShape2D") as Node2D
+		if hurt_shape != null:
+			target = hurt_shape.global_position
+		var offset: Vector2 = target - origin
+		if offset.x * facing_dir <= 0.0:
+			continue
+		var dist: float = offset.length()
+		if dist >= best_dist or absf(atan2(offset.y, absf(offset.x))) > max_angle:
+			continue
+		best_dist = dist
+		best_dir = offset / dist
+	return best_dir
+
+
 func _find_assassination_target() -> Node2D:
-	if player == null or not is_inside_tree():
+	if player == null or not is_inside_tree() or PowerController.blocks_silent(player):
 		return null
 	var enemies: Array[Node] = get_tree().get_nodes_in_group(&"enemies")
 	var cone: float = _assassin_cone()
@@ -423,7 +501,7 @@ func start_combo_strike(step: int) -> void:
 func _configure_hitbox(atk: AttackData) -> void:
 	if hitbox == null:
 		return
-	hitbox.damage = atk.damage
+	hitbox.damage = atk.damage + PowerController.bonus_damage(player)
 	hitbox.poise_damage = atk.poise_damage
 	hitbox.knockback_force = atk.knockback_force
 	hitbox.hitstop_duration = atk.hitstop_duration

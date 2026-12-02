@@ -3,8 +3,8 @@
  "chapter": 3,
  "start_room": "ch3_room_01_nave",
  "seals_required": 5,
- "boss_name": "THE CURATOR",
- "intro": "CHAPTER III - CATHEDRAL OF SILENCE\nBreak the five seals. Silence the Curator.",
+ "boss_name": "THE LAST LISTENER",
+ "intro": "CHAPTER III - CATHEDRAL OF SILENCE\nBreak the five seals. Four reliquaries hide the old powers.\nSomething in the Sanctum is listening.",
  "rooms": {
   "ch3_room_01_nave": {
    "name": "Nave of the Dead Frequency",
@@ -72,6 +72,13 @@
       34,
       11
      ]
+    },
+    {
+     "type": "speedster",
+     "position": [
+      42,
+      9
+     ]
     }
    ],
    "props": [
@@ -99,6 +106,14 @@
       18
      ],
      "id": "c1"
+    },
+    {
+     "type": "power_cache",
+     "pos": [
+      16,
+      18
+     ],
+     "power": "shield"
     }
    ],
    "txt_file": "res://levels/rooms/ch3_room_01_nave.txt",
@@ -177,6 +192,13 @@
       32,
       9
      ]
+    },
+    {
+     "type": "sumo",
+     "position": [
+      20,
+      19
+     ]
     }
    ],
    "props": [
@@ -231,6 +253,14 @@
       7
      ],
      "id": "c2"
+    },
+    {
+     "type": "power_cache",
+     "pos": [
+      37,
+      7
+     ],
+     "power": "armour"
     }
    ],
    "txt_file": "res://levels/rooms/ch3_room_02_foundry.txt",
@@ -308,6 +338,13 @@
      "position": [
       6,
       9
+     ]
+    },
+    {
+     "type": "blade",
+     "position": [
+      7,
+      21
      ]
     }
    ],
@@ -445,6 +482,13 @@
       16,
       17
      ]
+    },
+    {
+     "type": "electro",
+     "position": [
+      33,
+      17
+     ]
     }
    ],
    "props": [
@@ -485,6 +529,14 @@
       12
      ],
      "id": "c4"
+    },
+    {
+     "type": "power_cache",
+     "pos": [
+      4,
+      13
+     ],
+     "power": "colossus"
     }
    ],
    "txt_file": "res://levels/rooms/ch3_room_04_lung.txt",
@@ -580,6 +632,20 @@
       24,
       20
      ]
+    },
+    {
+     "type": "sumo",
+     "position": [
+      38,
+      13
+     ]
+    },
+    {
+     "type": "blade",
+     "position": [
+      44,
+      13
+     ]
     }
    ],
    "props": [
@@ -637,6 +703,14 @@
       20
      ],
      "id": "c5"
+    },
+    {
+     "type": "power_cache",
+     "pos": [
+      30,
+      20
+     ],
+     "power": "blaster"
     }
    ],
    "txt_file": "res://levels/rooms/ch3_room_05_bridge.txt",
@@ -678,11 +752,11 @@
    ],
    "seal": false,
    "boss": true,
-   "boss_title": "THE CURATOR",
-   "intro": "THE ANECHOIC SANCTUM",
+   "boss_title": "THE LAST LISTENER",
+   "intro": "THE ANECHOIC SANCTUM - something here has been listening all along",
    "enemies": [
     {
-     "type": "boss_curator",
+     "type": "boss_listener",
      "position": [
       34,
       19

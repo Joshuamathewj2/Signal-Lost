@@ -17,7 +17,15 @@ var chapter: int = 2
 ## chapter -> [kicker, headline, line, start room, chapter json]
 const CHAPTERS: Dictionary = {
 	2: ["CHAPTER II", "THE UNDERCROFT IS SILENT", "The Leviathan has fallen. The signal carries on.", "room_01_hub", "res://data/level.json"],
-	3: ["CHAPTER III", "THE CATHEDRAL IS SILENT", "The Curator kept the last echo. Now it is yours.", "ch3_room_01_nave", "res://data/chapter3.json"],
+	3: ["CHAPTER III", "THE CATHEDRAL IS SILENT", "The Last Listener is unheard at last. The Curator's last echo is yours.", "ch3_room_01_nave", "res://data/chapter3.json"],
+}
+
+
+## v4 story hooks shown under the stats (docs/v4/V4_OVERDRIVE.md §1).
+const TEASERS: Dictionary = {
+	3: ["Your last pulse came back from a city that should not exist.",
+		"Thousands of red outlines turned toward you at once.",
+		"NEXT  ·  CHAPTER IV - THE WORLD THAT REMEMBERS"],
 }
 
 
@@ -84,6 +92,14 @@ func setup(stats: Dictionary, save_res: Dictionary) -> void:
 	col.add_child(_label("CLEARS  %d" % int(save_res.get("clears", 1)), 20, Color(0.6, 0.6, 0.6)))
 	if Progression != null:
 		col.add_child(_label("ECHOES  %d   ·   spend them at the Armory" % Progression.echoes, 22, RED))
+	var teaser: Array = TEASERS.get(chapter, [])
+	if not teaser.is_empty():
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0.0, 12.0)
+		col.add_child(gap)
+		for i in teaser.size():
+			var last: bool = i == teaser.size() - 1
+			col.add_child(_label(str(teaser[i]), 24 if last else 20, RED if last else Color(0.7, 0.7, 0.7)))
 
 	var spacer2 := Control.new()
 	spacer2.custom_minimum_size = Vector2(0.0, 20.0)
